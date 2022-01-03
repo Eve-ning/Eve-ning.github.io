@@ -1,8 +1,20 @@
 import { createStore } from "vuex";
 
-export default createStore({
-  state: {},
-  mutations: {},
-  actions: {},
+
+let blogStore = createStore({
+  state: {
+    blogTitles: [
+      "Laplace for Circuits",
+      "osu! Reference BPM Exploit",
+      "SM Snapping",
+      "Voltage Model",
+    ].reverse(),
+  },
+  mutations: {
+  },
+  actions: {
+  },
   modules: {},
 });
+
+export default blogStore;
