@@ -12,7 +12,7 @@
 
 <script lang="ts">
 import {defineComponent} from "vue";
-import store from "@/store";
+import store from "@/store/blog";
 
 export default defineComponent({
   name: "BlogNav",

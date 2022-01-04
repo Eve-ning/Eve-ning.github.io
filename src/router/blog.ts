@@ -1,5 +1,5 @@
 import {RouteRecordRaw} from "vue-router";
-import store from "@/store";
+import store from "@/store/blog";
 
 function ixTo3(ix: number) {
     return ("00" + ix).slice(-3)

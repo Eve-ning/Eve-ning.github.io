@@ -1,5 +1,5 @@
 <template>
-  <div class="row m-0">
+  <div class="row mt-0 ms-0 me-0 mb-5 border-bottom shadow-sm">
     <div class="col-12 col-md-4 m-auto text-center">
       <h1>{{ title }}</h1>
       <p>{{ randomImage.description }}</p>
