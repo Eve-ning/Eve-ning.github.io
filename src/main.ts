@@ -10,7 +10,7 @@ import FontAwesomeIcon from "@/fa-icons.ts";
 import { dom } from "@fortawesome/fontawesome-svg-core";
 import rgStore from "@/store/vsrgs";
 
-dom.watch()
+dom.watch();
 createApp(App)
   .component("font-awesome-icon", FontAwesomeIcon)
   .use(blogStore)

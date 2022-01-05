@@ -2,7 +2,7 @@
   <div id="app" class="container-fluid m-0 p-0">
     <Nav />
     <router-view v-slot="{ Component }">
-        <component :is="Component" />
+      <component :is="Component" />
     </router-view>
 
     <Footer />
@@ -38,6 +38,4 @@ h4,
 h5 {
   font-family: "Cambria", serif;
 }
-
-
 </style>

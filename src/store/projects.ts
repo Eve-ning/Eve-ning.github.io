@@ -1,13 +1,12 @@
 import { createStore } from "vuex";
 
-
-let projectStore = createStore({
+const projectStore = createStore({
   state: {
     major: [
       {
         link: "https://github.com/Eve-ning/FRModel",
         title:
-            'FRModel <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
+          'FRModel <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
         body: `<p>My current research project. Using unmanned drone data to
               classify trees. The data consists of 2D Multi-spectral & 3D Point Cloud data,
               we estimate tree health as much as possible.</p>
@@ -33,7 +32,7 @@ let projectStore = createStore({
       {
         link: "https://github.com/Eve-ning/reamberPy",
         title:
-            're:amberPy <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
+          're:amberPy <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
         body: `<p>This is a <b>Python</b> package expected to cover most VSRG formats,
                including: <span class="font-monospace">.osu .sm .ojm .bms .qua</span></p>
                <p>The aim is to create an <b>open-source</b> library that VSRG
@@ -79,7 +78,7 @@ let projectStore = createStore({
                    Host: Heroku / Microsoft Azure</p>`,
       },
     ],
-    minor:  [
+    minor: [
       {
         link: "https://github.com/Eve-ning/vsrgtools",
         body: "vsrg-tools: R-Variant of re:amberPy",
@@ -110,18 +109,18 @@ let projectStore = createStore({
         body: "SV-Crash-Course-LaTeX: A LaTeX document tutorial on how SVs in osu! operate.",
       },
     ],
-    motive:  [
+    motive: [
       {
         title: "Time",
         body:
-            "<p>Saving 10 seconds isn't impressive.</p>" +
-            "<p>But cumulatively, if it saved days of work, it's worthwhile.</p>",
+          "<p>Saving 10 seconds isn't impressive.</p>" +
+          "<p>But cumulatively, if it saved days of work, it's worthwhile.</p>",
       },
       {
         title: "Create",
         body:
-            "<p>Pioneering the invention is euphoric.</p>" +
-            "<p>Much more so if it drove derivations.</p>",
+          "<p>Pioneering the invention is euphoric.</p>" +
+          "<p>Much more so if it drove derivations.</p>",
       },
       {
         title: "Experiment",
@@ -129,10 +128,8 @@ let projectStore = createStore({
       },
     ],
   },
-  mutations: {
-  },
-  actions: {
-  },
+  mutations: {},
+  actions: {},
   modules: {},
 });
 
