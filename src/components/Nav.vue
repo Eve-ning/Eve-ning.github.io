@@ -74,7 +74,7 @@ export default {
         { href: "/projects/", name: "Projects" },
       ],
       secondary_links: [
-        { href: "/rhythm-games/", name: "Rhythm Games (Under Construction)" },
+        { href: "/vsrgs/", name: "Rhythm Games (Under Construction)" },
         { href: "/programming/", name: "Programming (Under Construction)" },
         { href: "/art/", name: "Art (Under Construction)" },
         { href: "/about/", name: "About (Under Construction)" },

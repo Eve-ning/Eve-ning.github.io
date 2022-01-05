@@ -8,11 +8,13 @@ import "bootstrap";
 import FontAwesomeIcon from "@/fa-icons.ts";
 
 import { dom } from "@fortawesome/fontawesome-svg-core";
+import rgStore from "@/store/vsrgs";
 
 dom.watch()
 createApp(App)
   .component("font-awesome-icon", FontAwesomeIcon)
   .use(blogStore)
   .use(projectStore)
+  .use(rgStore)
   .use(router)
   .mount("#app");
