@@ -78,7 +78,8 @@ export default {
         { href: "/programming/", name: "Programming (Under Construction)" },
         { href: "/art/", name: "Art (Under Construction)" },
         { href: "/about/", name: "About (Under Construction)" },
-        { href: "/contact/", name: "Contact (Under Construction)" },
+        // { href: "/contact/", name: "Contact (Under Construction)" },
+        { href: "/release/", name: "express" },
       ],
     };
   },

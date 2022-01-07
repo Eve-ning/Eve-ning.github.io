@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
 import Home from "../views/Home.vue";
 
+
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
@@ -16,6 +17,7 @@ const pascalNames: Array<string> = [
   "Art",
   "About",
   "Contact",
+  "Release",
 ];
 for (const pascal of pascalNames) {
   const kebab: string = pascal

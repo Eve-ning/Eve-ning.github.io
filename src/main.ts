@@ -7,6 +7,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
 import FontAwesomeIcon from "@/fa-icons.ts";
 
+
 import { dom } from "@fortawesome/fontawesome-svg-core";
 import rgStore from "@/store/vsrgs";
 

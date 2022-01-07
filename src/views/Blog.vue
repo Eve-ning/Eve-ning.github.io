@@ -1,4 +1,4 @@
-<template>
+<template xmlns="http://www.w3.org/1999/xhtml">
   <div>
     <BaseImage title="Blog" />
     <div class="container-fluid">
@@ -14,11 +14,12 @@
   </div>
 </template>
 <script>
+
 import BaseImage from "@/components/BaseImage";
 import BlogContent from "@/components/Blog/BlogContent";
 import BlogNav from "@/components/Blog/BlogNav";
 export default {
-  components: { BlogNav, BlogContent, BaseImage },
+  components: { BlogNav, BlogContent, BaseImage, },
 };
 </script>
 

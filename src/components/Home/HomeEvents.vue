@@ -30,8 +30,15 @@ export default defineComponent({
     vsrgEvents: Array<{ href: string; title: string }>;
   } {
     return {
-      standardEvents: [{ href: "#", title: "Reservist, see you soon!" }],
+      standardEvents: [
+        { href: "#", title: "Reservist is done :D" },
+        { href: "#", title: "Reservist, see you soon!" }
+      ],
       vsrgEvents: [
+        {
+          href: "/#/release",
+          title: "New Map Pack: express",
+        },
         {
           href: "https://share.streamlit.io/eve-ning/streamlit-example/analysis.py",
           title: "re:amber deployed on Streamlit!",
