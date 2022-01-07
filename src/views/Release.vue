@@ -45,53 +45,53 @@ export default defineComponent({
     return {
       songs: [
         {
-          title: "", // Intuition
-          artist: "", // technoplanet
-          stage: "", // Qualifiers
-          version: "", // Advent of Colour
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
 
         },
         {
-          title: "", // Sanji Juunihun
-          artist: "", // TAKU INOUE & Hoshimachi Suisei
-          stage: "", // Round of 16
-          version: "", // CHANGE THE WORLD
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
         },
         {
-          title: "", // Phalanx
-          artist: "", // USAO
-          stage: "", // Quarterfinals
-          version: "", // SKY_PIERCER
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
         },
         {
-          title: "", // Nhelv
-          artist: "", // Silentroom
-          stage: "", // Quarterfinals
-          version: "", // Divergence & Convergence
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
         },
         {
-          title: "", // Jasmine Tea Girl
-          artist: "", // polysha
-          stage: "", // Semifinals
-          version: "", // Shimmer
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
         },
         {
-          title: "", // Knight Rider (Camellia's \"Knightstyle Razor-psy-harp\" Remix)
-          artist: "", // USAO & Camellia
-          stage: "", // Finals
-          version: "", // En Garde (Evening's Nouveau Flip)
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
         },
         {
-          title: "", // Name of oath
-          artist: "", // void feat. コツキミヤ, Gt. えば
-          stage: "", // Grand Finals
-          version: "", // Covenant
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
         },
         {
-          title: "", // ????
-          artist: "", // ????
-          stage: "", // Grand Finals
-          version: "", // ????
+          title: "",
+          artist: "",
+          stage: "",
+          version: "",
         },
       ]
     }
