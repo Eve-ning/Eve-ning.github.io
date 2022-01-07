@@ -40,16 +40,16 @@ export default defineComponent({
           title: "New Map Pack: express",
         },
         {
+          href: "https://osu.ppy.sh/beatmapsets/1647221#mania/3362200",
+          title: "Shinbatsu Ranked!",
+        },
+        {
           href: "https://share.streamlit.io/eve-ning/streamlit-example/analysis.py",
           title: "re:amber deployed on Streamlit!",
         },
         {
           href: "https://osu.ppy.sh/beatmapsets/1188950#mania/2477481",
           title: "xi - PEACE BREAKER Loved!",
-        },
-        {
-          href: "https://osu.ppy.sh/beatmapsets/1647221#mania/3362200",
-          title: "Shinbatsu for Ranked!",
         },
       ],
     };
