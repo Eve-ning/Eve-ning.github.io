@@ -27,7 +27,7 @@
         </div>
       </div>
       <div class="row ms-4 ps-2 border-start">
-        {{(desc())}}
+        {{ song.desc == "" ? desc() : song.desc}}
       </div>
     </div>
     <!--    <BaseImage title="About Me" />-->
@@ -45,53 +45,61 @@ export default defineComponent({
     return {
       songs: [
         {
-          title: "",
-          artist: "",
-          stage: "",
-          version: "",
-
+          title: "Intuition",
+          artist: "technoplanet",
+          stage: "Qualifiers",
+          version: "Advent of Colour",
+          desc: "A burst of fiery creativity, an unbounded expression of a song!\n" +
+            "Specifically made to cycle through all types of patterns within 2 minutes, it colours the playfield with prismatic patterns."
         },
         {
           title: "",
           artist: "",
           stage: "",
           version: "",
+          desc: ""
         },
         {
           title: "",
           artist: "",
           stage: "",
           version: "",
+          desc: ""
         },
         {
           title: "",
           artist: "",
           stage: "",
           version: "",
+          desc: ""
         },
         {
           title: "",
           artist: "",
           stage: "",
           version: "",
+          desc: ""
         },
         {
           title: "",
           artist: "",
           stage: "",
           version: "",
+          desc: ""
         },
         {
           title: "",
           artist: "",
           stage: "",
           version: "",
+          desc: ""
         },
         {
           title: "",
           artist: "",
           stage: "",
           version: "",
+          desc: ""
         },
       ]
     }
