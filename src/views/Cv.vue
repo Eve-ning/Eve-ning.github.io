@@ -2,20 +2,51 @@
   <div class="container p-3">
     <div class="row">
       <div class="col-12"><p class="text-secondary">curriculum vitae</p></div>
-      <div class="col-sm-12 col-md-4"><h1><span class="text-primary">John</span> Chang | <span class="text-danger">Evening</span></h1></div>
+      <div class="col-sm-12 col-md-4"><h1><span class="text-primary">John</span> Chang | <span class="text-danger">Evening</span>
+      </h1></div>
       <div class="col-sm-12 col-md-8"><h1 class="text-sm-end text-start">Undergraduate in Info. Eng. & Media @ NTU</h1>
       </div>
     </div>
     <div class="row py-4 ps-4">
       <div class="col-12">
         <h3 class="text-primary">Pursuing Data Science / Programming / R&D as Passion & Career</h3>
-      </div>
-      <div class="col-12">
         <h4 class="text-secondary">Creative Digital Media as a Hobby</h4>
-      </div>
-      <div class="col-12">
         <h5 class="text-secondary">Contact me through e-mail @ <a href="mailto:dev_evening@hotmail.com">dev_evening@hotmail.com</a>
         </h5>
+      </div>
+    </div>
+
+
+    <div class="row border-bottom mb-2">
+      <div class="col"><h1>Skills</h1></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-12 col-12">
+        <h2>Programming</h2>
+        <div class="row m-2">
+          <div v-for="(skillSmalls, skillBig) in skills.programming" class="col-3 border">
+            <p class="fw-bold pt-2">{{ skillBig }}</p>
+            <div class="row p-2">
+              <div v-for="skillSmall in skillSmalls" class="col badge p-2 m-1 bg-primary" style="font-size: 15px">
+                {{ skillSmall }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-12 col-12">
+        <h2>Others</h2>
+        <div class="row m-2">
+          <div v-for="(skillSmalls, skillBig) in skills.other" class="col-4">
+            <p class="fw-bold pt-2">{{ skillBig }}</p>
+            <div class="row p-2">
+              <div v-for="(skillSmall, a) in skillSmalls" class="col badge p-2 m-1 bg-primary" style="font-size: 15px">
+                {{ a }} {{ skillSmall === "" ? "" : `: ` + skillSmall }}
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -26,8 +57,8 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-sm-12 col-md-6 border-bottom my-2" v-for="(exp, ix) in experiences">
-        <div class="fw-bold">{{ ix + 1 }}</div>
+      <div class="col-sm-12 col-md-12 border-bottom my-2" v-for="(exp, ix) in experiences">
+        <div><p class="fw-bold">{{ ix + 1 }}.</p></div>
         <div class="row">
           <div class="col-lg-8 col-12">
             <h3 v-if="exp.link"><a :href="exp.link" class="link text-decoration-none">{{ exp.title }}</a></h3>
@@ -46,35 +77,7 @@
       </div>
 
     </div>
-    <div class="row g-5">
-      <div class="col-lg-6 col-12">
-        <h2>Programming</h2>
-        <div class="row">
-          <div v-for="(skillSmalls, skillBig) in skills.programming" class="col-4 border">
-            <p class="fw-bold">{{ skillBig }}</p>
-            <div class="row p-2">
-              <div v-for="skillSmall in skillSmalls" class="col badge m-1 bg-primary">
-                {{ skillSmall }}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6 col-12">
-        <h2>Others</h2>
-        <div class="row">
-          <div v-for="(skillSmalls, skillBig) in skills.other" class="col-4 border">
-            <p class="fw-bold">{{ skillBig }}</p>
-            <div class="row p-2">
-              <div v-for="(skillSmall, a) in skillSmalls" class="col badge m-1 bg-primary">
-                {{a}}  {{skillSmall === "" ? "" : `:` + skillSmall }}
-              </div>
-            </div>
-          </div>
-        </div>
 
-      </div>
-    </div>
 
   </div>
 </template>
@@ -82,7 +85,6 @@
 import ScrollParallax from 'vue3-parallax/src/components/ScrollParallax.vue';
 import BaseImage from "@/components/BaseImage.vue";
 import {defineComponent} from "vue";
-
 export default defineComponent({
   name: "Release",
   components: {BaseImage, ScrollParallax},
@@ -90,7 +92,7 @@ export default defineComponent({
     return {
       experiences: [
         {
-          title: "2D & 3D Multispectral Computer Vision for Tree Species Classification",
+          title: "FRModel: 2D & 3D Multispectral Computer Vision for Tree Species Classification",
           place: "NTU",
           link: `https://github.com/Eve-ning/FRModel`,
           position: `Research Assistant`,
@@ -98,10 +100,46 @@ export default defineComponent({
           desc: `Developed a Python PyPi package solution to aid researchers in analysing drone-captured 3D LiDAR data and 2D Spectrogram GEOTIFF images for tree-segmentation using machine learning.`,
         },
         {
+          title: `Anatomy of A Document Scanner with OpenCV2`,
+          place: `NTU`,
+          time: `Dec 2021`,
+          desc: `
+          Created an online Heroku-hosted Django-framework Python App to explore the inner workings of a document scanner self-developed using OpenCV2.
+          Using a series of contour extractors, filters, thresholds and many other OpenCV2 functions, it yields rectangular-like objects within an image.
+          `,
+        },
+        {
+          title: `Document Understand (CV + NLP)`,
+          place: `IMDA (Infocomm Media Development Authority)`,
+          time: `Jan 2022 - Now`,
+          desc: `
+          On top of scanning documents, automatically detecting & understanding shipping labels is in high demand.
+          This project aims to extract information of box labels automatically on portable devices.
+          I'm working on the CV-side of this project.
+          `,
+        },
+        {
+          title: `glcmbin5: Open Sourced Binned Cython 5 Feature GLCM for Computer Vision`,
+          place: `NTU`,
+          link: `https://github.com/Eve-ning/glcmbin5`,
+          time: `May 2019 - Now	`,
+          desc: `Optimized GLCM processing of partitioned multispectral images using Cython, ~600 times faster
+          than traditional for-loop processing & significant reduction in memory size with optimal memory usage.
+          This is achieved using binning before GLCM processing, significantly reducing required GLCM size.
+          Furthermore, the entire GLCM is never stored, instead only single GLCM windows are calculated and discarded as soon as the required features are calculated.`,
+        },
+        {
+          title: `FRModel-Streamlit: FRModel on the cloud.`,
+          place: `NTU`,
+          time: `Nov 2021 - Now`,
+          desc: `During the FRModel project, team members were having trouble running the code on various platforms.
+          Thus born FRModel-Streamlit, which migrates important CV functions to the cloud, hosted by Streamlit!`,
+        },
+        {
           title: `Data Migration Intern`,
           place: `KPMG Singapore`,
           time: `Apr 2019`,
-          desc: `Migrated 1 TB MySQL database dump to CSV/MS Excel. Despite MySQL, nor SQL libraries in Python are available due to security. I migrated most of the database over using base Python and Excel."`,
+          desc: `Migrated 1 TB MySQL database dump to CSV/MS Excel. Despite MySQL, nor SQL libraries in Python are available due to security. I migrated most of the database over using base Python and Excel.`,
         },
         {
           title: `Database Administrator`,
@@ -120,13 +158,6 @@ export default defineComponent({
           place: `ASME IES-NTU (American Society of Mechanical Engineers, Institution of Engineers)`,
           time: `Feb 2021`,
           desc: `Hosted a 3h workshop on "Advanced Python" for 40 undergraduates. I spoke about common practical usages and applications of Python beyond theory and academics. :Not limited to Python Package Design, IDEs, Best code practices.`,
-        },
-        {
-          title: `glcmbin5: Open Sourced Binned Cython 5 Feature GLCM for Computer Vision`,
-          place: `GitHub`,
-          link: `https://github.com/Eve-ning/glcmbin5`,
-          time: `May 2019 - July 2019	`,
-          desc: `Optimized GLCM processing of partitioned multispectral images using Cython, ~800 times faster than traditional for-loop processing & significant reduction in memory size with optimal memory usage. This is achieved using binning before GLCM processing, significantly reducing required GLCM size. Furthermore, the entire GLCM is never stored, instead only single GLCM windows are calculated and discarded as soon as the required features are calculated.`,
         },
         {
           title: `My Website: Eve-ning.github.io`,
@@ -187,12 +218,13 @@ export default defineComponent({
       ],
       skills: {
         programming: {
-          Python: ["numpy", "plotly", "gdal", "matplotlib", "pandas", "opencv2", "tensorflow", "keras", "cython", "xgboost"],
+          Python: ["numpy", "plotly", "gdal", "matplotlib", "pandas", "pillow",
+            "opencv2", "tensorflow", "keras", "cython", "xgboost"],
           R: ['dplyr', 'ggplot2', 'rshiny'],
-          'MS Office': ['Excel', 'Access'],
+          'MS Office / Google': ['Excel', 'Access', 'Apps Script', 'Google Sheets'],
           Databases: ['MySQL', 'PostgreSQL'],
           'Cloud Platform': ['Azure', 'Heroku', 'Streamlit'],
-          'Web Dev': ["HTML", "CSS", "JS", "Vue.JS", "RShiny", "Django", "BS 4/5", "TypeScript"],
+          'Web Dev': ["HTML", "CSS", "JS", "Vue.JS", "RShiny", "Django", "Bootstrap 4/5", "TypeScript", "npm"],
           'C#': ['Unity'],
           'C++': ['Qt'],
           Git: ['Github'],
@@ -201,17 +233,17 @@ export default defineComponent({
           Arduino: [],
         },
         other: {
-          art: {
-            "Photoshop": "2D Design",
-            "Cinema4D": "3D Design",
-            "Adobe XD": "UI Design",
-            "CLIP STUDIO": "2D Drawing",
+          Art: {
+            "Photoshop": "",
+            "Cinema4D": "",
+            "Adobe XD": "",
+            "CLIP STUDIO": "",
           },
-          languages: {
+          Languages: {
             "English": "",
             "Chinese": "",
           },
-          other: {
+          Other: {
             "2D/3D Data Visualization": "",
             "Code Documentation": "",
             "Research Report Writing": "",
@@ -225,12 +257,4 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.title-number {
-  font: 80px "Times New Roman", sans-serif;
-
-}
-
-.title-meta {
-  font: 50px "Times New Roman", sans-serif;
-}
 </style>
