@@ -1,0 +1,217 @@
+<template>
+  <div class="container">
+    <div class="row">
+      <div class="col-6">
+        <h1 class="">John Chang</h1>
+      </div>
+      <div class="col-6">
+        <h5 class="text-end">Undergraduate in Info. Eng. & Media @ NTU</h5>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        Pursuing Data Science & Programming R&D as a Passion & Career
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        Trying out Creative Digital Media on the side
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        Contact me through e-mail @ dev_evening@hotmail.com
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <h1>Experience</h1>
+
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6" v-for="exp in experiences">
+
+        <h2 v-if="exp.link"><a :href="exp.link" class="link text-decoration-none">{{ exp.title }}</a></h2>
+        <h2 v-else>{{ exp.title }}</h2>
+        <h3>{{ exp.place }}</h3>
+        <h3>{{ exp.time }}</h3>
+        <p class="p-2">{{ exp.desc }}</p>
+      </div>
+
+    </div>
+    <div class="row">
+      <div class="col-6" v-for="(skill, cat) in skills">
+        <h1>{{ cat }}</h1>
+        <div v-for="(skillSmalls, skillBig) in skill" class="row">
+          <div class="col">
+            <p class="fw-bold">{{ skillBig }}</p>
+            <div class="row">
+              <div  v-for="skillSmall in skillSmalls" class="col-3">
+                {{ skillSmall }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</template>
+<script lang="ts">
+import ScrollParallax from 'vue3-parallax/src/components/ScrollParallax.vue';
+import BaseImage from "@/components/BaseImage.vue";
+import {defineComponent} from "vue";
+
+export default defineComponent({
+  name: "Release",
+  components: {BaseImage, ScrollParallax},
+  data() {
+    return {
+      experiences: [
+        {
+          title: "2D & 3D Multispectral Computer Vision for Tree Species Classification",
+          place: "NTU",
+          link: `https://github.com/Eve-ning/FRModel`,
+          position: `Research Assistant`,
+          time: `Aug 2020 – Now`,
+          desc: `Developed a Python PyPi package solution to aid researchers in analysing drone-captured 3D LiDAR data and 2D Spectrogram GEOTIFF images for tree-segmentation using machine learning.`,
+        },
+        {
+          title: `Data Migration Intern`,
+          place: `KPMG Singapore`,
+          time: `Apr 2019`,
+          desc: `Migrated 1 TB MySQL database dump to CSV/MS Excel. Despite MySQL, nor SQL libraries in Python are available due to security. I migrated most of the database over using base Python and Excel."`,
+        },
+        {
+          title: `Database Administrator`,
+          place: `Singapore Police Force`,
+          time: `Aug 2017 – Apr 2019`,
+          desc: `Created a database system for the Emergency Response Team Training Unit to facilitate data-collection and querying of 600 officers. I use MS Access & Excel w/ SQL to create this pipeline.`,
+        },
+        {
+          title: "Freelancer Committee Member",
+          place: `NTU MLDA@EEE (Machine Learning & Data Analytics)`,
+          time: `Mar 2020`,
+          desc: `Presented a 1h30m "Intro to Python" Workshop for 30 undergraduates. This transitions to learning Machine Learning with PyTorch, Keras & Tensorflow in subsequent workshops.`,
+        },
+        {
+          title: "Key Speaker",
+          place: `ASME IES-NTU :(NTU American Society of Mechanical Engineers, Institution of Engineers)`,
+          time: `Feb 2021`,
+          desc: `Hosted a 3h workshop on "Advanced Python" for 40 undergraduates. I spoke about common practical usages and applications of Python beyond theory and academics. :Not limited to Python Package Design, IDEs, Best code practices.`,
+        },
+        {
+          title: `glcmbin5: Open Sourced Binned Cython 5 Feature GLCM for Computer Vision`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/glcmbin5`,
+          time: `May 2019 - July 2019	`,
+          desc: `Optimized GLCM processing of partitioned multispectral images using Cython, ~800 times faster than traditional for-loop processing & significant reduction in memory size with optimal memory usage. This is achieved using binning before GLCM processing, significantly reducing required GLCM size. Furthermore, the entire GLCM is never stored, instead only single GLCM windows are calculated and discarded as soon as the required features are calculated.`,
+        },
+        {
+          title: `My Website: Eve-ning.github.io`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/Eve-ning.github.io`,
+          time: `Aug 2021 - Now`,
+          desc: `Created my own website hosted by GitHub using Vue.JS & Bootstrap 5 !`,
+        },
+        {
+          title: `reamberPy: Open Sourced Python Package Game Add-on`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/reamberPy`,
+          time: `May 2020 - July 2021`,
+          desc: `Developed and maintained an open-source Python PyPi package for rhythm-game developers. Used modern Python practises such as stubs, dataclasses & metaprogramming.`,
+        },
+        {
+          title: `ARXScore: Open Sourced Python XGBoost Game Difficulty Prediction`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/ARXScore`,
+          time: `July 2021 - Now`,
+          desc: `Using Player Time-Series performance & extracted features from Rhythm Game Maps, I train an XGBoost Regression Model to predict future Player Time-Series performance & output a singular descriptor for difficulty.`,
+        },
+        {
+          title: `EveningAzure / EveningHeroku: A Django Web App for reamberPy`,
+          place: `GitHub`,
+          link: `https://evening-osu.herokuapp.com/analytics/render/`,
+          time: `July 2021 - Now`,
+          desc: `Using Player Time-Series performance & extracted features from Rhythm Game Maps, I train an XGBoost Regression Model to predict future Player Time-Series performance & output a singular descriptor for difficulty.`,
+        },
+        {
+          title: `numpy_as_strided_guide: A LaTeX guide for NumPy's as_strided`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/numpy_as_strided_guide`,
+          time: `Dec 2020`,
+          desc: `Using a LaTeX, I created a guide on NumPy's as_strided to clarify doubts`,
+        },
+        {
+          title: `reamber: Open Sourced C++ Windows UI Game Add-on`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/reamber`,
+          time: `Dec 2017 - Apr 2020`,
+          desc: `Developed and maintained an open-source C++ Qt Window UI for rhythm-game developers.`,
+        },
+        {
+          title: `vsrgtools: Open Sourced R Package`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/vsrgtools`,
+          time: `Jun 2019 - Aug 2019`,
+          desc: `Developed and maintained an open-source R Package for Rhythm Game Developers. This contains many processing tools for maps, including an ad-hoc difficulty calculator & RCpp optimized functions`,
+        },
+        {
+          title: `vsrgtools_ui: Web App Implementation of vsrgtools`,
+          place: `GitHub`,
+          link: `https://github.com/Eve-ning/vsrgtools_ui`,
+          time: `May 2019 - July 2019`,
+          desc: `Uploaded a Web App done in Rshiny to shinyapps.io to demonstrate vsrgtools difficulty parsing.`,
+        }
+      ],
+      skills: {
+        programming: {
+          Python: ["numpy", "plotly", "gdal", "matplotlib", "pandas", "opencv2", "tensorflow", "keras", "cython", "xgboost"],
+          Git: ['Github'],
+          LaTeX: [],
+          'Web Dev': ["HTML / CSS", "Vue.JS", "RShiny", "Django", "Bootstrap 4/5"],
+          Arduino: [],
+          'C#': ['Unity'],
+          'C++': ['Qt'],
+          Java: ['TomCat', 'JAVA EE'],
+          R: ['dplyr', 'ggplot2', 'rshiny'],
+          'MS Office': ['Excel', 'Access'],
+          Databases: ['MySQL', 'PostgreSQL'],
+          'Cloud Platform': ['Azure', 'Heroku', 'Streamlit']
+        },
+        art: {
+          "Photoshop": [],
+          "Cinema4D": [],
+          "Adobe XD": [],
+          "CLIP STUDIO": [],
+        },
+        languages: {
+          "English": [],
+          "Chinese": [],
+        },
+        other: {
+          "2D/3D Data Visualization": [],
+          "Code Documentation": [],
+          "Research Report Writing": [],
+          "Mentoring": [],
+        }
+      }
+    }
+  },
+});
+</script>
+
+<style scoped>
+.title-number {
+  font: 80px "Times New Roman", sans-serif;
+
+}
+
+.title-meta {
+  font: 50px "Times New Roman", sans-serif;
+}
+</style>
