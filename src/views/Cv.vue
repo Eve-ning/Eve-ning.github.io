@@ -1,58 +1,62 @@
 <template>
-  <div class="container">
+  <div class="container p-3">
     <div class="row">
-      <div class="col-6">
-        <h1 class="">John Chang</h1>
-      </div>
-      <div class="col-6">
-        <h5 class="text-end">Undergraduate in Info. Eng. & Media @ NTU</h5>
+      <div class="col-12"><p class="text-secondary">curriculum vitae</p></div>
+      <div class="col-sm-12 col-md-3"><h1><span class="text-primary">John</span> Chang</h1></div>
+      <div class="col-sm-12 col-md-9"><h1 class="text-sm-end text-start">Undergraduate in Info. Eng. & Media @ NTU</h1>
       </div>
     </div>
-    <div class="row">
-      <div class="col">
-        Pursuing Data Science & Programming R&D as a Passion & Career
+    <div class="row py-4 ps-4">
+      <div class="col-12">
+        <h3 class="text-primary">Pursuing Data Science / Programming / R&D as Passion & Career</h3>
       </div>
-    </div>
-    <div class="row">
-      <div class="col">
-        Trying out Creative Digital Media on the side
+      <div class="col-12">
+        <h4 class="text-secondary">Creative Digital Media as a Hobby</h4>
       </div>
-    </div>
-
-    <div class="row">
-      <div class="col">
-        Contact me through e-mail @ dev_evening@hotmail.com
+      <div class="col-12">
+        <h5 class="text-secondary">Contact me through e-mail @ <a href="mailto:dev_evening@hotmail.com">dev_evening@hotmail.com</a>
+        </h5>
       </div>
     </div>
 
-    <div class="row">
+    <div class="row border-bottom mb-3">
       <div class="col">
         <h1>Experience</h1>
 
       </div>
     </div>
     <div class="row">
-      <div class="col-6" v-for="exp in experiences">
-
-        <h2 v-if="exp.link"><a :href="exp.link" class="link text-decoration-none">{{ exp.title }}</a></h2>
-        <h2 v-else>{{ exp.title }}</h2>
-        <h3>{{ exp.place }}</h3>
-        <h3>{{ exp.time }}</h3>
-        <p class="p-2">{{ exp.desc }}</p>
+      <div class="col-sm-12 col-md-6 border-bottom my-2" v-for="(exp, ix) in experiences">
+        <div class="fw-bold">{{ ix + 1 }}</div>
+        <div class="row">
+          <div class="col-lg-8 col-12">
+            <h3 v-if="exp.link"><a :href="exp.link" class="link text-decoration-none">{{ exp.title }}</a></h3>
+            <h3 v-else>{{ exp.title }}</h3>
+          </div>
+          <div class="col-lg-4 col-12">
+            <h5 class="text-end">@ {{ exp.place }}</h5>
+            <h5 class="text-end">{{ exp.time }}</h5>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <p class="p-2">{{ exp.desc }}</p>
+          </div>
+        </div>
       </div>
 
     </div>
-    <div class="row">
-      <div class="col-6" v-for="(skill, cat) in skills">
-        <h1>{{ cat }}</h1>
-        <div v-for="(skillSmalls, skillBig) in skill" class="row">
-          <div class="col">
-            <p class="fw-bold">{{ skillBig }}</p>
-            <div class="row">
-              <div  v-for="skillSmall in skillSmalls" class="col-3">
-                {{ skillSmall }}
+    <div class="row p-3 g-5">
+      <div class="col-lg-6 col-12" v-for="(skill, cat) in skills">
+        <div class="row">
+          <h1 class="col-12 pb-3">{{ cat }}</h1>
+          <div v-for="(skillSmalls, skillBig) in skill" class="col-4 p-2 border">
+              <p class="fw-bold">{{ skillBig }}</p>
+              <div class="row">
+                <div v-for="skillSmall in skillSmalls" class="col">
+                  {{ skillSmall }}
+                </div>
               </div>
-            </div>
           </div>
         </div>
 
@@ -100,7 +104,7 @@ export default defineComponent({
         },
         {
           title: "Key Speaker",
-          place: `ASME IES-NTU :(NTU American Society of Mechanical Engineers, Institution of Engineers)`,
+          place: `ASME IES-NTU (American Society of Mechanical Engineers, Institution of Engineers)`,
           time: `Feb 2021`,
           desc: `Hosted a 3h workshop on "Advanced Python" for 40 undergraduates. I spoke about common practical usages and applications of Python beyond theory and academics. :Not limited to Python Package Design, IDEs, Best code practices.`,
         },
@@ -171,17 +175,17 @@ export default defineComponent({
       skills: {
         programming: {
           Python: ["numpy", "plotly", "gdal", "matplotlib", "pandas", "opencv2", "tensorflow", "keras", "cython", "xgboost"],
-          Git: ['Github'],
-          LaTeX: [],
-          'Web Dev': ["HTML / CSS", "Vue.JS", "RShiny", "Django", "Bootstrap 4/5"],
-          Arduino: [],
-          'C#': ['Unity'],
-          'C++': ['Qt'],
-          Java: ['TomCat', 'JAVA EE'],
           R: ['dplyr', 'ggplot2', 'rshiny'],
           'MS Office': ['Excel', 'Access'],
           Databases: ['MySQL', 'PostgreSQL'],
-          'Cloud Platform': ['Azure', 'Heroku', 'Streamlit']
+          'Cloud Platform': ['Azure', 'Heroku', 'Streamlit'],
+          'Web Dev': ["HTML", "CSS", "JS", "Vue.JS", "RShiny", "Django", "BS 4/5", "TypeScript"],
+          'C#': ['Unity'],
+          'C++': ['Qt'],
+          Git: ['Github'],
+          Java: ['TomCat', 'JAVA EE'],
+          LaTeX: ['Mathcha', 'Tikz'],
+          Arduino: [],
         },
         art: {
           "Photoshop": [],

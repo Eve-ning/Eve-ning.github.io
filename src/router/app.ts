@@ -19,6 +19,7 @@ const pascalNames: Array<string> = [
   "Contact",
   "Release",
   "Cv",
+  "Test",
 ];
 for (const pascal of pascalNames) {
   const kebab: string = pascal

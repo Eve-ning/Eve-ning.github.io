@@ -1,6 +1,6 @@
 <template>
-  <div class="py-2">
-    <nav class="navbar navbar-expand-lg navbar-light pb-2 text-center">
+  <div class="container-fluid">
+    <nav class="navbar navbar-expand-lg navbar-light pb-2 text-center row">
       <div class="col">
         <img
           src="@/assets/logo.svg"
@@ -10,17 +10,6 @@
         />
       </div>
       <div class="col">
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarText"
-          aria-controls="navbarText"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
         <div
           class="collapse navbar-collapse d-flex justify-content-around"
           id="navbarText"
@@ -45,9 +34,9 @@
       </div>
     </nav>
     <nav
-      class="navbar-light text-center d-flex justify-content-around shadow-sm bg-light"
+      class="navbar-light text-center d-flex justify-content-around shadow-sm bg-light row"
     >
-      <div v-for="(link, ix) in secondary_links" :key="link.href">
+      <div v-for="(link, ix) in secondary_links" :key="link.href" class="col-12 col-md-3 col-lg-2">
         <router-link
           :class="{ active: ix === 0 }"
           class="nav-link fst-italic text-secondary"
