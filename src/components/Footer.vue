@@ -3,7 +3,7 @@
     <nav
       class="navbar-light text-center d-flex justify-content-center shadow-sm "
     >
-      <div v-for="(link, ix) in links" :key="link.href" class="">
+      <div v-for="link in links" :key="link.href" class="">
         <a
           class="btn btn-outline-primary shadow-sm fw-bolder"
           aria-current="page"

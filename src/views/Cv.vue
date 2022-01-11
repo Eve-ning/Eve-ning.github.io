@@ -2,8 +2,8 @@
   <div class="container p-3">
     <div class="row">
       <div class="col-12"><p class="text-secondary">curriculum vitae</p></div>
-      <div class="col-sm-12 col-md-3"><h1><span class="text-primary">John</span> Chang</h1></div>
-      <div class="col-sm-12 col-md-9"><h1 class="text-sm-end text-start">Undergraduate in Info. Eng. & Media @ NTU</h1>
+      <div class="col-sm-12 col-md-4"><h1><span class="text-primary">John</span> Chang | <span class="text-danger">Evening</span></h1></div>
+      <div class="col-sm-12 col-md-8"><h1 class="text-sm-end text-start">Undergraduate in Info. Eng. & Media @ NTU</h1>
       </div>
     </div>
     <div class="row py-4 ps-4">
@@ -46,17 +46,30 @@
       </div>
 
     </div>
-    <div class="row p-3 g-5">
-      <div class="col-lg-6 col-12" v-for="(skill, cat) in skills">
+    <div class="row g-5">
+      <div class="col-lg-6 col-12">
+        <h2>Programming</h2>
         <div class="row">
-          <h1 class="col-12 pb-3">{{ cat }}</h1>
-          <div v-for="(skillSmalls, skillBig) in skill" class="col-4 p-2 border">
-              <p class="fw-bold">{{ skillBig }}</p>
-              <div class="row">
-                <div v-for="skillSmall in skillSmalls" class="col">
-                  {{ skillSmall }}
-                </div>
+          <div v-for="(skillSmalls, skillBig) in skills.programming" class="col-4 border">
+            <p class="fw-bold">{{ skillBig }}</p>
+            <div class="row p-2">
+              <div v-for="skillSmall in skillSmalls" class="col badge m-1 bg-primary">
+                {{ skillSmall }}
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-12">
+        <h2>Others</h2>
+        <div class="row">
+          <div v-for="(skillSmalls, skillBig) in skills.other" class="col-4 border">
+            <p class="fw-bold">{{ skillBig }}</p>
+            <div class="row p-2">
+              <div v-for="(skillSmall, a) in skillSmalls" class="col badge m-1 bg-primary">
+                {{a}}  {{skillSmall === "" ? "" : `:` + skillSmall }}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -187,21 +200,23 @@ export default defineComponent({
           LaTeX: ['Mathcha', 'Tikz'],
           Arduino: [],
         },
-        art: {
-          "Photoshop": [],
-          "Cinema4D": [],
-          "Adobe XD": [],
-          "CLIP STUDIO": [],
-        },
-        languages: {
-          "English": [],
-          "Chinese": [],
-        },
         other: {
-          "2D/3D Data Visualization": [],
-          "Code Documentation": [],
-          "Research Report Writing": [],
-          "Mentoring": [],
+          art: {
+            "Photoshop": "2D Design",
+            "Cinema4D": "3D Design",
+            "Adobe XD": "UI Design",
+            "CLIP STUDIO": "2D Drawing",
+          },
+          languages: {
+            "English": "",
+            "Chinese": "",
+          },
+          other: {
+            "2D/3D Data Visualization": "",
+            "Code Documentation": "",
+            "Research Report Writing": "",
+            "Mentoring": "",
+          }
         }
       }
     }
