@@ -53,11 +53,12 @@ export default defineComponent({
             "Specifically made to cycle through all types of patterns within 2 minutes, it colours the playfield with prismatic patterns."
         },
         {
-          title: "",
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "Sanji Juunihun",
+          artist: "TAKU INOUE & Hoshimachi Suisei",
+          stage: "Round of 16",
+          version: "CHANGE THE WORLD",
+          desc: "Moving with the flow: The map takes you through highs & lows of the climaxes, " +
+            "emphasizing all the sweet spots with bursts and smooth grooves with graces. It's an experience."
         },
         {
           title: "",
