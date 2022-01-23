@@ -61,18 +61,23 @@ export default defineComponent({
             "emphasizing all the sweet spots with bursts and smooth grooves with graces. It's an experience."
         },
         {
-          title: "",
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "Phalanx",
+          artist: "USAO",
+          stage: "Quarterfinals",
+          version: "SKY_PIERCER",
+          desc: "Another banger by USAO. Speedy rolls accentuate the rumbles in the bass, " +
+            "heavy chords keeps the bangin' rhythm. This map goes lightspeed while keeping " +
+            "the movement smooth, making it a true test of speed & synchronization."
         },
         {
-          title: "",
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "Nhelv",
+          artist: "Silentroom",
+          stage: "Quarterfinals",
+          version: "Divergence & Convergence",
+          desc: "I would call it a grail map, something absolutely magnificent and grandeur. " +
+            "Every single sound manually tuned to describe its shape, form & colour. " +
+            "It's an enigma yet a beauty, all elements synergize with each other to " +
+            "form an expression of my perception."
         },
         {
           title: "",
