@@ -80,28 +80,52 @@ export default defineComponent({
             "form an expression of my perception."
         },
         {
-          title: "",
+          title: "Jasmine Tea Girl",
+          artist: "polysha",
+          stage: "Semifinals",
+          version: "Shimmer",
+          desc: "A simple, straightforward chordjack map. " +
+            "Mapped as I loved the song, and the stella convert was too difficult! " +
+            "Though it's the least expressive map in the pack, " +
+            "I kept it here as a buffer between the halves of the pack. Enjoy on rates!"
+        },
+        {
+          title: "", // k
           artist: "",
           stage: "",
           version: "",
           desc: ""
         },
         {
-          title: "",
+          title: "", // l
           artist: "",
           stage: "",
           version: "",
           desc: ""
         },
         {
-          title: "",
+          title: "", // n
           artist: "",
           stage: "",
           version: "",
           desc: ""
         },
         {
-          title: "",
+          title: "", // k
+          artist: "",
+          stage: "",
+          version: "",
+          desc: ""
+        },
+        {
+          title: "", // b
+          artist: "",
+          stage: "",
+          version: "",
+          desc: ""
+        },
+        {
+          title: "", // tb
           artist: "",
           stage: "",
           version: "",

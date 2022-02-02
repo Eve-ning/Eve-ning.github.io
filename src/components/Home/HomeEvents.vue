@@ -31,10 +31,15 @@ export default defineComponent({
   } {
     return {
       standardEvents: [
+        { href: "#", title: "I am on internship as an AI Scientist o wo)b" },
         { href: "#", title: "Reservist is done :D" },
         { href: "#", title: "Reservist, see you soon!" }
       ],
       vsrgEvents: [
+        {
+          href: "/#/release",
+          title: "Added 3 more maps to express",
+        },
         {
           href: "/#/release",
           title: "New Map Pack: express",
