@@ -90,18 +90,23 @@ export default defineComponent({
             "I kept it here as a buffer between the halves of the pack. Enjoy on rates!"
         },
         {
-          title: "", // k
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "USAO",
+          artist: "Knight Rider (Camellia's \"Knightstyle Razor-psy-harp\" Remix)",
+          stage: "Finals",
+          version: "En Garde+ (Evening's Nouveau Flip)",
+          desc: "An upgrade from my Knight Rider En Garde map," +
+            "this features more detailed & complex sequences while maintaining smooth flow. " +
+            "Expressing the high-energy of the song with simple yet dense patterns " +
+            "makes this extremely comfortable & fun!"
         },
         {
-          title: "", // l
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "Junk",
+          artist: "Life is PIANO",
+          stage: "Finals",
+          version: "Life is COLABOO",
+          desc: "Somehow we got 8 people on this. An excellent map to play on rates too! " +
+            "Though just chordjacks, you can feel differing expressions from different mappers, " +
+            "making it a unique expression map in this pack."
         },
         {
           title: "", // n
