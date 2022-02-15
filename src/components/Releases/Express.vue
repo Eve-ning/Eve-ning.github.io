@@ -2,6 +2,7 @@
   <div class="container">
     <h1 class="p-5 border-bottom text-center">express</h1>
     <h5 class="fst-italic border-bottom text-center pb-2 mb-5">Music will define Movement.</h5>
+    <h5 class="fst-italic border-bottom text-center pb-2 mb-5">We are the artists, performers & the performance.</h5>
 
     <div class="row g-4 pb-5 ">
       <div v-for="(song, ix) of songs_" :key="song.title" class="col-6 border-bottom"
@@ -90,8 +91,8 @@ export default defineComponent({
             "I kept it here as a buffer between the halves of the pack. Enjoy on rates!"
         },
         {
-          title: "USAO",
-          artist: "Knight Rider (Camellia's \"Knightstyle Razor-psy-harp\" Remix)",
+          title: "Knight Rider (Camellia's \"Knightstyle Razor-psy-harp\" Remix)",
+          artist: "USAO",
           stage: "Finals",
           version: "En Garde+ (Evening's Nouveau Flip)",
           desc: "An upgrade from my Knight Rider En Garde map," +
@@ -100,8 +101,8 @@ export default defineComponent({
             "makes this extremely comfortable & fun!"
         },
         {
-          title: "Junk",
-          artist: "Life is PIANO",
+          title: "Life is PIANO",
+          artist: "Junk",
           stage: "Finals",
           version: "Life is COLABOO",
           desc: "Somehow we got 8 people on this. An excellent map to play on rates too! " +
@@ -109,32 +110,47 @@ export default defineComponent({
             "making it a unique expression map in this pack."
         },
         {
-          title: "", // n
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "name of oath", // n
+          artist: "void feat. kotsukimiya, Gt. eba",
+          stage: "Grand Finals",
+          version: "Covenant",
+          desc: "A beautiful track on BMS delay. Respect to HiHiHiTHER's stella version. " +
+            "A smoother rendition that features 2 distinct parts, one for the vocals and another for " +
+            "the magnificent guitar solo. Though it seems random & chaotic, there's a theoretical " +
+            "arrangement for all patterns that expresses the power & emotion of the song. " +
+            "One of the last few planned maps for this MWC, but it never ends."
         },
         {
-          title: "", // k
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "Killing Rhythm (Camellia's \"Khaotic Re-Rhythmization\" Remix)", // k
+          artist: "DJ Myosuke",
+          stage: "Grand Finals",
+          version: "De-cadence",
+          desc: "A barrage of explosives rhythms, which is the focal of the map. It features 3 sections: " +
+            "First targets physical, second mental & a balance on the third. It's difficult to describe " +
+            "the expression of the map in words, it's tightly knits with the abrasiveness of the song. " +
+            "One thing's for sure, it invokes a sense of fear & dominance when I tested it, it's odd."
         },
         {
-          title: "", // b
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "KillerBeast", // b
+          artist: "Camellia",
+          stage: "Grand Finals",
+          version: "Rampage",
+          desc: "A collab with Remuring. I mapped the second part. One of my first times trying to map " +
+            "high level LNs, thankfully hybrids allowed me to pivot off of the rice sections quite well. " +
+            "While I can't guarantee the perfect expression, it's an important milestone to push through. " +
+            "In the future, we will try to improve the depiction & add colour. "
         },
         {
-          title: "", // tb
-          artist: "",
-          stage: "",
-          version: "",
-          desc: ""
+          title: "Duplicity Shade", // tb
+          artist: "Hyun feat. Sennzai",
+          stage: "Grand Finals",
+          version: "Metamorphosis",
+          desc: "The final map of MWC, collabing with 5 other mappers. It truly paints a wonderful collage. " +
+            "It's impossible to create a unified expression with other souls, " +
+            "however the combination still makes another distinct expression, " +
+            "that makes Duplicity Shade unique. " +
+            "Masters of their own mapping language, blending together to cohesively translate a single track, " +
+            "it makes you wonder if it's ever possible to replicate this ever again."
         },
       ]
     }
