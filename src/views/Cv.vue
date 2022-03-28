@@ -2,9 +2,10 @@
   <div class="container p-3">
     <div class="row">
       <div class="col-12"><p class="text-secondary">curriculum vitae</p></div>
-      <div class="col-sm-12 col-md-4"><h1><span class="text-primary">John</span> Chang | <span class="text-danger">Evening</span>
+      <div class="col-sm-12 col-md-4"><h1><span class="text-primary">John</span> Chang
       </h1></div>
       <div class="col-sm-12 col-md-8"><h1 class="text-sm-end text-start">Undergraduate in Info. Eng. & Media @ NTU</h1>
+        <h3 class="text-sm-end text-start text-danger">GPA 4.6</h3>
       </div>
     </div>
     <div class="row py-4 ps-4">
@@ -70,8 +71,8 @@
           </div>
         </div>
         <div class="row">
-          <div class="col-12">
-            <p class="p-2">{{ exp.desc }}</p>
+          <div class="col-10">
+            <p class="p-2" style="white-space: pre-line" v-html="exp.desc"/>
           </div>
         </div>
       </div>
@@ -109,7 +110,7 @@ export default defineComponent({
           `,
         },
         {
-          title: `Document Understand (CV + NLP)`,
+          title: `Document Understanding (CV + NLP)`,
           place: `IMDA (Infocomm Media Development Authority)`,
           time: `Jan 2022 - Now`,
           desc: `
@@ -119,21 +120,47 @@ export default defineComponent({
           `,
         },
         {
-          title: `glcmbin5: Open Sourced Binned Cython 5 Feature GLCM for Computer Vision`,
+          title: `Vertical Scrolling Rhythm Game Difficulty Estimation`,
+          place: `NTU`,
+          time: `Mar 2022 - Now`,
+          desc: `A self-proposed research project under the Research Apprentice Programme (RAP) in NTU. We explore machine learning methods to estimate the difficulty of a rhythm game.
+
+          As an avid hobbyist in rhythm gaming, I notice huge research gaps in difficulty estimation of maps. These unsatisfactory estimations causes unfair recommendations and bad player rankings.
+
+          In this project, we set to use Deep Neural Networks to solve this issue. We use modern solutions such as Google Cloud, BigQuery, Collaborative Filtering and more exciting technologies.
+
+          It's in the early-stages, and I'm working with like-minded international player researchers.
+          `,
+        },
+        {
+          title: `glcmbin5_cupy: Open Sourced Binned Cython 5 Feature GLCM for Computer Vision in CUDA`,
+          place: `NTU`,
+          link: `https://github.com/Eve-ning/glcmbin5_cupy`,
+          time: `Feb 2022 - Now	`,
+          desc: `Re-implemented the GLCM on CUDA through CuPy. Failing to implement GPU usage on Cython, we resort to coding it in CUDA.
+
+          This has shown excellent initial results in time taken and reliability, yielding almost a 6000x efficiency increase, attributed to its in-Python compilation & GPU allocation methods.
+
+          Learning from the Cython implementation mistakes, we employed heavy Unit Testing to ensure correct output. This project is still ongoing
+          `,
+        },
+        {
+          title: `glcmbin5: Open Sourced Binned Cython 5 Feature GLCM for Computer Vision in Cython`,
           place: `NTU`,
           link: `https://github.com/Eve-ning/glcmbin5`,
           time: `May 2019 - Now	`,
-          desc: `Optimized GLCM processing of partitioned multispectral images using Cython, ~600 times faster
-          than traditional for-loop processing & significant reduction in memory size with optimal memory usage.
-          This is achieved using binning before GLCM processing, significantly reducing required GLCM size.
-          Furthermore, the entire GLCM is never stored, instead only single GLCM windows are calculated and discarded as soon as the required features are calculated.`,
+          desc: `Optimized GLCM processing of partitioned multispectral images using Cython, ~600 times faster than traditional for-loop processing & significant reduction in memory size with optimal memory usage.
+
+          This is achieved using binning before GLCM processing, significantly reducing required GLCM size. Furthermore, the entire GLCM is never stored, instead only single GLCM windows are calculated and discarded as soon as the required features are calculated.
+
+          This project is now superseded by its CuPy Implementation variant
+          `,
         },
         {
           title: `FRModel-Streamlit: FRModel on the cloud.`,
           place: `NTU`,
           time: `Nov 2021 - Now`,
-          desc: `During the FRModel project, team members were having trouble running the code on various platforms.
-          Thus born FRModel-Streamlit, which migrates important CV functions to the cloud, hosted by Streamlit!`,
+          desc: `During the FRModel project, team members were having trouble running the code on various platforms. Thus born FRModel-Streamlit, which migrates important CV functions to the cloud, hosted by Streamlit!`,
         },
         {
           title: `Data Migration Intern`,
@@ -157,7 +184,8 @@ export default defineComponent({
           title: "Key Speaker",
           place: `ASME IES-NTU (American Society of Mechanical Engineers, Institution of Engineers)`,
           time: `Feb 2021`,
-          desc: `Hosted a 3h workshop on "Advanced Python" for 40 undergraduates. I spoke about common practical usages and applications of Python beyond theory and academics. :Not limited to Python Package Design, IDEs, Best code practices.`,
+          desc: `Hosted a 3h workshop on "Advanced Python" for 40 undergraduates. I spoke about common practical usages and applications of Python beyond theory and academics.
+          Not limited to Python Package Design, IDEs, Best code practices.`,
         },
         {
           title: `My Website: Eve-ning.github.io`,
@@ -218,18 +246,18 @@ export default defineComponent({
       ],
       skills: {
         programming: {
-          Python: ["numpy", "plotly", "gdal", "matplotlib", "pandas", "pillow",
-            "opencv2", "tensorflow", "keras", "cython", "xgboost"],
+          Python: ["numpy", "plotly", "gdal", "matplotlib", "pandas", "pillow", "scikit"],
+          "Python ML": ["pytorch", "opencv2", "tensorflow", "keras", "cython", "xgboost", "cupy (CUDA)"],
           R: ['dplyr', 'ggplot2', 'rshiny'],
-          'MS Office / Google': ['Excel', 'Access', 'Apps Script', 'Google Sheets'],
-          Databases: ['MySQL', 'PostgreSQL'],
-          'Cloud Platform': ['Azure', 'Heroku', 'Streamlit'],
+          'MS Office / Google': ['MS Excel', 'MS Access', 'Apps Script', 'Google Sheets'],
+          Databases: ['MySQL', 'PostgreSQL', 'Google SQL'],
+          'Cloud Platform': ['Azure', 'Heroku', 'Streamlit', 'Google Cloud', 'AWS'],
           'Web Dev': ["HTML", "CSS", "JS", "Vue.JS", "RShiny", "Django", "Bootstrap 4/5", "TypeScript", "npm"],
           'C#': ['Unity'],
-          'C++': ['Qt'],
-          Git: ['Github'],
+          'C++': ['Qt', 'Boost'],
+          Git: ['GitHub', 'GitLab'],
           Java: ['TomCat', 'JAVA EE'],
-          LaTeX: ['Mathcha', 'Tikz'],
+          LaTeX: ['Mathcha', 'Tikz', 'Overleaf'],
           Arduino: [],
         },
         other: {
@@ -243,9 +271,16 @@ export default defineComponent({
             "English": "",
             "Chinese": "",
           },
+          Management: {
+            "Agile": "",
+            "Scrum": "",
+            "Jira": "",
+            "Confluence": "",
+          },
           Other: {
             "2D/3D Data Visualization": "",
             "Code Documentation": "",
+            "Unit/Integration Testing": "",
             "Research Report Writing": "",
             "Mentoring": "",
           }
