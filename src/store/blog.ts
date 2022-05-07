@@ -3,6 +3,7 @@ import { createStore } from "vuex";
 const blogStore = createStore({
   state: {
     blogTitles: [
+      "osu! LN Release Strain Hot Fix",
       "Laplace for Circuits",
       "osu! Reference BPM Exploit",
       "SM Snapping",
