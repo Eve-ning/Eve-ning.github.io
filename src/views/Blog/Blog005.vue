@@ -5,14 +5,16 @@
     <p>I'll simply give you a foo.bar invitation link.
       I hope you share them if you get more referral links!</p>
 
+    <hr/>
+
     <h1>How to Participate?</h1>
 
     <p>Read the problem below and write Python 2.7 code that passes all test cases and runs the fastest!</p>
 
-    <h2>Timeline</h2>
+    <h2>Deadline</h2>
 
     <p>
-      You have until <b>20th Jun 2022 1200H SGT (UTC+08)</b>
+      You have till <b>20th Jun 2022 1200H SGT (UTC+08)</b>
       to submit a solution to me on Twitter/osu! DM using GitHub Gist or even a Repo.
     </p>
 
@@ -20,20 +22,23 @@
 
     <h2>Difficulty?</h2>
     <p>
-      I attempted to replicate difficulty of foo.bar, note that you need to pass Levels 1-3 in foo.bar
+      I tried to replicate difficulty of foo.bar. You need to pass Levels 1-3 in foo.bar
       to invite someone else! I'm hoping to choose someone who can do that, so we can share infinitely :)
     </p>
     <p>
       Passing level 4 will give you another invite! However, it'll be more difficult.
     </p>
 
+    <hr/>
     <h1>Rules</h1>
 
     <ol>
       <li>Must pass all test cases</li>
       <li>Only use inbuilt libraries</li>
-      <li>Fastest code wins</li>
+      <li>Fastest performing code wins (not how fast you code or submit)</li>
     </ol>
+
+    <hr/>
 
     <h1>Context</h1>
 
@@ -99,6 +104,8 @@ Col 1 + Col 3 = 2^0 + 2^2 = 5
 
     <h2>Examples</h2>
 
+    <hr/>
+
     <code>Encoding: [3,3,1,1]</code>
 
     <pre>
@@ -115,6 +122,9 @@ Column 4 | . . . . |
       <li>All jack are 1 index apart</li>
       <li>4 >= 4 notes in that jack sequence</li>
     </ol>
+
+    <hr/>
+
     <code>Encoding: [11,6,15,13,11]</code>
 
     <pre>
@@ -126,6 +136,8 @@ Column 4 | O . O O O |
 
     <p>This pattern is NOT vibruh. There exists no 4 jack notes in succession</p>
 
+    <hr/>
+
     <code>Encoding: [9,14,9,14,9]</code>
 
     <pre>
@@ -136,10 +148,14 @@ Column 4 | O O O O O |
            ^--(A)--^
     </pre>
 
+    <p>This pattern is vibruh</p>
+
     <ol>
       <li>All jack are 1 index apart</li>
       <li>5 >= 4 notes in that jack sequence</li>
     </ol>
+
+    <hr/>
 
     <h1>Manip-Gang (Level 2)</h1>
 
@@ -162,6 +178,8 @@ Column 4 | O O O O O |
 
     <h2>Examples</h2>
 
+    <hr/>
+
     <code>Encoding: [3,12,2,5,8,3,4,8,15]</code>
 
     <pre>
@@ -178,6 +196,9 @@ Column 4 | . O . . O . . O O |
       <li>the gap between each note &le; 2</li>
       <li>Does not qualify as a vibruh pattern.</li>
     </ol>
+
+    <hr/>
+
     <code>Encoding: [3,0,2,13,0,4,8]</code>
 
     <pre>
@@ -201,6 +222,8 @@ Column 4 | . . . O . . O |
       </li>
     </ol>
 
+    <hr/>
+
     <code>Encoding: [15,3,12,15,0,15]</code>
 
     <pre>
@@ -218,6 +241,8 @@ Column 4 | O . O O . O |
       <li>no >= 4 notes in succession</li>
     </ol>
 
+    <hr/>
+
     <h1>Foo.Bar requirements</h1>
 
     <ol>
@@ -225,6 +250,8 @@ Column 4 | O . O O . O |
       <li>Must be programmatic (no loading solutions from files)</li>
       <li>Must be as fast as possible (no brute force)</li>
     </ol>
+
+    <hr/>
 
     <h1>Test Cases</h1>
 
