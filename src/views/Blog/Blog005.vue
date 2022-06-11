@@ -27,6 +27,14 @@
       Passing level 4 will give you another invite! However, it'll be more difficult.
     </p>
 
+    <h1>Rules</h1>
+
+    <ol>
+      <li>Must pass all test cases</li>
+      <li>Only use inbuilt libraries</li>
+      <li>Fastest code wins</li>
+    </ol>
+
     <h1>Context</h1>
 
     <p>You are sent as an undercover BAT to discover gang-affiliated activities within Town Forky.</p>
@@ -218,12 +226,6 @@ Column 4 | O . O O . O |
       <li>Must be as fast as possible (no brute force)</li>
     </ol>
 
-    <h1>Judgement</h1>
-
-    <ol>
-      <li>Must pass all test cases</li>
-      <li>Fastest code wins</li>
-    </ol>
     <h1>Test Cases</h1>
 
     <p>There are no hidden test cases, however, make sure all of these pass.</p>
