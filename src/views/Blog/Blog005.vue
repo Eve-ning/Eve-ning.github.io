@@ -37,7 +37,7 @@
       <li>Only use inbuilt libraries</li>
       <li>Fastest performing code wins (not how fast you code or submit).</li>
       <ol>
-        <li><a href="https://ideone.com/9DcfAJ">Find the template and execute your code here.</a></li>
+        <li><a href="https://www.jdoodle.com/ia/s8M">Find the template and execute your code here.</a></li>
         <li>I will try to run your code 10 times, the fastest time will be used</li>
       </ol>
     </ol>
@@ -263,9 +263,9 @@ Column 4 | O . O O . O |
 
     <p>Use the following template script & compiler to time yourself.</p>
 
-    <a href="https://ideone.com/9DcfAJ">Find the template and execute your code here.</a>
+    <a href="https://www.jdoodle.com/ia/s8M">Find the template and execute your code here.</a>
 
-    <p>I get around 2.5ms so try to aim around that</p>
+    <p>I get around 2s so try to aim around that</p>
 
     <pre>
 # Feel free to add more functions
@@ -300,7 +300,7 @@ def benchmark():
 
 
 t = timeit.timeit('benchmark()', "from __main__ import benchmark", number=10000)
-print("Time Taken (ms): ", t * 1000)
+print("Time Taken (s): ", t)
     </pre>
 
   </div>
