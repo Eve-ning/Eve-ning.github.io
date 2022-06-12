@@ -35,7 +35,11 @@
     <ol>
       <li>Must pass all test cases</li>
       <li>Only use inbuilt libraries</li>
-      <li>Fastest performing code wins (not how fast you code or submit)</li>
+      <li>Fastest performing code wins (not how fast you code or submit).</li>
+      <ol>
+        <li><a href="https://ideone.com/9DcfAJ">Find the template and execute your code here.</a></li>
+        <li>I will try to run your code 10 times, the fastest time will be used</li>
+      </ol>
     </ol>
 
     <hr/>
@@ -257,20 +261,29 @@ Column 4 | O . O O . O |
 
     <p>There are no hidden test cases, however, make sure all of these pass.</p>
 
-    <p>Use the following script to time yourself.</p>
+    <p>Use the following template script & compiler to time yourself.</p>
 
-    <p>I get around 2s for <code>t</code> so try to aim around that</p>
+    <a href="https://ideone.com/9DcfAJ">Find the template and execute your code here.</a>
+
+    <p>I get around 2.5ms so try to aim around that</p>
 
     <pre>
+# Feel free to add more functions
+
+def solution(pattern):
+    # Insert your solution here!
+    return
+
 import timeit
 
 test_cases = [
     [[3, 12, 3, 12, 3, 12], 'Manip Gang'],  # Jumptrill
-    [[1, 1, 1, 1], 'Vibruh Gang'],  # Col 1 Vibro
+    [[2, 1, 1, 1, 1], 'Vibruh Gang'],  # Col 1 Vibro
     [[1, 2, 4, 8, 1, 2, 4, 8], ''],  # Roll
 
     # Examples
-    [[2, 1, 1, 1, 1], 'Vibruh Gang'],
+    [[1, 1, 1, 1], 'Vibruh Gang'],
+    [[3, 3, 1, 1], 'Vibruh Gang'],
     [[3, 12, 2, 5, 8, 3, 4, 8, 15], 'Manip Gang'],
     [[15, 3, 12, 15, 0, 15], 'Manip Gang'],
     [[9, 14, 9, 14, 9], 'Vibruh Gang'],
@@ -280,15 +293,14 @@ test_cases = [
     [[11, 6, 15, 13, 11], ''],
 ]
 
-
-def run():
+def benchmark():
     for test_case in test_cases:
         assert solution(test_case[0]) == test_case[1]
         assert solution(list(reversed(test_case[0]))) == test_case[1]
 
 
-t = timeit.timeit('run()', "from __main__ import run", number=10000)
-
+t = timeit.timeit('benchmark()', "from __main__ import benchmark", number=10000)
+print("Time Taken (ms): ", t * 1000)
     </pre>
 
   </div>
