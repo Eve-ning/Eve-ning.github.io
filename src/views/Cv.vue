@@ -112,11 +112,17 @@ export default defineComponent({
         {
           title: `Document Understanding (CV + NLP)`,
           place: `IMDA (Infocomm Media Development Authority)`,
-          time: `Jan 2022 - Now`,
+          time: `Jan 2022 - June 2022`,
           desc: `
-          On top of scanning documents, automatically detecting & understanding shipping labels is in high demand.
-          This project aims to extract information of box labels automatically on portable devices.
-          I'm working on the CV-side of this project.
+          On top of scanning documents, detecting & understanding shipping labels is in high demand in
+          Singapore Small-to-medium enterprises (SMEs). This project aims to deploy an open-source solution rivaling
+          SOTA algorithms for box label information extraction on portable devices.
+
+          Participating in an agile team, I developed the back-end Python OOP architecture and CI/CD Testing pipelines
+          for CV + NLP evaluation on GitLab. Furthermore, researched on CV (with KVP) with PaddleOCR & AWS Textract.
+
+          Successfully deployed a scalable, maintainable architecture with robust documentation for knowledge transfer
+          to future interns.
           `,
         },
         {
@@ -133,11 +139,11 @@ export default defineComponent({
           `,
         },
         {
-          title: `glcmbin5_cupy: Open Sourced Binned Cython 5 Feature GLCM for Computer Vision in CUDA`,
+          title: `glcm-cupy: Open-Source Binned 5-Feature GLCM in CuPy for Computer Vision in CUDA`,
           place: `NTU`,
-          link: `https://github.com/Eve-ning/glcmbin5_cupy`,
+          link: `https://github.com/Eve-ning/glcm-cupy`,
           time: `Feb 2022 - Now	`,
-          desc: `Re-implemented the GLCM on CUDA through CuPy. Failing to implement GPU usage on Cython, we resort to coding it in CUDA.
+          desc: `Re-implemented the GLCM on CUDA through CuPy.
 
           This has shown excellent initial results in time taken and reliability, yielding almost a 6000x efficiency increase, attributed to its in-Python compilation & GPU allocation methods.
 
