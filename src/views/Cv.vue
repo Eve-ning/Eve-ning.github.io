@@ -20,15 +20,15 @@
 
     <div class="row border-bottom mb-2">
       <div class="col">
-        <h1>Skills</h1>
+        <h1 class="bi-check">Skills</h1>
       </div>
     </div>
     <div class="row p-3">
       <div class="col-lg-9 col-12 border-end">
-        <h2>Programming</h2>
+        <h2 class="bi-code-square">Programming</h2>
         <div class="row m-2">
           <div v-for="(skillSmalls, skillBig) in skills.programming" class="col-3">
-            <p class="fw-bold pt-2">{{ skillBig }}</p>
+            <p class="fw-bold pt-2 border-bottom border-3">{{ skillBig }}</p>
             <div class="row p-1">
               <div v-for="skillSmall in skillSmalls" class="col badge p-2 m-1 bg-primary" style="font-size: 13px">
                 {{ skillSmall }}
@@ -38,10 +38,10 @@
         </div>
       </div>
       <div class="col-lg-3 col-12">
-        <h2>Others</h2>
+        <h2 class="bi-brush">Others</h2>
         <div class="row m-2">
           <div v-for="(skillSmalls, skillBig) in skills.other" class="col-12">
-            <p class="fw-bold pt-2">{{ skillBig }}</p>
+            <p class="fw-bold pt-2 border-bottom border-3">{{ skillBig }}</p>
             <div class="row p-1">
               <div v-for="(skillSmall, a) in skillSmalls" class="col badge p-2 m-1 bg-primary" style="font-size: 13px">
                 {{ a }} {{ skillSmall === "" ? "" : `: ` + skillSmall }}
@@ -52,20 +52,24 @@
       </div>
     </div>
 
-
-
-
     <div class="row border-bottom pb-3 mb-3">
       <div class="col-6">
-
         <div class="row">
           <div class="col">
             <h1 class="bi-award">Certifications</h1>
           </div>
         </div>
         <div class="list-group">
-          <a class="list-group-item text-primary fw-bold bi-link" href="https://learn.aisingapore.org/professionals/">AI FOR INDUSTRY® - Literacy in AI</a>
-          <a class="list-group-item text-primary fw-bold bi-link" href="https://learn.aisingapore.org/professionals/">AI FOR INDUSTRY® - Foundations in AI</a>
+          <a class="list-group-item text-primary fw-bold bi-code" href="https://learn.aisingapore.org/professionals/">AI
+            FOR INDUSTRY® - Literacy in AI</a>
+          <a class="list-group-item text-primary fw-bold bi-code" href="https://learn.aisingapore.org/professionals/">AI
+            FOR INDUSTRY® - Foundations in AI</a>
+          <a class="list-group-item text-primary fw-bold bi-google"
+             href="https://www.coursera.org/professional-certificates/google-data-analytics">Google Data Analytics -
+            Foundations: Data, Data, Everywhere</a>
+          <a class="list-group-item text-primary fw-bold bi-google"
+             href="https://www.coursera.org/professional-certificates/google-data-analytics">Google Data Analytics - Ask
+            Questions to Make Data-Driven Decisions</a>
         </div>
       </div>
       <div class="col-6">
@@ -75,27 +79,34 @@
           </div>
         </div>
         <div class="list-group">
-          <a class="list-group-item text-primary fw-bold bi-pencil" href="https://www.ntu.edu.sg/education/undergraduate-research-experience-on-campus-(ureca)">Joined NTU URECA Programme!</a>
-          <a class="list-group-item text-primary fw-bold bi-pencil" href="https://www.ntu.edu.sg/research/research-careers/research-assistant-professorship-(rap)">Joined NTU RAP Programme!</a>
-          <a class="list-group-item text-primary fw-bold bi-check-square" href="https://aisingapore.org/student-outreach-programme/">Joined AI Singapore Student Outreach Programme!</a>
-          <a class="list-group-item text-primary fw-bold bi-check-square" href="https://grow.google/intl/ALL_sg/">Accepted into NTU-Google Scholarship! (Grow with Google)</a>
-          <a class="list-group-item text-primary fw-bold bi-calendar" href="https://github.com/Eve-ning">Coded for over 5 years!</a>
-          <a class="list-group-item text-primary fw-bold bi-star" href="https://github.com/Eve-ning">50 total GitHub Stars!</a>
+          <a class="list-group-item text-primary fw-bold bi-pencil"
+             href="https://www.ntu.edu.sg/education/undergraduate-research-experience-on-campus-(ureca)">Joined NTU
+            URECA Programme!</a>
+          <a class="list-group-item text-primary fw-bold bi-pencil"
+             href="https://www.ntu.edu.sg/research/research-careers/research-assistant-professorship-(rap)">Joined NTU
+            RAP Programme!</a>
+          <a class="list-group-item text-primary fw-bold bi-check-square"
+             href="https://aisingapore.org/student-outreach-programme/">Joined AI Singapore Student Outreach
+            Programme!</a>
+          <a class="list-group-item text-primary fw-bold bi-check-square" href="https://grow.google/intl/ALL_sg/">Accepted
+            into NTU-Google Scholarship! (Grow with Google)</a>
+          <a class="list-group-item text-primary fw-bold bi-calendar" href="https://github.com/Eve-ning">Coded for over
+            5 years!</a>
+          <a class="list-group-item text-primary fw-bold bi-star" href="https://github.com/Eve-ning">50 total GitHub
+            Stars!</a>
         </div>
       </div>
     </div>
 
-
-
-
     <div class="row border-bottom mb-3">
       <div class="col">
-        <h1>Experience</h1>
+        <h1 class="bi-gear">Experience</h1>
       </div>
     </div>
 
-    <div class="row border-bottom mb-4" v-for="(exp, ix) in experiences">
-      <div class="col-lg-9 col-12 border-start border-2">
+    <div class="row mb-2" v-for="(exp, ix) in experiences">
+      <div class="col-lg-9 col-12 border-start border-secondary" :class="{'border-3': ix % 2 === 1}">
+        <p class="bi-text-paragraph text-secondary fst-italic">{{ ix }}</p>
         <p class="h5">
           <a class="text-primary text-decoration-none bi-arrows-angle-expand"
              data-bs-toggle="collapse"
@@ -111,12 +122,13 @@
         </p>
         <div class="row collapse" :id="`expCollapse${ix}`">
           <div class="col-12">
-            <p v-if="exp.link"><a :href="exp.link" class="link text-decoration-none fw-bold bi-link">Link To Project</a>
+            <p v-if="exp.link">
+              <a :href="exp.link" class="link text-decoration-none fw-bold bi-link">Link To Project</a>
             </p>
           </div>
           <div class="row">
             <div class="col">
-              <p style="white-space: pre-line" v-html="exp.desc.trim()"/>
+              <p style="white-space: pre-line" v-html="trim(exp.desc)"/>
             </div>
           </div>
         </div>
@@ -137,6 +149,7 @@ import ScrollParallax from 'vue3-parallax/src/components/ScrollParallax.vue';
 import BaseImage from "@/components/BaseImage.vue";
 import {defineComponent} from "vue";
 
+const r = RegExp("\n");
 export default defineComponent({
   name: "Release",
   components: {BaseImage, ScrollParallax},
@@ -187,8 +200,8 @@ export default defineComponent({
           desc: `
           Computer Vision is sometimes a mystery, as a school mini-project, I unpacked it and explained it to peers.
 
-          Using a series of contour extractors, filters, thresholds and many other OpenCV2 functions, it yields
-          rectangular-like objects within an image.
+          Using a series of contour extractors, filters, thresholds and other OpenCV2 functions, it yields
+          rectangular-like boundaries. These are then drawn on the image to illustrate the separation via CV.
 
           To share my findings, I created & deployed online a Heroku-hosted Django-framework Python App. This allows my
           peers to try out this method with their mobile devices.
@@ -458,6 +471,11 @@ export default defineComponent({
       }
     }
   },
+  methods: {
+    trim: function (s: string) {
+      return s.trim().replaceAll(/(\S)\n/g, '$1</br>')
+    }
+  }
 });
 </script>
 
