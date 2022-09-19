@@ -217,7 +217,7 @@ export default defineComponent({
           time: `12/21`,
           summary: `How I explained Computer Vision Document Scanning to the Laymen`,
           badges: [`Cloud Computing`, `Image Processing`, `Show & Tell`],
-          link: `https://www.overleaf.com/project/6195f5d4390bec796f836e54`,
+          link: `https://www.overleaf.com/read/kbsbctmvyhwh`,
           desc: `
           Computer Vision is sometimes a mystery, as a school mini-project, I unpacked it and explained it to peers.
           (I got an A+!)

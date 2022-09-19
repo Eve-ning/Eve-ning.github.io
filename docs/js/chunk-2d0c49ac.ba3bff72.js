@@ -1,2 +1,0 @@
-(window["webpackJsonp"]=window["webpackJsonp"]||[]).push([["chunk-2d0c49ac"],{"3c17":function(e,n,c){"use strict";c.r(n);var t=c("7a23");function a(e,n,c,a,r,s){var i=Object(t["D"])("BaseImage");return Object(t["v"])(),Object(t["g"])("div",null,[Object(t["k"])(i,{title:"Art, Design & Media"})])}var r=c("bf33"),s={components:{BaseImage:r["a"]}},i=c("6b0d"),o=c.n(i);const b=o()(s,[["render",a]]);n["default"]=b}}]);
-//# sourceMappingURL=chunk-2d0c49ac.ba3bff72.js.map
