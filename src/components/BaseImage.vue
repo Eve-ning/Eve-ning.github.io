@@ -4,8 +4,7 @@
       <h1>{{ title }}</h1>
       <p>{{ randomImage.description }}</p>
       <p class="text-secondary mt-auto">
-        All images are by me!<br />
-        Contact me if you want the high resolution image :)
+        All images are by me!
       </p>
     </div>
     <div class="col-12 col-md-8 h-100">
