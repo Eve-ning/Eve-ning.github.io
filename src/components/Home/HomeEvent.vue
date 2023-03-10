@@ -10,8 +10,9 @@
         :class="{ active: ix === 0 }"
         aria-current="true"
       >
-        {{ event.title }}
+        <span>{{ event.title }}</span>
         <span v-if="event.href !== '#'"> >>> </span>
+        <b class="badge bg-secondary">{{ event.date }}</b>
       </a>
     </div>
   </div>

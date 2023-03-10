@@ -1,18 +1,10 @@
 <template>
   <div>
-    <div class="row border-bottom border-4">
-      <h1>News!</h1>
-    </div>
-
-    <div class="row py-3">
-      <div class="col">
-        <HomeEvent :events="standardEvents" />
-      </div>
-    </div>
+    <HomeEvent :events="standardEvents"/>
     <div class="row py-3">
       <div class="col">
         <h2>VSRG</h2>
-        <HomeEvent :events="vsrgEvents" />
+        <HomeEvent :events="vsrgEvents"/>
       </div>
     </div>
   </div>
@@ -20,46 +12,53 @@
 
 <script lang="ts">
 import HomeEvent from "@/components/Home/HomeEvent.vue";
-import { defineComponent } from "vue";
+import {defineComponent} from "vue";
 
 export default defineComponent({
   name: "HomeEvents",
-  components: { HomeEvent },
+  components: {HomeEvent},
   data(): {
-    standardEvents: Array<{ href: string; title: string }>;
-    vsrgEvents: Array<{ href: string; title: string }>;
+    standardEvents: Array<{ href: string; title: string, date: string }>;
+    vsrgEvents: Array<{ href: string; title: string, date: string }>;
   } {
     return {
       standardEvents: [
-        { href: "#", title: "I am in the midst of a house renovation, things will be slow!" },
-        { href: "#", title: "I am on internship as an AI Scientist o wo)b" },
-        { href: "#", title: "Reservist is done :D" },
-        { href: "#", title: "Reservist, see you soon!" }
+        {
+          href: "#",
+          title: "Last semester of school, will pause most hobbies! See you in July",
+          date: "10 Mar 2023"
+        },
       ],
       vsrgEvents: [
         {
+          href: "https://opal-ai.streamlit.app/",
+          title: "Deployed opal! My AI Score Prediction Service",
+          date: "7 Mar 2023"
+        },
+        {
           href: "https://osu.ppy.sh/beatmapsets/1825212#mania/3745767",
           title: "Japanese Soul Brothers Released! Thanks for the support ' w')9",
+          date: "10 Aug 2022"
         },
         {
           href: "/#/release",
           title: "Added 3 more maps to express",
+          date: "13 Feb 2022"
         },
         {
           href: "/#/release",
           title: "New Map Pack: express",
+          date: "9 Jan 2022"
         },
         {
           href: "https://osu.ppy.sh/beatmapsets/1647221#mania/3362200",
           title: "Shinbatsu Ranked!",
-        },
-        {
-          href: "https://share.streamlit.io/eve-ning/streamlit-example/analysis.py",
-          title: "re:amber deployed on Streamlit!",
+          date: "30 Dec 2021"
         },
         {
           href: "https://osu.ppy.sh/beatmapsets/1188950#mania/2477481",
           title: "xi - PEACE BREAKER Loved!",
+          date: "14 Dec 2021"
         },
       ],
     };
