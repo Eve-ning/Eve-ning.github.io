@@ -5,11 +5,11 @@
     >
       <div v-for="link in links" :key="link.href" class="">
         <a
-          class="btn btn-outline-primary shadow-sm fw-bolder"
+          class="btn btn-primary fw-bolder mx-1 font-monospace "
           aria-current="page"
           :href="link.href"
-          >{{ link.name }}</a
-        >
+          ><i class="bi" :class="link.logo"></i> </a        >
+
       </div>
     </nav>
   </div>
@@ -19,13 +19,14 @@
 export default {
   name: "Footer",
   data(): {
-    links: Array<{ href: string; name: string }>;
+    links: Array<{ href: string; logo: string, name: string }>;
   } {
     return {
       links: [
-        { href: "https://twitter.com/dev_evening", name: "Twitter" },
-        { href: "https://github.com/Eve-ning/", name: "GitHub" },
-        { href: "https://www.pixiv.net/en/users/9885588", name: "pixiv" },
+        { href: "https://www.linkedin.com/in/jcrq/",  logo: 'bi-linkedin', name: "LinkedIn" },
+        { href: "https://twitter.com/dev_evening",  logo: 'bi-twitter', name: "Twitter" },
+        { href: "https://github.com/Eve-ning/",  logo: 'bi-github', name: "GitHub" },
+        { href: "https://www.pixiv.net/en/users/9885588", logo: 'bi-brush', name: "pixiv" },
       ],
     };
   },
