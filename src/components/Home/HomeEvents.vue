@@ -25,6 +25,11 @@ export default defineComponent({
       standardEvents: [
         {
           href: "#",
+          title: "I passed the Google Professional ML Engineer Exam!",
+          date: "7 Jul 2023"
+        },
+        {
+          href: "#",
           title: "Last semester of school, will pause most hobbies! See you in July",
           date: "10 Mar 2023"
         },

@@ -12,7 +12,7 @@
       >
         <span>{{ event.title }}</span>
         <span v-if="event.href !== '#'"> >>> </span>
-        <b class="badge bg-secondary">{{ event.date }}</b>
+        <b class="badge mx-3 bg-secondary">{{ event.date }}</b>
       </a>
     </div>
   </div>
