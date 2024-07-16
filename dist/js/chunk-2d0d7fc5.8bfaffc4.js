@@ -1,2 +1,0 @@
-(window["webpackJsonp"]=window["webpackJsonp"]||[]).push([["chunk-2d0d7fc5"],{"78c1":function(n,e,c){"use strict";c.r(e);var t=c("7a23"),o={class:"container"};function a(n,e,c,a,s,d){return Object(t["v"])(),Object(t["g"])("div",o," hello you found my testing page how ")}var s=c("bf33"),d=Object(t["l"])({name:"Test",components:{BaseImage:s["a"]}}),r=c("6b0d"),u=c.n(r);const i=u()(d,[["render",a]]);e["default"]=i}}]);
-//# sourceMappingURL=chunk-2d0d7fc5.8bfaffc4.js.map
