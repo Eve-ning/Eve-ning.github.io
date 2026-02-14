@@ -41,7 +41,7 @@ import {defineComponent} from "vue";
 
 export default defineComponent({
   name: "Release",
-  components: {BaseImage, ScrollParallax},
+  components: {BaseImage},
   data() {
     return {
       songs: [

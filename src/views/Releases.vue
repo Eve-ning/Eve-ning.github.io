@@ -34,13 +34,12 @@
   </div>
 </template>
 <script lang="ts">
-import ScrollParallax from 'vue3-parallax/src/components/ScrollParallax.vue';
 import BaseImage from "@/components/BaseImage.vue";
 import {defineComponent} from "vue";
 
 export default defineComponent({
   name: "Release",
-  components: {BaseImage, ScrollParallax},
+  components: {BaseImage},
   data() {
     return {
       songs: [

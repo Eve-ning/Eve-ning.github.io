@@ -46,7 +46,7 @@ export default defineComponent({
           date: "10 Aug 2022"
         },
         {
-          href: "/#/release",
+          href: "/#/",
           title: "Added 3 more maps to express",
           date: "13 Feb 2022"
         },
