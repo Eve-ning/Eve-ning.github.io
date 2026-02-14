@@ -5,7 +5,7 @@ import blogStore from "./store/blog";
 import projectStore from "./store/projects";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
-import FontAwesomeIcon from "@/fa-icons.ts";
+import FontAwesomeIcon from "@/fa-icons";
 
 
 import { dom } from "@fortawesome/fontawesome-svg-core";
