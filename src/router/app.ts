@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
+import { RouteRecordRaw } from "vue-router";
 import Home from "../views/Home.vue";
 
 
@@ -18,7 +18,6 @@ const pascalNames: Array<string> = [
   "About",
   "Contact",
   "Release",
-  "Cv",
   "Test",
 ];
 for (const pascal of pascalNames) {
