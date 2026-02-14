@@ -48,27 +48,27 @@ export default defineComponent({
     }
   },
   mounted() {
-    let canvas = <HTMLCanvasElement>this.$refs.pattern;
-    let ctx = canvas.getContext("2d");
+    const canvas = this.$refs.pattern as HTMLCanvasElement;
+    const ctx = canvas.getContext("2d");
     ctx?.clearRect(0, 0, canvas.width, canvas.height);
-    let data = canvas.innerHTML;
+    const data = canvas.innerHTML;
     // Not too sure why there's a need to slice 1 but ok
 
-    let rowSplit = data.split(";").filter(a => a.trim().length !== 0).slice(1);
+    const rowSplit = data.split(";").filter(a => a.trim().length !== 0).slice(1);
     let row_i = 0, col_i = 0;
 
-    let width = canvas.width;
-    let height = canvas.height * 0.9;
-    let colWidth = width / this.keys;
-    let rowWidth = height / rowSplit.length;
-    let colThick = 0.92, rowThick = 0.6
-    let lnThick = 0.7
-    let linesDelay = this.lines;
+    const width = canvas.width;
+    const height = canvas.height * 0.9;
+    const colWidth = width / this.keys;
+    const rowWidth = height / rowSplit.length;
+    const colThick = 0.92, rowThick = 0.6
+    const lnThick = 0.7
+    const linesDelay = this.lines;
 
     ctx!.fillStyle = '#BBB'
     ctx!.strokeStyle = '#222'
 
-    for (let row of rowSplit) {
+    for (const row of rowSplit) {
       col_i = 0;
       if (!linesDelay || (rowSplit.length - row_i - 1) % linesDelay === 0) {
         ctx!.lineWidth = 1;
@@ -78,7 +78,7 @@ export default defineComponent({
         ctx!.lineTo(width, (row_i + 1) * rowWidth)
         ctx!.stroke();
       }
-      for (let col of row) {
+      for (const col of row) {
         ctx!.lineWidth = 1;
         ctx!.fillStyle = col_i % 2 === 0 ? '#7f7f7f' : '#a7a7a7'
         if (col !== " ") {
@@ -86,8 +86,7 @@ export default defineComponent({
           ctx!.strokeStyle = '#222'
           // LN Body
           if (col === "|" || col === "^") {
-            let args: [number, number, number, number]
-            args = [
+            const args: [number, number, number, number] = [
               col_i * colWidth + colWidth * (1 - colThick) / 2 + colWidth * (1 - lnThick) / 2,
               (row_i + 1) * rowWidth ,
               colWidth * colThick * lnThick,
@@ -106,8 +105,7 @@ export default defineComponent({
           }
           // Note
           if (col === "o" || col === "R" || col === "G" || col === "B" || col === "X" || col === "^") {
-            let args: [number, number, number, number]
-            args = [
+            const args: [number, number, number, number] = [
               col_i * colWidth + colWidth * (1 - colThick) / 2 ,
               (row_i + 2) * rowWidth,
               colWidth * colThick,

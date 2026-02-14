@@ -788,7 +788,9 @@ const rgStore = createStore({
   actions: {},
   modules: {},
   getters: {
-    tagTitles(state: State) {},
+    tagTitles(state: State) {
+      return Object.keys(state.patternMetas).map(key => state.patternMetas[key].title);
+    },
   },
 });
 export type { Pattern };

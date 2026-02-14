@@ -59,7 +59,8 @@ export default defineComponent({
       const t = images[Math.floor(Math.random() * images.length)];
       return {
         description: t.description,
-        src: `/src/assets/backgrounds/${t.src}`
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        src: require("@/assets/backgrounds/" + t.src)
       };
     },
   },
