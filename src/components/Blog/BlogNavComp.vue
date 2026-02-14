@@ -32,7 +32,7 @@ export default defineComponent({
       return store.state.blogTitles;
     },
     currentPageIx(): number {
-      return <number>this.$route.meta.ix;
+      return this.$route.meta.ix as number;
     }
   },
 });

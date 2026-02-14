@@ -5,7 +5,7 @@
 
       <div class="fw-bold fst-italic text-end text-primary">{{keys}}K</div>
     </div>
-    <p v-for="tag in tagTitles" :key="tag" class="tag btn btn-secondary">{{tag}} </p>
+    <p v-for="tag in tagTitles" :key="tag" class="tag btn btn-secondary">{{tag}}</p>
     <canvas class="p-3 rounded-3 border bg-light mt-auto"
             ref="pattern"
             :width="width"

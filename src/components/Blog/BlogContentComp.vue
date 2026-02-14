@@ -19,7 +19,7 @@ export default defineComponent({
   components: {SeparatorComp},
   methods: {
     getBlogTitle(): string {
-      return <string> this.$route.meta.title;
+      return this.$route.meta.title as string;
     }
   }
 });

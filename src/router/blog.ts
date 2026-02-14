@@ -9,7 +9,7 @@ const blogCount = store.state.blogTitles.length;
 const blogRoute: RouteRecordRaw = {
   path: "/blog",
   name: "Blog",
-  component: () => import("@/views/Blog.vue"),
+  component: () => import("@/views/BlogView.vue"),
   children: [],
   redirect: `/blog/${ixTo3(blogCount - 1)}`,
 };

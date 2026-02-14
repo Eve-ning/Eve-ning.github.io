@@ -56,11 +56,14 @@ export default defineComponent({
       description: string;
       src: string;
     } {
-      let t = images[Math.floor(Math.random() * images.length)];
-      t.src = require("@/assets/backgrounds/" + t.src);
-      return t;
+      const t = images[Math.floor(Math.random() * images.length)];
+      return {
+        description: t.description,
+        src: `/src/assets/backgrounds/${t.src}`
+      };
     },
   },
+
   beforeMount(): void {
     this.randomImage = this.getRandomImage(this.images);
   },

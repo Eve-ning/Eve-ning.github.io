@@ -154,8 +154,8 @@ export default defineComponent({
   },
   computed: {
     songs_(): Array<{title:string, artist:string, stage:string, version:string}> {
-      let a = this.songs;
-      for (let i of a){
+      const a = this.songs;
+      for (const i of a){
         i.artist  = i.artist  === "" ? "_".repeat(Math.random() * 20 + 5) : i.artist
         i.title   = i.title   === "" ? "_".repeat(Math.random() * 20 + 5) : i.title
         i.stage   = i.stage   === "" ? "_".repeat(Math.random() * 20 + 5) : i.stage

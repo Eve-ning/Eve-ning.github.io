@@ -1,12 +1,13 @@
 import { RouteRecordRaw } from "vue-router";
-import Home from "../views/Home.vue";
+import HomeView from "@/views/HomeView.vue";
+
 
 
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
     name: "Home",
-    component: Home,
+    component: HomeView,
   },
 ];
 
@@ -29,7 +30,7 @@ for (const pascal of pascalNames) {
   routes.push({
     path: "/" + kebab.toString(),
     name: pascal,
-    component: () => import("@/views/" + pascal + ".vue"),
+    component: () => import("@/views/" + pascal + "View.vue"),
   });
 }
 export default routes;
