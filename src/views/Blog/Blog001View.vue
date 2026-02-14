@@ -522,7 +522,7 @@
 import { defineComponent } from "vue";
 
 export default defineComponent({
-  name: "Blog001",
+  name: "Blog001View",
   mounted() {
     return this.$emit("title", "Hey!");
   },

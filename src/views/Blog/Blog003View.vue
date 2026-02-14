@@ -343,10 +343,10 @@
 import { defineComponent } from "vue";
 
 export default defineComponent({
-  name: "Blog003",
+  name: "Blog003View",
 
   mounted() {
-    let mathjax = document.createElement("script");
+    const mathjax = document.createElement("script");
     mathjax.setAttribute(
       "src",
       "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"
@@ -355,7 +355,7 @@ export default defineComponent({
     document.head.appendChild(mathjax);
 
     // This will call MathJax to re-render the content again.
-    let mathjaxconf = document.createElement("script");
+    const mathjaxconf = document.createElement("script");
     mathjaxconf.innerHTML = 'MathJax.Hub.Queue(["Typeset",MathJax.Hub]);';
     document.head.appendChild(mathjaxconf);
   },

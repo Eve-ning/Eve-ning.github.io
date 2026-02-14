@@ -52,7 +52,7 @@
 
 <script lang="ts">
 export default {
-  name: "Nav",
+  name: "NavComp",
   data(): {
     primary_links: Array<{ href: string; name: string }>;
     secondary_links: Array<{ href: string; name: string }>;

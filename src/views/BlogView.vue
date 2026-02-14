@@ -1,13 +1,13 @@
 <template xmlns="http://www.w3.org/1999/xhtml">
   <div>
-    <BaseImage title="Blog" />
+    <BaseImageComp title="Blog" />
     <div class="container-fluid">
       <div class="row py-4">
         <div class="col-lg-3 col-12 border p-5">
-          <BlogNav />
+          <BlogNavComp />
         </div>
         <div class="col-lg-7 col-12 border p-5">
-          <BlogContent />
+          <BlogContentComp />
         </div>
       </div>
     </div>
@@ -15,11 +15,11 @@
 </template>
 <script>
 
-import BaseImage from "@/components/BaseImage";
-import BlogContent from "@/components/Blog/BlogContent";
-import BlogNav from "@/components/Blog/BlogNav";
+import BaseImageComp from "@/components/BaseImageComp.vue";
+import BlogContentComp from "@/components/Blog/BlogContentComp.vue";
+import BlogNavComp from "@/components/Blog/BlogNavComp.vue";
 export default {
-  components: { BlogNav, BlogContent, BaseImage, },
+  components: { BlogNavComp, BlogContentComp, BaseImageComp, },
 };
 </script>
 

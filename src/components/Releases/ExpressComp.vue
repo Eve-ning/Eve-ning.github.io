@@ -35,12 +35,10 @@
   </div>
 </template>
 <script lang="ts">
-import BaseImage from "@/components/BaseImage.vue";
 import {defineComponent} from "vue";
 
 export default defineComponent({
-  name: "Release",
-  components: {BaseImage},
+  name: "ExpressComp",
   data() {
     return {
       songs: [

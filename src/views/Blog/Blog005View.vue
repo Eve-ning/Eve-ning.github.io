@@ -309,7 +309,7 @@ print("Time Taken (s): ", t)
 
 <script>
 export default {
-  name: "Blog005",
+  name: "Blog005View",
 };
 
 </script>

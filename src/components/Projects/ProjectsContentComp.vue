@@ -1,18 +1,6 @@
 <template>
   <div>
     <div class="container">
-      <!--      <div class="row g-5 pb-4 ">-->
-      <!--        <h1>Why I Program!</h1>-->
-      <!--        <div class="col-4 border-bottom" v-for="proj of motive" :key="proj.link">-->
-      <!--          <h2 v-html="proj.title"></h2>-->
-      <!--          <div v-html="proj.body"/>-->
-      <!--        </div>-->
-      <!--      </div>-->
-      <!--      <div class="row mb-3 mt-3 pt-4 pb-4 border-top border-bottom ">-->
-      <!--        <div class="col text-center text-secondary ">-->
-      <!--          <i class="fa fa-arrow-circle-down fa-3x"></i>-->
-      <!--        </div>-->
-      <!--      </div>-->
       <div class="row g-5">
         <h1>Major Projects</h1>
         <div class="col-6 border-bottom" v-for="proj of major" :key="proj.link">
@@ -27,7 +15,7 @@
         </div>
       </div>
 
-      <Separator />
+      <SeparatorComp />
 
       <div class="row g-5">
         <h1>Other Projects</h1>
@@ -46,7 +34,7 @@
         </div>
       </div>
 
-      <Separator />
+      <SeparatorComp />
     </div>
   </div>
 </template>
@@ -54,11 +42,11 @@
 <script>
 import { defineComponent } from "vue";
 import store from "@/store/projects";
-import Separator from "@/components/Common/Separator";
+import SeparatorComp from "@/components/Common/SeparatorComp.vue";
 
 export default defineComponent({
-  name: "ProjectsContent",
-  components: { Separator },
+  name: "ProjectsContentComp",
+  components: { SeparatorComp },
   computed: {
     // motive() { return store.state.motive },
     major() {

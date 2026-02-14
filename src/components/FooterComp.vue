@@ -17,7 +17,7 @@
 
 <script lang="ts">
 export default {
-  name: "Footer",
+  name: "FooterComp",
   data(): {
     links: Array<{ href: string; logo: string, name: string }>;
   } {

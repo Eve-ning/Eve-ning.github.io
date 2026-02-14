@@ -1,9 +1,9 @@
 <template>
   <div>
-    <BaseImage title="Good Evening." />
+    <BaseImageComp title="Good Evening." />
     <div class="container">
       <div class="row">
-        <Header subtitle="Thanks for visiting!">o wo)n~</Header>
+        <HeaderComp subtitle="Thanks for visiting!">o wo)n~</HeaderComp>
       </div>
       <div class="row">
         <div class="col">
@@ -25,7 +25,7 @@
           <p>Many pages are still under construction, please wait o wo)'</p>
         </div>
         <div class="col">
-          <HomeTopics class="border-bottom" :title="title" :content="content" />
+          <HomeTopicsComp class="border-bottom" :title="title" :content="content" />
         </div>
       </div>
     </div>
@@ -34,16 +34,15 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import HomeTopics from "@/components/Home/HomeEvents.vue";
-import Header from "@/components/Header.vue";
-import BaseImage from "@/components/BaseImage.vue";
+import HomeTopicsComp from "@/components/Home/HomeEventsComp.vue";
+import HeaderComp from "@/components/HeaderComp.vue";
+import BaseImageComp from "@/components/BaseImageComp.vue";
 
 export default defineComponent({
-  name: "Home",
   components: {
-    BaseImage,
-    Header,
-    HomeTopics,
+    BaseImageComp,
+    HeaderComp,
+    HomeTopicsComp,
   },
   data(): { title: string; content: string } {
     return {

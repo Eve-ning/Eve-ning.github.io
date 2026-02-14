@@ -15,7 +15,7 @@ import {defineComponent} from "vue";
 import store from "@/store/blog";
 
 export default defineComponent({
-  name: "BlogNav",
+  name: "BlogNavComp",
   methods: {
     setIx(i: number){
       store.dispatch('setBlogIx', i)
@@ -32,7 +32,7 @@ export default defineComponent({
       return store.state.blogTitles;
     },
     currentPageIx(): number {
-      return <number> this.$route.meta.ix;
+      return <number>this.$route.meta.ix;
     }
   },
 });

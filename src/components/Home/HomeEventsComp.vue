@@ -1,22 +1,22 @@
 <template>
   <div>
-    <HomeEvent :events="standardEvents"/>
+    <HomeEventComp :events="standardEvents"/>
     <div class="row py-3">
       <div class="col">
         <h2>VSRG</h2>
-        <HomeEvent :events="vsrgEvents"/>
+        <HomeEventComp :events="vsrgEvents"/>
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import HomeEvent from "@/components/Home/HomeEvent.vue";
+import HomeEventComp from "@/components/Home/HomeEventComp.vue";
 import {defineComponent} from "vue";
 
 export default defineComponent({
-  name: "HomeEvents",
-  components: {HomeEvent},
+  name: "HomeEventsComp",
+  components: {HomeEventComp},
   data(): {
     standardEvents: Array<{ href: string; title: string, date: string }>;
     vsrgEvents: Array<{ href: string; title: string, date: string }>;

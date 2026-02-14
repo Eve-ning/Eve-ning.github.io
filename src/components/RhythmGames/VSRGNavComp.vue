@@ -1,8 +1,10 @@
-<template></template>
+<template>
+  <div></div>
+</template>
 
 <script>
 export default {
-  name: "VSRGNav",
+  name: "VSRGNavComp",
 };
 </script>
 

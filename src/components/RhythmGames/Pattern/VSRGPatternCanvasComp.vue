@@ -21,7 +21,7 @@ import {defineComponent, PropType} from "vue";
 import rgStore, {Pattern} from "@/store/vsrgs";
 
 export default defineComponent({
-  name: "VSRGPatternCanvas",
+  name: "VSRGPatternCanvasComp",
   props: {
     width: {
       type: Number,

@@ -462,7 +462,7 @@
 
 <script>
 export default {
-  name: "Blog002",
+  name: "Blog002View",
   mounted() {
     return this.$emit("title", "Osu");
   },

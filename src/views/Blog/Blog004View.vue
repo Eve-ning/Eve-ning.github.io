@@ -105,7 +105,7 @@ Previous LN    [========]
     <h3>Previous Algorithm</h3>
     <ul>
       <li><code>bonus = 1</code> if the gap is &gt; 1 ms.</li>
-      <li><code>bonus = 0</code> if the gap is &lt = 1 ms.</li>
+      <li><code>bonus = 0</code> if the gap is &lt; = 1 ms.</li>
     </ul>
     <pre>
 1.0 +     +-----------------
@@ -137,7 +137,7 @@ Previous LN    [========]
 
 <script>
 export default {
-  name: "Blog004",
+  name: "Blog004View",
 };
 
 </script>

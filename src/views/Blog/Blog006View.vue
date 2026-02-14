@@ -111,7 +111,7 @@
 
 <script>
 export default {
-  name: "Blog006",
+  name: "Blog006View",
 };
 
 </script>

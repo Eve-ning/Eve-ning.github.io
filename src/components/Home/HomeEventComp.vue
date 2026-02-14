@@ -22,7 +22,7 @@
 import { defineComponent, PropType } from "vue";
 
 export default defineComponent({
-  name: "HomeEvent",
+  name: "HomeEventComp",
   props: {
     events: Array as PropType<Array<{ href: string; title: string }>>,
   },

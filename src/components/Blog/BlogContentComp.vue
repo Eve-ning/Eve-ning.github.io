@@ -1,7 +1,7 @@
 <template>
   <div>
     <h1 class="text-center">{{getBlogTitle()}}</h1>
-    <Separator/>
+    <SeparatorComp/>
     <router-view v-slot="{ Component }">
       <transition name="fade" mode="out-in">
         <component :is="Component" />
@@ -12,11 +12,11 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import Separator from "@/components/Common/Separator.vue";
+import SeparatorComp from "@/components/Common/SeparatorComp.vue";
 
 export default defineComponent({
-  name: "BlogContent",
-  components: {Separator},
+  name: "BlogContentComp",
+  components: {SeparatorComp},
   methods: {
     getBlogTitle(): string {
       return <string> this.$route.meta.title;
