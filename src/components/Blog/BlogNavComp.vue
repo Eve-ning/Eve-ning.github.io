@@ -17,9 +17,6 @@ import store from "@/store/blog";
 export default defineComponent({
   name: "BlogNavComp",
   methods: {
-    setIx(i: number){
-      store.dispatch('setBlogIx', i)
-    },
     ixToLink(ix: number) : string{
       return "/blog/" + ("00" + ix).slice(-3) + "/"
     },
