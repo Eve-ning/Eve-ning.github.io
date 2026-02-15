@@ -1,31 +1,64 @@
 <template>
   <div>
     <BaseImageComp title="Good Evening."/>
-    <div class="container">
-      <div class="row">
-        <HeaderComp subtitle="Thanks for visiting!">o wo)n~</HeaderComp>
-      </div>
-      <div class="row">
-        <div class="col">
-          <h1>Who Am I?</h1>
-          <div class="border-start ps-3 mt-4 border-3">
-            <p>
-              You may have heard of me from
-              <a class="text-decoration-none" href="https://osu.ppy.sh/"
-              >osu!mania</a
-              >. I'm a mapper there
-            </p>
-            <p>
-              I'm a <span class="fw-bold">Data Magician</span>! I have a passion
-              in transforming data!
-            </p>
-            <p>I too enjoy designing & photography on the side :D</p>
-          </div>
-          <h2>More details on the top navigation bar!</h2>
-          <p>Many pages are still under construction, please wait o wo)'</p>
+    <div class="container py-5">
+      <!-- Welcome Header -->
+      <div class="row mb-5">
+        <div class="col-12 text-center">
+          <h1 class="display-4 fw-bold text-primary mb-3">o wo)n~</h1>
+          <p class="lead text-secondary">Thanks for visiting!</p>
         </div>
-        <div class="col">
-          <HomeTopicsComp :content="content" :title="title" class="border-bottom"/>
+      </div>
+
+      <!-- Main Content Section -->
+      <div class="row g-4 mb-5">
+        <!-- About Me Card -->
+        <div class="col-12 col-lg-6">
+          <div class="card h-100 shadow-sm border-0 rounded-3">
+            <div class="card-body p-4">
+              <h2 class="card-title mb-4 d-flex align-items-center">
+                I'm Evening
+              </h2>
+              <div class="card-text">
+                <div class="mb-3 p-3 bg-light rounded-3">
+                  <p class="mb-2">
+                    <i class="bi bi-music-note-beamed text-primary me-2"></i>
+                    You may have heard of me from
+                    <a class="text-decoration-none fw-semibold" href="https://osu.ppy.sh/" target="_blank">
+                      osu!mania
+                    </a>
+                    as a decorated mapper there!
+                  </p>
+                </div>
+
+                <div class="mb-3 p-3 bg-gradient rounded-3" style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);">
+                  <p class="mb-0">
+                    <i class="bi bi-stars text-warning me-2"></i>
+                    I'm a <span class="fw-bold text-secondary">Full-Stack Software Engineer</span>!
+                  </p>
+                </div>
+
+                <div class="mb-4 p-3 bg-light rounded-3">
+                  <p class="mb-0">
+                    <i class="bi bi-palette text-success me-2"></i>
+                    I also enjoy designing & photography on the side :D
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events/News Card -->
+        <div class="col-12 col-lg-6">
+          <div class="card h-100 shadow-sm border-0 rounded-3">
+            <div class="card-body p-4">
+              <h2 class="card-title mb-4 d-flex align-items-center">
+                📰 Latest Updates
+              </h2>
+              <HomeTopicsComp/>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -35,24 +68,12 @@
 <script lang="ts">
 import {defineComponent} from "vue";
 import HomeTopicsComp from "@/components/Home/HomeEventsComp.vue";
-import HeaderComp from "@/components/HeaderComp.vue";
 import BaseImageComp from "@/components/BaseImageComp.vue";
 
 export default defineComponent({
   components: {
     BaseImageComp,
-    HeaderComp,
     HomeTopicsComp,
-  },
-  data(): { title: string; content: string } {
-    return {
-      title: "About me",
-      // language=HTML
-      content: `
-      I'm an AI & ML data scientist from Singapore</br>
-      Enjoying programming & 3D art on the side.</br>
-      `,
-    };
   },
 });
 </script>
