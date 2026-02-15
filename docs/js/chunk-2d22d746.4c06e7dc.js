@@ -1,2 +1,0 @@
-(window["webpackJsonp"]=window["webpackJsonp"]||[]).push([["chunk-2d22d746"],{f820:function(e,n,t){"use strict";t.r(n);var c=t("7a23");function a(e,n,t,a,o,s){const b=Object(c["E"])("BaseImage");return Object(c["w"])(),Object(c["g"])("div",null,[Object(c["k"])(b,{title:"About Me"})])}var o=t("bf33"),s={components:{BaseImage:o["a"]}},b=t("6b0d"),u=t.n(b);const d=u()(s,[["render",a]]);n["default"]=d}}]);
-//# sourceMappingURL=chunk-2d22d746.4c06e7dc.js.map
