@@ -1,29 +1,41 @@
 import { RouteRecordRaw } from "vue-router";
 import store from "@/store/blog";
 
-function ixTo3(ix: number) {
-  return ("00" + ix).slice(-3);
+/**
+ * Converts a number to a zero-padded 3-digit string
+ * @param index - The number to format (e.g., 0 -> "000", 42 -> "042")
+ */
+function formatBlogIndex(index: number): string {
+  return index.toString().padStart(3, "0");
 }
 
-const blogCount = store.state.blogTitles.length;
+const blogTitles = store.state.blogTitles;
+const latestBlogIndex = blogTitles.length - 1;
+
+/**
+ * Creates child routes for each blog post
+ */
+function createBlogChildRoutes(): RouteRecordRaw[] {
+  return blogTitles.map((title, index) => {
+    const formattedIndex = formatBlogIndex(index);
+    return {
+      name: formattedIndex,
+      path: `/blog/${formattedIndex}`,
+      component: () => import(`@/views/Blog/Blog${formattedIndex}View.vue`),
+      meta: {
+        ix: index,
+        title,
+      },
+    };
+  });
+}
+
 const blogRoute: RouteRecordRaw = {
   path: "/blog",
   name: "Blog",
   component: () => import("@/views/BlogView.vue"),
-  children: [],
-  redirect: `/blog/${ixTo3(blogCount - 1)}`,
+  children: createBlogChildRoutes(),
+  redirect: `/blog/${formatBlogIndex(latestBlogIndex)}`,
 };
 
-for (let ix = 0; ix < blogCount; ix++) {
-  const ix3 = ixTo3(ix);
-  blogRoute.children?.push({
-    name: ix3,
-    meta: {
-      ix: ix,
-      title: store.state.blogTitles[ix],
-    },
-    path: `/blog/${ix3}`,
-    component: () => import(`@/views/Blog/Blog${ix3}.vue`),
-  });
-}
 export default blogRoute;
