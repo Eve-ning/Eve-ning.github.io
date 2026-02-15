@@ -42,7 +42,6 @@ export default defineComponent({
         {description: "Singapore, Near Kallang Wave", src: "kallang (3).jpg"},
         {description: "Singapore, Near Kallang Wave", src: "kallang (4).jpg"},
         {description: "Singapore, Near Kallang Wave", src: "kallang (5).jpg"},
-        {description: "Singapore, Changi Jewel", src: "changi.jpg"},
         {description: "Singapore, NTU", src: "ntu.jpg"},
         {description: "Singapore, The Star Vista", src: "star vista.jpg"},
         {description: "My Cat, Mao Mao", src: "cat (1).jpg"},
