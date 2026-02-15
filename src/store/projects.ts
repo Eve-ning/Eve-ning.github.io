@@ -128,9 +128,6 @@ const projectStore = createStore({
             },
         ],
     },
-    mutations: {},
-    actions: {},
-    modules: {},
 });
 
 export default projectStore;

@@ -8,12 +8,12 @@ import FontAwesomeIcon from "@/fa-icons";
 
 
 import {dom} from "@fortawesome/fontawesome-svg-core";
-import rgStore from "@/store/vsrgs";
+import patternStore from "@/store/vsrgs";
 
 dom.watch();
 createApp(App)
     .component("font-awesome-icon", FontAwesomeIcon)
     .use(projectStore)
-    .use(rgStore)
+    .use(patternStore)
     .use(router)
     .mount("#app");
