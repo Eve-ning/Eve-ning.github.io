@@ -1,10 +1,11 @@
 <template>
-  <div id="app" class="container-fluid m-0 p-0">
+  <div id="app" class="d-flex flex-column min-vh-100 m-0 p-0">
     <NavComp/>
-    <router-view v-slot="{ Component }">
-      <component :is="Component"/>
-    </router-view>
-
+    <main class="flex-grow-1">
+      <router-view v-slot="{ Component }">
+        <component :is="Component"/>
+      </router-view>
+    </main>
     <FooterComp/>
   </div>
 </template>
