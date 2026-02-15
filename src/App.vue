@@ -1,19 +1,20 @@
 <template>
   <div id="app" class="container-fluid m-0 p-0">
-    <NavComp />
+    <NavComp/>
     <router-view v-slot="{ Component }">
-      <component :is="Component" />
+      <component :is="Component"/>
     </router-view>
 
-    <FooterComp />
+    <FooterComp/>
   </div>
 </template>
 
 <script>
 import NavComp from "@/components/NavComp.vue";
 import FooterComp from "@/components/FooterComp.vue";
+
 export default {
-  components: { FooterComp, NavComp },
+  components: {FooterComp, NavComp},
 };
 </script>
 

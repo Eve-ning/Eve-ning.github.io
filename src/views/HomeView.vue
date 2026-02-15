@@ -1,6 +1,6 @@
 <template>
   <div>
-    <BaseImageComp title="Good Evening." />
+    <BaseImageComp title="Good Evening."/>
     <div class="container">
       <div class="row">
         <HeaderComp subtitle="Thanks for visiting!">o wo)n~</HeaderComp>
@@ -11,8 +11,8 @@
           <div class="border-start ps-3 mt-4 border-3">
             <p>
               You may have heard of me from
-              <a href="https://osu.ppy.sh/" class="text-decoration-none"
-                >osu!mania</a
+              <a class="text-decoration-none" href="https://osu.ppy.sh/"
+              >osu!mania</a
               >. I'm a mapper there
             </p>
             <p>
@@ -25,7 +25,7 @@
           <p>Many pages are still under construction, please wait o wo)'</p>
         </div>
         <div class="col">
-          <HomeTopicsComp class="border-bottom" :title="title" :content="content" />
+          <HomeTopicsComp :content="content" :title="title" class="border-bottom"/>
         </div>
       </div>
     </div>
@@ -33,7 +33,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import {defineComponent} from "vue";
 import HomeTopicsComp from "@/components/Home/HomeEventsComp.vue";
 import HeaderComp from "@/components/HeaderComp.vue";
 import BaseImageComp from "@/components/BaseImageComp.vue";

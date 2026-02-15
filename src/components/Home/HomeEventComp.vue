@@ -2,13 +2,13 @@
   <div class="row">
     <div class="list-group">
       <a
-        v-for="(event, ix) in events"
-        :key="ix"
-        type="button"
-        class="list-group-item list-group-item-action btn btn-primary"
-        :href="event.href"
-        :class="{ active: ix === 0 }"
-        aria-current="true"
+          v-for="(event, ix) in events"
+          :key="ix"
+          :class="{ active: ix === 0 }"
+          :href="event.href"
+          aria-current="true"
+          class="list-group-item list-group-item-action btn btn-primary"
+          type="button"
       >
         <span>{{ event.title }}</span>
         <span v-if="event.href !== '#'"> >>> </span>
@@ -19,7 +19,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from "vue";
+import {defineComponent, PropType} from "vue";
 
 export default defineComponent({
   name: "HomeEventComp",

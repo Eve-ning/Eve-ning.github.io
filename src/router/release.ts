@@ -1,17 +1,17 @@
-import { RouteRecordRaw } from "vue-router";
+import {RouteRecordRaw} from "vue-router";
 
 
 const releaseRoute: RouteRecordRaw = {
-  path: "/release",
-  name: "Release",
-  component: () => import("@/components/Releases/ExpressComp.vue"),
-  children: [],
-  redirect: `/release/express`,
+    path: "/release",
+    name: "Release",
+    component: () => import("@/components/Releases/ExpressComp.vue"),
+    children: [],
+    redirect: `/release/express`,
 };
 
 releaseRoute.children?.push({
-  name: 'express',
-  path: `/release/express`,
-  component: () => import("@/components/Releases/ExpressComp.vue"),
+    name: 'express',
+    path: `/release/express`,
+    component: () => import("@/components/Releases/ExpressComp.vue"),
 });
 export default releaseRoute;

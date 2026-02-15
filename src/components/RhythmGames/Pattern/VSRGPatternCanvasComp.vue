@@ -1,17 +1,17 @@
 <template>
   <div :style="'width:'+width+'px'">
     <div class="d-flex justify-content-between">
-      <div class="small fst-italic text-end">{{ix}}</div>
+      <div class="small fst-italic text-end">{{ ix }}</div>
 
-      <div class="fw-bold fst-italic text-end text-primary">{{keys}}K</div>
+      <div class="fw-bold fst-italic text-end text-primary">{{ keys }}K</div>
     </div>
-    <p v-for="tag in tagTitles" :key="tag" class="tag btn btn-secondary">{{tag}}</p>
-    <canvas class="p-3 rounded-3 border bg-light mt-auto"
-            ref="pattern"
-            :width="width"
-            :height="width * 3/2"
+    <p v-for="tag in tagTitles" :key="tag" class="tag btn btn-secondary">{{ tag }}</p>
+    <canvas ref="pattern"
+            :data-keys="keys"
             :data-lines="lines"
-            :data-keys="keys">{{ pattern }}
+            :height="width * 3/2"
+            :width="width"
+            class="p-3 rounded-3 border bg-light mt-auto">{{ pattern }}
     </canvas>
   </div>
 </template>
@@ -88,25 +88,25 @@ export default defineComponent({
           if (col === "|" || col === "^") {
             const args: [number, number, number, number] = [
               col_i * colWidth + colWidth * (1 - colThick) / 2 + colWidth * (1 - lnThick) / 2,
-              (row_i + 1) * rowWidth ,
+              (row_i + 1) * rowWidth,
               colWidth * colThick * lnThick,
               rowWidth
             ]
             ctx!.fillRect(...args);
             ctx!.moveTo(col_i * colWidth + colWidth * (1 - colThick) / 2 + colWidth * (1 - lnThick) / 2,
-              (row_i + 1) * rowWidth);
+                (row_i + 1) * rowWidth);
             ctx!.lineTo(col_i * colWidth + colWidth * (1 - colThick) / 2 + colWidth * (1 - lnThick) / 2,
-              (row_i + 1) * rowWidth + rowWidth)
+                (row_i + 1) * rowWidth + rowWidth)
             ctx!.moveTo(col_i * colWidth + colWidth * (1 - colThick) / 2 + colWidth * (1 - lnThick) / 2 + colWidth * colThick * lnThick,
-              (row_i + 1) * rowWidth);
+                (row_i + 1) * rowWidth);
             ctx!.lineTo(col_i * colWidth + colWidth * (1 - colThick) / 2 + colWidth * (1 - lnThick) / 2 + colWidth * colThick * lnThick,
-              (row_i + 1) * rowWidth + rowWidth)
+                (row_i + 1) * rowWidth + rowWidth)
             ctx!.stroke();
           }
           // Note
           if (col === "o" || col === "R" || col === "G" || col === "B" || col === "X" || col === "^") {
             const args: [number, number, number, number] = [
-              col_i * colWidth + colWidth * (1 - colThick) / 2 ,
+              col_i * colWidth + colWidth * (1 - colThick) / 2,
               (row_i + 2) * rowWidth,
               colWidth * colThick,
               Math.min(-rowWidth * rowThick, -20)
@@ -138,8 +138,9 @@ canvas {
   width: 100%;
   height: auto;
 }
+
 .tag {
-  font-family: "Arial",serif;
+  font-family: "Arial", serif;
   padding: 0 4px 0 4px;
   margin: 0 1px 3px 1px
 }

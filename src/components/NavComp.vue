@@ -3,31 +3,32 @@
     <nav class="navbar navbar-expand-lg navbar-light pb-2 text-center row">
       <div class="col-4">
         <router-link to="/"><img
-          src="@/assets/logo.svg"
-          class="rounded px-2"
-          height="30"
-          alt="logo"
-          id="logo"
+            id="logo"
+            alt="logo"
+            class="rounded px-2"
+            height="30"
+            src="@/assets/logo.svg"
         /></router-link>
       </div>
       <div class="col-8">
         <div
-          class="collapse navbar-collapse d-flex justify-content-around"
-          id="navbarText"
+            id="navbarText"
+            class="collapse navbar-collapse d-flex justify-content-around"
         >
           <ul
-            class="navbar-nav"
-            v-for="(link, ix) in primary_links"
-            :key="link.href"
+              v-for="(link, ix) in primary_links"
+              :key="link.href"
+              class="navbar-nav"
           >
             <li class="nav-item">
               <router-link
-                class="nav-link fw-bold"
-                :class="{ active: ix === 0 }"
-                aria-current="page"
-                :to="link.href"
+                  :class="{ active: ix === 0 }"
+                  :to="link.href"
+                  aria-current="page"
+                  class="nav-link fw-bold"
               >
-                | {{ link.name }}</router-link
+                | {{ link.name }}
+              </router-link
               >
             </li>
           </ul>
@@ -35,15 +36,16 @@
       </div>
     </nav>
     <nav
-      class="navbar-light text-center d-flex justify-content-around shadow-sm bg-light row"
+        class="navbar-light text-center d-flex justify-content-around shadow-sm bg-light row"
     >
       <div v-for="(link, ix) in secondary_links" :key="link.href" class="col-12 col-sm-12 col-md-6 col-lg-2">
         <router-link
-          :class="{ active: ix === 0 }"
-          class="nav-link fst-italic text-secondary"
-          aria-current="page"
-          :to="link.href"
-          >{{ link.name }}</router-link
+            :class="{ active: ix === 0 }"
+            :to="link.href"
+            aria-current="page"
+            class="nav-link fst-italic text-secondary"
+        >{{ link.name }}
+        </router-link
         >
       </div>
     </nav>
@@ -59,15 +61,15 @@ export default {
   } {
     return {
       primary_links: [
-        { href: "/", name: "Home" },
-        { href: "/projects/", name: "Projects" },
+        {href: "/", name: "Home"},
+        {href: "/projects/", name: "Projects"},
       ],
       secondary_links: [
-        { href: "/vsrgs/", name: "Rhythm Games (WIP)" },
-        { href: "/programming/", name: "Programming (WIP)" },
-        { href: "/art/", name: "Art (WIP)" },
-        { href: "/about/", name: "About (WIP)" },
-        { href: "/release/", name: "express" },
+        {href: "/vsrgs/", name: "Rhythm Games (WIP)"},
+        {href: "/programming/", name: "Programming (WIP)"},
+        {href: "/art/", name: "Art (WIP)"},
+        {href: "/about/", name: "About (WIP)"},
+        {href: "/release/", name: "express"},
       ],
     };
   },
@@ -75,18 +77,20 @@ export default {
 </script>
 
 <style scoped>
-#logo{
+#logo {
   transition: opacity 0.4s ease-in-out, padding 1s;
 }
-#logo:hover{
-  opacity:0.1 !important;
+
+#logo:hover {
+  opacity: 0.1 !important;
   padding: 0.02em;
 }
 
-.nav-link{
+.nav-link {
   transition: opacity 0.4s, letter-spacing 0.4s;
 }
-.nav-link:hover{
+
+.nav-link:hover {
   opacity: 0.5;
   letter-spacing: 1px;
 }

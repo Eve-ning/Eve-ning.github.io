@@ -1,4 +1,4 @@
-import { createApp } from "vue";
+import {createApp} from "vue";
 import App from "./App.vue";
 import router from "./router";
 import projectStore from "./store/projects";
@@ -7,13 +7,13 @@ import "bootstrap";
 import FontAwesomeIcon from "@/fa-icons";
 
 
-import { dom } from "@fortawesome/fontawesome-svg-core";
+import {dom} from "@fortawesome/fontawesome-svg-core";
 import rgStore from "@/store/vsrgs";
 
 dom.watch();
 createApp(App)
-  .component("font-awesome-icon", FontAwesomeIcon)
-  .use(projectStore)
-  .use(rgStore)
-  .use(router)
-  .mount("#app");
+    .component("font-awesome-icon", FontAwesomeIcon)
+    .use(projectStore)
+    .use(rgStore)
+    .use(router)
+    .mount("#app");

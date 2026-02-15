@@ -1,6 +1,6 @@
 <template>
   <div>
-    <BaseImageComp title="Rhythm Game Shenanigans" />
+    <BaseImageComp title="Rhythm Game Shenanigans"/>
 
     <div class="container">
       <h1>Hello! This is still under construction</h1>
@@ -10,10 +10,10 @@
     <div class="container-fluid">
       <div class="row py-4">
         <div class="col-lg-1 col-12 border p-5">
-          <VSRGNavComp />
+          <VSRGNavComp/>
         </div>
         <div class="col-lg-10 col-12 border p-5">
-          <VSRGContentComp />
+          <VSRGContentComp/>
         </div>
       </div>
     </div>
@@ -23,8 +23,9 @@
 import BaseImageComp from "@/components/BaseImageComp.vue";
 import VSRGContentComp from "@/components/RhythmGames/VSRGContentComp.vue";
 import VSRGNavComp from "@/components/RhythmGames/VSRGNavComp.vue";
+
 export default {
   name: "VSRGs",
-  components: { VSRGNavComp, VSRGContentComp, BaseImageComp },
+  components: {VSRGNavComp, VSRGContentComp, BaseImageComp},
 };
 </script>
