@@ -1,31 +1,32 @@
 import {createStore, Store} from "vuex";
 import {Pattern} from "@/types/vsrgs.pattern";
 
-class PatternTag {
-    static readonly stair = "stair";
-    static readonly trill = "trill";
-    static readonly chord = "chord";
-    static readonly grace = "grace";
-    static readonly burst = "burst";
-    static readonly bracket = "bracket";
-    static readonly jack = "jack";
-    static readonly ln = "ln";
-    static readonly shield = "shield";
-    static readonly invShield = "invShield";
-    static readonly inv = "inv";
-    static readonly anchor = "anchor";
-    static readonly miniJack = "miniJack";
-    static readonly chordJack = "chordJack";
-    static readonly chordStream = "chordStream";
-    static readonly jumpStream = "jumpStream";
-    static readonly handStream = "handStream";
-    static readonly quadStream = "quadStream";
-    static readonly jumpTrill = "jumpTrill";
-    static readonly pJumpTrill = "pJumpTrill";
-    static readonly splitTrill = "splitTrill";
-    static readonly roll = "roll";
-    static readonly gallop = "gallop";
-}
+// Define pattern tags as a const object for type safety and single source of truth
+const PatternTag = {
+    stair: "stair",
+    trill: "trill",
+    chord: "chord",
+    grace: "grace",
+    burst: "burst",
+    bracket: "bracket",
+    jack: "jack",
+    ln: "ln",
+    shield: "shield",
+    invShield: "invShield",
+    inv: "inv",
+    anchor: "anchor",
+    miniJack: "miniJack",
+    chordJack: "chordJack",
+    chordStream: "chordStream",
+    jumpStream: "jumpStream",
+    handStream: "handStream",
+    quadStream: "quadStream",
+    jumpTrill: "jumpTrill",
+    pJumpTrill: "pJumpTrill",
+    splitTrill: "splitTrill",
+    roll: "roll",
+    gallop: "gallop",
+} as const;
 
 const patternStore: Store<Pattern> = createStore({
     state: {
