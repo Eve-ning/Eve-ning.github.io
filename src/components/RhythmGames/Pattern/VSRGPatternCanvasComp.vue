@@ -28,12 +28,15 @@ const COLUMN_THICKNESS = 0.92;
 const ROW_THICKNESS = 0.6;
 const LONG_NOTE_THICKNESS = 0.7;
 const MIN_NOTE_HEIGHT = 20;
+const COLUMN_SEPARATOR_LINE_WIDTH = 0.5;
+const COLUMN_SEPARATOR_OPACITY = 0.8;
 
 // Color constants
 const COLORS = {
   GRID_BACKGROUND_EVEN: '#7f7f7f',
   GRID_BACKGROUND_ODD: '#a7a7a7',
   GRID_LINE: '#828282',
+  COLUMN_SEPARATOR: '#9a9a9a',
   NOTE_STROKE: '#222',
   NOTE_DEFAULT: '#BBB',
   NOTE_RED: '#ff4444',
@@ -102,10 +105,34 @@ export default defineComponent({
       ctx.fillStyle = COLORS.NOTE_DEFAULT;
       ctx.strokeStyle = COLORS.NOTE_STROKE;
 
+      // Draw column separators first (so they appear behind everything else)
+      this.drawColumnSeparators(ctx, canvasHeight, colWidth);
+
       rows.forEach((row, rowIndex) => {
         this.drawGridLine(ctx, canvasWidth, rowHeight, rowIndex, rows.length);
         this.drawRow(ctx, row, rowIndex, colWidth, rowHeight);
       });
+    },
+
+    drawColumnSeparators(
+      ctx: CanvasRenderingContext2D,
+      canvasHeight: number,
+      colWidth: number
+    ): void {
+      ctx.lineWidth = COLUMN_SEPARATOR_LINE_WIDTH;
+      ctx.strokeStyle = COLORS.COLUMN_SEPARATOR;
+      ctx.globalAlpha = COLUMN_SEPARATOR_OPACITY;
+
+      // Draw vertical lines between columns
+      for (let i = 1; i < this.keys; i++) {
+        const x = i * colWidth;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvasHeight);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = 1.0; // Reset alpha for other drawings
     },
 
     drawGridLine(
@@ -176,7 +203,7 @@ export default defineComponent({
     ): void {
       const xOffset = colWidth * (1 - COLUMN_THICKNESS) / 2 + colWidth * (1 - LONG_NOTE_THICKNESS) / 2;
       const x = colIndex * colWidth + xOffset;
-      const y = (rowIndex + 1) * rowHeight;
+      const y = rowIndex * rowHeight;
       const width = colWidth * COLUMN_THICKNESS * LONG_NOTE_THICKNESS;
       const height = rowHeight;
 
@@ -199,7 +226,7 @@ export default defineComponent({
       rowHeight: number
     ): void {
       const x = colIndex * colWidth + colWidth * (1 - COLUMN_THICKNESS) / 2;
-      const y = (rowIndex + 2) * rowHeight;
+      const y = (rowIndex + 1) * rowHeight;
       const width = colWidth * COLUMN_THICKNESS;
       const height = Math.min(-rowHeight * ROW_THICKNESS, -MIN_NOTE_HEIGHT);
 
