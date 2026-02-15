@@ -5,7 +5,7 @@
         <i class="bi bi-calendar-event text-primary me-2"></i>
         <h5 class="mb-0 fw-semibold">General Updates</h5>
       </div>
-      <HomeEventComp :events="standardEvents" />
+      <UpdateComp :events="standardEvents" />
     </section>
 
     <section v-if="vsrgEvents.length > 0">
@@ -13,23 +13,23 @@
         <i class="bi bi-controller text-primary me-2"></i>
         <h5 class="mb-0 fw-semibold">VSRG / osu!mania</h5>
       </div>
-      <HomeEventComp :events="vsrgEvents" />
+      <UpdateComp :events="vsrgEvents" />
     </section>
   </div>
 </template>
 
 <script lang="ts">
-import HomeEventComp from "@/components/Home/HomeEventComp.vue";
+import UpdateComp from "@/components/UpdateComp.vue";
 import { defineComponent } from "vue";
-import { STANDARD_EVENTS, VSRG_EVENTS } from "@/store/events";
+import { STANDARD_UPDATES, VSRG_UPDATES } from "@/store/updates";
 
 export default defineComponent({
-  name: "HomeEventsComp",
-  components: { HomeEventComp },
+  name: "UpdateFeedComp",
+  components: { UpdateComp },
   setup() {
     return {
-      standardEvents: STANDARD_EVENTS,
-      vsrgEvents: VSRG_EVENTS,
+      standardEvents: STANDARD_UPDATES,
+      vsrgEvents: VSRG_UPDATES,
     };
   },
 });

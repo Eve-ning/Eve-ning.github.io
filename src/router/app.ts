@@ -8,28 +8,21 @@ const routes: Array<RouteRecordRaw> = [
         name: "Home",
         component: HomeView,
     },
+    {
+        path: "/projects",
+        name: "Projects",
+        component: () => import("@/views/ProjectsView.vue"),
+    },
+    {
+        path: "/vsrgs",
+        name: "Vsrgs",
+        component: () => import("@/views/VsrgsView.vue"),
+    },
+    {
+        path: "/express",
+        name: "Express",
+        component: () => import("@/views/ExpressView.vue"),
+    },
 ];
 
-const pascalNames: Array<string> = [
-    "Projects",
-    "Vsrgs",
-    "Programming",
-    "Art",
-    "About",
-    "Contact",
-    "Release",
-    "Test",
-];
-for (const pascal of pascalNames) {
-    const kebab: string = pascal
-        .replace(/(?:^|\.?)([A-Z])/g, function (x, y) {
-            return "-" + y.toLowerCase();
-        })
-        .replace(/^-/, "");
-    routes.push({
-        path: "/" + kebab.toString(),
-        name: pascal,
-        component: () => import("@/views/" + pascal + "View.vue"),
-    });
-}
 export default routes;

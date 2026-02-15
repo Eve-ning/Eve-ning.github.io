@@ -14,7 +14,7 @@
 </template>
 
 <script lang="ts">
-import VSRGPatternCanvasComp from "@/components/RhythmGames/Pattern/VSRGPatternCanvasComp.vue";
+import VSRGPatternCanvasComp from "@/components/RhythmGames/VSRGPatternCanvasComp.vue";
 import patternStore from "@/store/vsrgs";
 import {defineComponent} from "vue";
 

@@ -63,13 +63,10 @@ export default {
       primary_links: [
         {href: "/", name: "Home"},
         {href: "/projects/", name: "Projects"},
+        {href: "/vsrgs/", name: "Rhythm Games (WIP)"},
+        {href: "/express/", name: "express"},
       ],
       secondary_links: [
-        {href: "/vsrgs/", name: "Rhythm Games (WIP)"},
-        {href: "/programming/", name: "Programming (WIP)"},
-        {href: "/art/", name: "Art (WIP)"},
-        {href: "/about/", name: "About (WIP)"},
-        {href: "/release/", name: "express"},
       ],
     };
   },

@@ -31,7 +31,6 @@
         {{ song.desc == "" ? desc() : song.desc }}
       </div>
     </div>
-    <!--    <BaseImage title="About Me" />-->
   </div>
 </template>
 <script lang="ts">

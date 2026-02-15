@@ -1,6 +1,6 @@
-import { NewsEvent } from "@/types/newsEvent";
+import { Update } from "@/types/update";
 
-export const STANDARD_EVENTS: NewsEvent[] = [
+export const STANDARD_UPDATES: Update[] = [
   {
     href: "#",
     title: "I passed the Google Professional ML Engineer Exam!",
@@ -13,7 +13,7 @@ export const STANDARD_EVENTS: NewsEvent[] = [
   },
 ];
 
-export const VSRG_EVENTS: NewsEvent[] = [
+export const VSRG_UPDATES: Update[] = [
   {
     href: "https://opal-ai.streamlit.app/",
     title: "Deployed opal! My AI Score Prediction Service",
@@ -30,7 +30,7 @@ export const VSRG_EVENTS: NewsEvent[] = [
     date: "13 Feb 2022"
   },
   {
-    href: "/#/release",
+    href: "/#/express",
     title: "New Map Pack: express",
     date: "9 Jan 2022"
   },

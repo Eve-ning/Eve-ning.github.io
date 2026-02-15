@@ -17,7 +17,7 @@
 import {defineComponent} from "vue";
 
 export default defineComponent({
-  name: "BaseImageComp",
+  name: "HeroImageComp",
   props: {
     title: String,
   },

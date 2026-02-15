@@ -1,14 +1,14 @@
 <template>
   <div>
-    <BaseImageComp title="Projects"/>
+    <HeroImageComp title="Projects"/>
     <ProjectsContentComp/>
   </div>
 </template>
 <script>
-import BaseImageComp from "@/components/BaseImageComp";
+import HeroImageComp from "@/components/HeroImageComp";
 import ProjectsContentComp from "@/components/Projects/ProjectsContentComp";
 
 export default {
-  components: {ProjectsContentComp, BaseImageComp},
+  components: {ProjectsContentComp, HeroImageComp},
 };
 </script>

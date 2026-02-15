@@ -29,22 +29,22 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from "vue";
-import { NewsEvent } from "@/types/newsEvent";
+import { Update } from "@/types/update";
 
 export default defineComponent({
-  name: "HomeEventComp",
+  name: "UpdateComp",
   props: {
     events: {
-      type: Array as PropType<NewsEvent[]>,
+      type: Array as PropType<Update[]>,
       required: true,
       default: () => []
     }
   },
   setup() {
-    const hasLink = (event: NewsEvent): boolean =>
+    const hasLink = (event: Update): boolean =>
       event.href !== '#' && event.href !== '';
 
-    const isExternalLink = (event: NewsEvent): boolean =>
+    const isExternalLink = (event: Update): boolean =>
       event.href.startsWith('http://') || event.href.startsWith('https://');
 
     return {

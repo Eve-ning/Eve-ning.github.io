@@ -1,6 +1,6 @@
 <template>
   <div>
-    <BaseImageComp title="Rhythm Game Shenanigans"/>
+    <HeroImageComp title="Rhythm Game Shenanigans"/>
 
     <div class="container">
       <h1>Hello! This is still under construction</h1>
@@ -20,12 +20,12 @@
   </div>
 </template>
 <script>
-import BaseImageComp from "@/components/BaseImageComp.vue";
+import HeroImageComp from "@/components/HeroImageComp.vue";
 import VSRGContentComp from "@/components/RhythmGames/VSRGContentComp.vue";
 import VSRGNavComp from "@/components/RhythmGames/VSRGNavComp.vue";
 
 export default {
   name: "VSRGs",
-  components: {VSRGNavComp, VSRGContentComp, BaseImageComp},
+  components: {VSRGNavComp, VSRGContentComp, HeroImageComp},
 };
 </script>
