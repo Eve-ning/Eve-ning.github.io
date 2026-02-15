@@ -16,9 +16,24 @@
               </div>
               <div class="col-6">
                 <ul class="list-unstyled fs-5 mb-0 text-start">
-                  <li class="text-muted">Full-Stack Software Engineer</li>
-                  <li class="text-muted">Decorated osu!mania mapper</li>
-                  <li class="text-muted">2D/3D Artist</li>
+                  <li class="text-muted">
+                    <a href="https://github.com/Eve-ning" target="_blank" class="ms-2 text-decoration-none">
+                      <i class="bi bi-github"></i>
+                    </a>
+                    Full-Stack Software Engineer
+                  </li>
+                  <li class="text-muted">
+                    <a href="https://osu.ppy.sh/users/2193881" target="_blank" class="ms-2 text-decoration-none">
+                      <i class="bi bi-music-note-beamed"></i>
+                    </a>
+                    Decorated osu!mania mapper
+                  </li>
+                  <li class="text-muted">
+                    <a href="https://www.pixiv.net/en/users/9885588" target="_blank" class="ms-2 text-decoration-none">
+                      <i class="bi bi-palette-fill"></i>
+                    </a>
+                    2D/3D Artist
+                  </li>
                 </ul>
               </div>
             </div>
