@@ -12,7 +12,7 @@
       :height="canvasHeight"
       :width="width"
       class="p-3 rounded-3 border bg-light mt-auto"
-    >{{ pattern }}</canvas>
+    ></canvas>
   </div>
 </template>
 
@@ -87,20 +87,10 @@ export default defineComponent({
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const patternData = canvas.innerHTML;
-      const rows = this.parsePatternData(patternData);
-
+      const rows = this.pattern.data;
       this.renderPattern(ctx, canvas, rows);
     },
 
-    parsePatternData(data: string): string[] {
-      // Split by semicolon and filter empty rows
-      // slice(1) removes the first empty element from the split
-      return data
-        .split(";")
-        .filter(row => row.trim().length !== 0)
-        .slice(1);
-    },
 
     renderPattern(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, rows: string[]): void {
       const canvasWidth = canvas.width;
