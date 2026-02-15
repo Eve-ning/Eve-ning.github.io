@@ -74,16 +74,16 @@
 
 <script>
 import {defineComponent} from "vue";
-import store from "@/store/projects";
+import {MAJOR_PROJECTS, MINOR_PROJECTS} from "@/data/projects";
 
 export default defineComponent({
   name: "ProjectsContentComp",
   computed: {
     major() {
-      return store.state.major;
+      return MAJOR_PROJECTS;
     },
     minor() {
-      return store.state.minor;
+      return MINOR_PROJECTS;
     },
   },
 });

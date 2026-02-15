@@ -15,8 +15,8 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import heroImagesStore from "@/store/heroImages";
-import {HeroImage} from "@/types/heroImage";
+import { getRandomHeroImage } from "@/data/heroImages";
+import { HeroImage } from "@/types/heroImage";
 
 export default defineComponent({
   name: "HeroImageComp",
@@ -27,11 +27,8 @@ export default defineComponent({
     randomImage: HeroImage & { src: string };
   } {
     return {
-      randomImage: { description: "", src: "" },
+      randomImage: getRandomHeroImage(),
     };
-  },
-  beforeMount(): void {
-    this.randomImage = heroImagesStore.getters.getRandomImage();
   },
 });
 </script>

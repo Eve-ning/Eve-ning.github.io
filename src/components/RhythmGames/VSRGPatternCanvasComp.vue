@@ -18,8 +18,8 @@
 
 <script lang="ts">
 import {defineComponent, PropType} from "vue";
-import patternStore from "@/store/vsrgs";
 import {PatternContent} from "@/types/vsrgs.patternContent";
+import {PATTERN_META} from "@/data/vsrgs";
 
 // Drawing constants
 const CANVAS_HEIGHT_RATIO = 1.5;
@@ -74,7 +74,7 @@ export default defineComponent({
       return this.pattern.tags;
     },
     tagTitles(): Array<string> {
-      return this.patternTags.map(tag => patternStore.state.meta[tag].title);
+      return this.patternTags.map(tag => PATTERN_META[tag].title);
     }
   },
   mounted() {

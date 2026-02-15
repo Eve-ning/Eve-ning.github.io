@@ -28,7 +28,7 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import { ACHIEVEMENTS } from "@/store/achievements";
+import { ACHIEVEMENTS } from "@/data/achievements";
 
 export default defineComponent({
   name: "AchievementFeedComp",

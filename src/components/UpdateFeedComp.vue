@@ -21,7 +21,7 @@
 <script lang="ts">
 import UpdateComp from "@/components/UpdateComp.vue";
 import { defineComponent } from "vue";
-import { STANDARD_UPDATES, VSRG_UPDATES } from "@/store/updates";
+import { STANDARD_UPDATES, VSRG_UPDATES } from "@/data/updates";
 
 export default defineComponent({
   name: "UpdateFeedComp",

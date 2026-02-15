@@ -15,7 +15,7 @@
 
 <script lang="ts">
 import VSRGPatternCanvasComp from "@/components/RhythmGames/VSRGPatternCanvasComp.vue";
-import patternStore from "@/store/vsrgs";
+import {PATTERN_CONTENT} from "@/data/vsrgs";
 import {defineComponent} from "vue";
 
 export default defineComponent({
@@ -23,7 +23,7 @@ export default defineComponent({
   components: {VSRGPatternCanvasComp},
   computed: {
     patterns() {
-      return patternStore.state.content;
+      return PATTERN_CONTENT;
     },
   },
 });
