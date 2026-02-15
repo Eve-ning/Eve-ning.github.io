@@ -60,7 +60,6 @@ export default {
     return {
       primary_links: [
         { href: "/", name: "Home" },
-        { href: "/blog/", name: "Blog" },
         { href: "/projects/", name: "Projects" },
       ],
       secondary_links: [
@@ -68,7 +67,6 @@ export default {
         { href: "/programming/", name: "Programming (WIP)" },
         { href: "/art/", name: "Art (WIP)" },
         { href: "/about/", name: "About (WIP)" },
-        // { href: "/contact/", name: "Contact (Under Construction)" },
         { href: "/release/", name: "express" },
       ],
     };
