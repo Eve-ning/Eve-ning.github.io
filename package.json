@@ -54,10 +54,12 @@
       "@typescript-eslint/no-require-imports": "off"
     }
   },
-
   "browserslist": [
     "> 1%",
     "last 2 versions",
     "not dead"
-  ]
+  ],
+  "overrides": {
+    "cross-spawn": "^7.0.6"
+  }
 }
