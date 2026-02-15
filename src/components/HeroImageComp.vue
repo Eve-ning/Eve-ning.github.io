@@ -14,7 +14,9 @@
 </template>
 
 <script lang="ts">
-import {defineComponent} from "vue";
+import { defineComponent } from "vue";
+import heroImagesStore from "@/store/heroImages";
+import {HeroImage} from "@/types/heroImage";
 
 export default defineComponent({
   name: "HeroImageComp",
@@ -22,49 +24,14 @@ export default defineComponent({
     title: String,
   },
   data(): {
-    images: Array<{ description: string; src: string }>;
-    randomImage: { description: string; src: string };
+    randomImage: HeroImage & { src: string };
   } {
     return {
-      images: [
-        {description: "Singapore, Wheelock Place", src: "wheelock.jpg"},
-        {
-          description: "Sailor's 110th Anniversary Pen, Kurogane",
-          src: "kurogane.jpg",
-        },
-        {description: "Singapore, Hafary Gallery", src: "hafary (1).jpg"},
-        {description: "Singapore, Hafary Gallery", src: "hafary (2).jpg"},
-        {description: "Singapore, Hafary Gallery", src: "hafary (3).jpg"},
-        {description: "Singapore, Hafary Gallery", src: "hafary (4).jpg"},
-        {description: "Singapore, Hafary Gallery", src: "hafary (5).jpg"},
-        {description: "Singapore, Near Kallang Wave", src: "kallang (1).jpg"},
-        {description: "Singapore, Near Kallang Wave", src: "kallang (2).jpg"},
-        {description: "Singapore, Near Kallang Wave", src: "kallang (3).jpg"},
-        {description: "Singapore, Near Kallang Wave", src: "kallang (4).jpg"},
-        {description: "Singapore, Near Kallang Wave", src: "kallang (5).jpg"},
-        {description: "Singapore, NTU", src: "ntu.jpg"},
-        {description: "Singapore, The Star Vista", src: "star vista.jpg"},
-        {description: "My Cat, Mao Mao", src: "cat (1).jpg"},
-        {description: "My Cat, Mao Mao", src: "cat (2).jpg"},
-      ],
-      randomImage: {description: "", src: ""},
+      randomImage: { description: "", src: "" },
     };
   },
-  methods: {
-    getRandomImage(images: Array<{ description: string; src: string }>): {
-      description: string;
-      src: string;
-    } {
-      const t = images[Math.floor(Math.random() * images.length)];
-      return {
-        description: t.description,
-        src: require("@/assets/backgrounds/" + t.src)
-      };
-    },
-  },
-
   beforeMount(): void {
-    this.randomImage = this.getRandomImage(this.images);
+    this.randomImage = heroImagesStore.getters.getRandomImage();
   },
 });
 </script>
