@@ -18,7 +18,7 @@
 
 <script lang="ts">
 import {defineComponent, PropType} from "vue";
-import rgStore, {Pattern} from "@/store/vsrgs";
+import patternStore, {PatternContent} from "@/store/vsrgs";
 
 export default defineComponent({
   name: "VSRGPatternCanvasComp",
@@ -27,13 +27,10 @@ export default defineComponent({
       type: Number,
       default: 300,
     },
-    pattern: Object as PropType<Pattern>,
+    pattern: Object as PropType<PatternContent>,
     ix: Number,
   },
   computed: {
-    patternData(): string {
-      return this.pattern!.data;
-    },
     keys(): number {
       return this.pattern!.keys;
     },
@@ -44,7 +41,7 @@ export default defineComponent({
       return this.pattern!.tags;
     },
     tagTitles(): Array<string> {
-      return this.patternTags.map(a => rgStore.state.patternMetas[a].title);
+      return this.patternTags.map(a => patternStore.state.meta[a].title);
     }
   },
   mounted() {

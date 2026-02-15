@@ -1,6 +1,7 @@
-import {createStore} from "vuex";
+import {createStore, Store} from "vuex";
+import {Pattern} from "@/types/vsrgs.pattern";
 
-class Tag {
+class PatternTag {
     static readonly stair = "stair";
     static readonly trill = "trill";
     static readonly chord = "chord";
@@ -26,395 +27,377 @@ class Tag {
     static readonly gallop = "gallop";
 }
 
-interface Pattern {
-    tags: Array<string>;
-    keys: number;
-    lines: number;
-    data: string;
-}
-
-interface PatternMeta {
-    title: string;
-    body: string;
-    complexity: number;
-}
-
-interface State {
-    patterns: Array<Pattern>;
-    patternMetas: { [name: string]: PatternMeta };
-}
-
-const rgStore = createStore({
+const patternStore: Store<Pattern> = createStore({
     state: {
-        patterns: [
+        content: [
             {
-                tags: [Tag.stair],
+                tags: [PatternTag.stair],
                 keys: 7,
                 lines: 2,
                 data: ";    o  ;   o   ;  o    ; o     ;  o    ;   o   ;    o  ;",
             },
             {
-                tags: [Tag.stair],
+                tags: [PatternTag.stair],
                 keys: 7,
                 lines: 2,
                 data: ";o      ; o     ;  o    ;   o   ;    o  ;     o ;      o;",
             },
             {
-                tags: [Tag.stair],
+                tags: [PatternTag.stair],
                 keys: 4,
                 lines: 2,
                 data: ";  o ;   o;  o ; o  ;o   ; o  ;  o ;",
             },
             {
-                tags: [Tag.stair],
+                tags: [PatternTag.stair],
                 keys: 4,
                 lines: 2,
                 data: ";  o ;   o;  o ; o  ;  o ;   o;  o ;",
             },
             {
-                tags: [Tag.trill],
+                tags: [PatternTag.trill],
                 keys: 7,
                 lines: 2,
                 data: "; o  o  ;  o  o ; o  o  ;  o  o ; o  o  ;  o  o ; o  o  ;  o  o ;",
             },
             {
-                tags: [Tag.trill],
+                tags: [PatternTag.trill],
                 keys: 7,
                 lines: 2,
                 data: "; oo    ;     o ; oo    ;     o ; oo    ;     o ; oo    ;",
             },
             {
-                tags: [Tag.trill],
+                tags: [PatternTag.trill],
                 keys: 4,
                 lines: 2,
                 data: ";   o;  o ;   o;  o ;   o;  o ;   o;",
             },
             {
-                tags: [Tag.trill],
+                tags: [PatternTag.trill],
                 keys: 4,
                 lines: 2,
                 data: "; o  ;   o; o  ;   o; o  ;   o; o  ;",
             },
             {
-                tags: [Tag.chord],
+                tags: [PatternTag.chord],
                 keys: 7,
                 lines: 2,
                 data: ";   ooo ;-      ;  ooooo;-      ; ooo   ;-      ;ooooo  ;",
             },
             {
-                tags: [Tag.chord],
+                tags: [PatternTag.chord],
                 keys: 7,
                 lines: 2,
                 data: ";o o o  ;-      ; o o o ;-      ;  o o o;-      ;ooooo  ;",
             },
             {
-                tags: [Tag.chord],
+                tags: [PatternTag.chord],
                 keys: 4,
                 lines: 2,
                 data: ";ooo ;-   ; o o;-   ; oo ;-   ;oooo;",
             },
             {
-                tags: [Tag.chord],
+                tags: [PatternTag.chord],
                 keys: 4,
                 lines: 2,
                 data: ";o oo;-   ;o o ;-   ; o o;-   ;o o ;",
             },
             {
-                tags: [Tag.grace],
+                tags: [PatternTag.grace],
                 keys: 7,
                 lines: 8,
                 data: ";-;-;-;-;-;-;-;-;-;    o  ;     o ;      o;-;-;-;-;-;-;-;-;-;-;-;-;  o    ; o     ;o      ;",
             },
             {
-                tags: [Tag.grace],
+                tags: [PatternTag.grace],
                 keys: 7,
                 lines: 8,
                 data: ";-;-;-;-;-;-;-;-;-;o      ; o     ;   o   ;     o ;  o    ;    o  ;      o;-;-;-;-;-;-;-;-;-;-;-;-;     o  ;   o    ; o      ;",
             },
             {
-                tags: [Tag.grace],
+                tags: [PatternTag.grace],
                 keys: 4,
                 lines: 8,
                 data: ";-;-;-;-;-;-;-;-;-; o  ;  o ;   o;-;-;-;-;-;-;-;-;-;-;-;-;   o;  o ;o   ; o  ;",
             },
             {
-                tags: [Tag.grace],
+                tags: [PatternTag.grace],
                 keys: 4,
                 lines: 8,
                 data: ";-;-;-;-;-;-;-;-;-;   o;  o ;-   ;-   ; o  ;-   ;-   ;-   ;o   ;-;-;-;-;-;-;-;-;-;-;-;-;o   ; o  ;  o ;   o;",
             },
             {
-                tags: [Tag.burst],
+                tags: [PatternTag.burst],
                 keys: 7,
                 lines: 8,
                 data: ";-;-;-;-;-;-;-; oo o  ;   o o ;ooo o o;-------;-;-;-;-;-;-;  o o  ; o o o ;o   o o;",
             },
             {
-                tags: [Tag.burst],
+                tags: [PatternTag.burst],
                 keys: 7,
                 lines: 8,
                 data: ";-;-;-;   o o ;  o    ;oo  o o;   o o ;ooo o o;-------;-;-;o o o o; o o o ;o o o o;-------;-;-;",
             },
             {
-                tags: [Tag.burst],
+                tags: [PatternTag.burst],
                 keys: 4,
                 lines: 8,
                 data: ";-;-;-;-;-;-;-;o  o; oo ;o  o;----;-;-;-;-;-;-; oo ;o  o; oo ;",
             },
             {
-                tags: [Tag.burst],
+                tags: [PatternTag.burst],
                 keys: 4,
                 lines: 8,
                 data: ";-;-;-; o o;  o ;oo  ;  o ;oo o;----;-;-; o o;o o ;oooo;",
             },
             {
-                tags: [Tag.bracket],
+                tags: [PatternTag.bracket],
                 keys: 7,
                 lines: 2,
                 data: ";-------;    R R;     R ;    R R;-;   B B ; G  B  ;G G    ;",
             },
             {
-                tags: [Tag.bracket],
+                tags: [PatternTag.bracket],
                 keys: 7,
                 lines: 2,
                 data: ";o G    ; G G   ;  R R  ;   R G ;  R R G; o     ;  B B  ; G B  o;G G  o ;",
             },
             {
-                tags: [Tag.jack],
+                tags: [PatternTag.jack],
                 keys: 7,
                 lines: 2,
                 data: ";  G    ;  G    ;  G    ;  G    ;   R   ;   R   ;   R   ;   R   ;",
             },
             {
-                tags: [Tag.jack],
+                tags: [PatternTag.jack],
                 keys: 7,
                 lines: 2,
                 data: ";R     o;R    o ;R   o  ;R      ;R    o ;R      ;R   o  ;R    o ;R     o;",
             },
             {
-                tags: [Tag.jack],
+                tags: [PatternTag.jack],
                 keys: 4,
                 lines: 2,
                 data: "; ooo;R   ;R   ;R   ;Roo ;   R;   R;   R;oooR",
             },
             {
-                tags: [Tag.jack],
+                tags: [PatternTag.jack],
                 keys: 4,
                 lines: 2,
                 data: ";RRoo;RR  ;RR  ;RR  ;RRoo;",
             },
             {
-                tags: [Tag.ln],
+                tags: [PatternTag.ln],
                 keys: 7,
                 lines: 2,
                 data: ";     o ;    o| ;   o|^ ;  o|^  ; o|^   ;o|^    ;|^     ;^      ;",
             },
             {
-                tags: [Tag.ln],
+                tags: [PatternTag.ln],
                 keys: 7,
                 lines: 2,
                 data: ";  oo  o;  |^  o;  ^  o|;o   o||;|o  ^||;||o  ^|;||^   ^;|^  o  ;^  o|  ;  o^^oo;",
             },
             {
-                tags: [Tag.shield],
+                tags: [PatternTag.shield],
                 keys: 7,
                 lines: 2,
                 data: ";      o;    o |;  o | ^;o | ^ o;| ^ o  ;^ o    ;o      ;",
             },
             {
-                tags: [Tag.shield],
+                tags: [PatternTag.shield],
                 keys: 7,
                 lines: 2,
                 data: "; o o o ; | | | ; ^ ^ ^ ; o o o ;o o o  ;| | |  ;^ ^ ^  ;o o o  ;",
             },
             {
-                tags: [Tag.invShield],
+                tags: [PatternTag.invShield],
                 keys: 7,
                 lines: 2,
                 data: ";    o  ;   oo  ;  oo|  ; oo|^  ; o|^   ; |^    ; ^     ;",
             },
             {
-                tags: [Tag.invShield],
+                tags: [PatternTag.invShield],
                 keys: 7,
                 lines: 2,
                 data: "; o o o ; o o o ; | | | ; ^ ^ ^ ;  o o o;  o o o;  | | |;  ^ ^ ^;",
             },
             {
-                tags: [Tag.inv],
+                tags: [PatternTag.inv],
                 keys: 7,
                 lines: 2,
                 data: ";|||||^o;||||^o|;|||^o||;||^o|||;|^o|||^;^o|||^o;o|||^o|;",
             },
             {
-                tags: [Tag.inv],
+                tags: [PatternTag.inv],
                 keys: 7,
                 lines: 2,
                 data: ";^^^^^^^;ooooooo;|||||||;^|^|^||;o^o^o^|;|o^o^o^;||o|o|o;",
             },
             {
-                tags: [Tag.anchor],
+                tags: [PatternTag.anchor],
                 keys: 7,
                 lines: 2,
                 data: ";R      ; o     ;R o    ;   o   ;R   o  ;  o    ;R  o   ;    o  ;R    o ;   o   ;R   o  ;     o ;R     o;",
             },
             {
-                tags: [Tag.anchor],
+                tags: [PatternTag.anchor],
                 keys: 7,
                 lines: 2,
                 data: "; o R   ;  o   o;   R o ;  o o  ; o R   ;o      ; o R   ;  o o  ;   R o ;  o   o; o R o ;o   o  ; o R   ;",
             },
             {
-                tags: [Tag.miniJack],
+                tags: [PatternTag.miniJack],
                 keys: 7,
                 lines: 2,
                 data: ";  o   R;     oR;    o  ;   o   ;R o    ;Ro  o  ;   o  R;     oR;    o  ;   o   ;R o    ;Ro   oo;",
             },
             {
-                tags: [Tag.miniJack],
+                tags: [PatternTag.miniJack],
                 keys: 7,
                 lines: 2,
                 data: ";    R  ;    R  ;     R ;     R ;      R;oo oooR;  R    ;  R    ; R     ; R     ;R      ;R ooooo;",
             },
             {
-                tags: [Tag.miniJack],
+                tags: [PatternTag.miniJack],
                 keys: 7,
                 lines: 2,
                 data: ";    RR ;o ooRRo; R     ;oRooo o;     R ;     R ;     R ;o ooo o; R     ; R     ; R     ;o ooooo;",
             },
             {
-                tags: [Tag.miniJack],
+                tags: [PatternTag.miniJack],
                 keys: 4,
                 lines: 2,
                 data: ";Rooo;R   ; ooR;   R;oRo ; R  ;o Ro;  R ;oo o;",
             },
             {
-                tags: [Tag.miniJack],
+                tags: [PatternTag.miniJack],
                 keys: 4,
                 lines: 2,
                 data: ";R oo;RR  ; RR ;  RR;oo R;  RR; RR ;RR  ;R oo;",
             },
             {
-                tags: [Tag.chordJack],
+                tags: [PatternTag.chordJack],
                 keys: 7,
                 lines: 2,
                 data: ";  R G B;  R G B;  R G B; o     ;R  GB  ;R  GB  ;R  GB  ;",
             },
             {
-                tags: [Tag.chordJack],
+                tags: [PatternTag.chordJack],
                 keys: 7,
                 lines: 2,
                 data: ";oo  oo ;   oo o;  oo o ; oo o  ;o oo  o; o oo  ;  o oo ;   o oo;ooo o o;",
             },
             {
-                tags: [Tag.chordStream],
+                tags: [PatternTag.chordStream],
                 keys: 7,
                 lines: 2,
                 data: ";RR  R R;   o   ;  o o  ; o     ;R   RRR;   o   ; o   o ;  o    ;R  R RR;    o  ; o o   ;  o    ;RR R RR;",
             },
             {
-                tags: [Tag.chordStream],
+                tags: [PatternTag.chordStream],
                 keys: 7,
                 lines: 2,
                 data: ";RRR  RR;   oo  ;RR   RR;  oo   ;RR  RRR;   o   ;RRR R R;   o o ;RRR R R;",
             },
             {
-                tags: [Tag.jumpStream],
+                tags: [PatternTag.jumpStream],
                 keys: 4,
                 lines: 2,
                 data: "; o  ;R R ;   o;R R ; R R;R R ; o  ;  RR; o  ;R  R;  o ;RR  ;",
             },
             {
-                tags: [Tag.jumpStream],
+                tags: [PatternTag.jumpStream],
                 keys: 4,
                 lines: 2,
                 data: ";  RR;o   ; o  ;  o ;R  R; o  ;  o ; o  ;R  R;",
             },
             {
-                tags: [Tag.handStream],
+                tags: [PatternTag.handStream],
                 keys: 4,
                 lines: 2,
                 data: "; o  ;R RR; o  ;o o ;   o;RRR ;   o; oo ;o   ;  oo; o  ;R RR;",
             },
             {
-                tags: [Tag.handStream],
+                tags: [PatternTag.handStream],
                 keys: 4,
                 lines: 2,
                 data: ";RRR ;   o;oo  ;  oo;oo  ;   o;RRR ;   o;RRR ;",
             },
             {
-                tags: [Tag.quadStream],
+                tags: [PatternTag.quadStream],
                 keys: 4,
                 lines: 2,
                 data: ";RRRR; o  ;o o ;   o;RRRR; o  ;o oo; o  ;RRRR;  o ;o  o; o  ;RRRR;",
             },
             {
-                tags: [Tag.quadStream],
+                tags: [PatternTag.quadStream],
                 keys: 4,
                 lines: 2,
                 data: ";RRRR;   o;o   ;   o;RRRR; o  ;  o ; o  ;RRRR;",
             },
             {
-                tags: [Tag.jumpTrill],
+                tags: [PatternTag.jumpTrill],
                 keys: 4,
                 lines: 2,
                 data: ";oo  ;  oo;oo  ;  oo;oo  ;  oo;oo  ;  oo;",
             },
             {
-                tags: [Tag.jumpTrill],
+                tags: [PatternTag.jumpTrill],
                 keys: 4,
                 lines: 2,
                 data: ";  oo;oo  ;  oo;oo  ;  oo;oo  ;  oo;oo  ;",
             },
             {
-                tags: [Tag.pJumpTrill],
+                tags: [PatternTag.pJumpTrill],
                 keys: 4,
                 lines: 4,
                 data: ";   o;  o ; o  ;o   ;   o;  o ; o  ;o   ;   o;  o ; o  ;o   ;   o;  o ; o  ;o   ;   o;  o ; o  ;o   ;   o;  o ; o  ;o   ;   o;  o ; o  ;o   ;",
             },
             {
-                tags: [Tag.pJumpTrill],
+                tags: [PatternTag.pJumpTrill],
                 keys: 4,
                 lines: 4,
                 data: ";   o;  o ; o  ;o   ;  o ;   o;o   ; o  ;   o;  o ;o   ; o  ;  o ;   o; o  ;o   ;  o;   o; o  ;o   ;   o;  o ;o  ; o  ;  o;   o; o  ;o   ;",
             },
             {
-                tags: [Tag.splitTrill],
+                tags: [PatternTag.splitTrill],
                 keys: 4,
                 lines: 2,
                 data: ";o o ; o o;o o ; o o;o o ; o o;o o ; o o;",
             },
             {
-                tags: [Tag.splitTrill],
+                tags: [PatternTag.splitTrill],
                 keys: 4,
                 lines: 2,
                 data: ";o  o; oo ;o  o; oo ;o  o; oo ;o  o; oo ;",
             },
             {
-                tags: [Tag.roll],
+                tags: [PatternTag.roll],
                 keys: 4,
                 lines: 2,
                 data: ";o   ;   o; o  ;  o ;o   ; o  ;   o;o   ;  o ; o  ;   o;  o ;o   ;   o; o  ;o   ;  o ;   o; o  ;  o ;   o;",
             },
             {
-                tags: [Tag.roll],
+                tags: [PatternTag.roll],
                 keys: 4,
                 lines: 2,
                 data: ";  o ; o  ;o   ;  oo;o   ; o  ;  o ;o   ;   o; o  ;  o ;o  o;  o ; o  ;   o;o   ;  o ; o  ;o  o;",
             },
             {
-                tags: [Tag.roll],
+                tags: [PatternTag.roll],
                 keys: 4,
                 lines: 2,
                 data: ";oo o;  o ; o  ;o o ;   o; o  ;  o ;o  o; o  ;  o ;o   ; o o;  o ; o  ;o  o;  o ; o  ;o oo;",
             },
             {
-                tags: [Tag.gallop],
+                tags: [PatternTag.gallop],
                 keys: 4,
                 lines: 2,
                 data: ";o oo; o  ;  X ; o  ;o  o;  o ; X  ;  o ;oo o;",
             },
             {
-                tags: [Tag.gallop],
+                tags: [PatternTag.gallop],
                 keys: 4,
                 lines: 2,
                 data: ";o oo; o  ;  o ;   o; X  ;   o;  o ; o  ;o  o;  o ; o  ;o   ;  X ;o   ; o  ;  o ;oo o;",
@@ -668,7 +651,7 @@ const rgStore = createStore({
                 data: ";  B    ;    G  ;      R; B     ;   G   ;     R ;B      ;  G    ;    R  ; B     ;   G   ;     R ;  B    ;    G  ;      R;",
             },
         ],
-        patternMetas: {
+        meta: {
             stair: {
                 title: "Stairs",
                 body: "They look like staircases.",
@@ -786,14 +769,10 @@ const rgStore = createStore({
             },
         },
     },
-    mutations: {},
-    actions: {},
-    modules: {},
     getters: {
-        tagTitles(state: State) {
-            return Object.keys(state.patternMetas).map(key => state.patternMetas[key].title);
+        tagTitles(pattern: Pattern) {
+            return Object.keys(pattern.meta).map(key => pattern.meta[key].title);
         },
     },
 });
-export type {Pattern};
-export default rgStore;
+export default patternStore;
