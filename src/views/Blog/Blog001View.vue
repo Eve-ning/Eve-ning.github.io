@@ -3,9 +3,9 @@
     <p>
       This is an extension on the official StepMania Format Wiki:
       <a
-        class="fw-bold text-decoration-none"
-        href="https://github.com/stepmania/stepmania/wiki/sm"
-        >GitHub</a
+          class="fw-bold text-decoration-none"
+          href="https://github.com/stepmania/stepmania/wiki/sm"
+      >GitHub</a
       >
     </p>
     <p>
@@ -14,7 +14,7 @@
     <p>It uses fractions of measures to time objects</p>
 
     <p>In <code>.sm</code>, measures are separated by commas.</p>
-    <hr />
+    <hr/>
     <p>In the following examples, every one of them is a single measure.</p>
     <p>The circles represent the rhythm.</p>
 
@@ -31,9 +31,9 @@
             </h5>
             <div class="card-body px-0">
               <p class="font-monospace">
-                0001<br />
-                0000<br />
-                0000<br />
+                0001<br/>
+                0000<br/>
+                0000<br/>
                 1000
               </p>
             </div>
@@ -54,11 +54,11 @@
             </h5>
             <div class="card-body px-0">
               <p class="font-monospace">
-                0001<br />
-                0000<br />
-                0010<br />
-                0100<br />
-                0000<br />
+                0001<br/>
+                0000<br/>
+                0010<br/>
+                0100<br/>
+                0000<br/>
                 1000
               </p>
             </div>
@@ -78,12 +78,12 @@
             </h5>
             <div class="card-body px-0">
               <p class="font-monospace">
-                0001<br />
-                0000<br />
-                ... <br />
-                [188 More 0000]<br />
-                ... <br />
-                0000<br />
+                0001<br/>
+                0000<br/>
+                ... <br/>
+                [188 More 0000]<br/>
+                ... <br/>
+                0000<br/>
                 1000
               </p>
             </div>
@@ -93,7 +93,7 @@
     </div>
 
     <p>It can go up to 192 divisions per measure.</p>
-    <hr />
+    <hr/>
     <h2 id="measure-resetting">Measure Resetting</h2>
     <p>
       Unlike some VSRGs, like osu!, StepMania BPM Changes do not reset the
@@ -105,6 +105,7 @@
     </p>
     <p>The following illustrates the beat counts in osu!</p>
     <table class="table text-center">
+      <tbody>
       <tr>
         <td>150 BPM</td>
         <td>1</td>
@@ -162,11 +163,13 @@
         <td>4</td>
         <td>.</td>
       </tr>
+      </tbody>
     </table>
 
     <p>In StepMania, the measure continues so you get</p>
 
     <table class="table text-center">
+      <tbody>
       <tr>
         <td>150 BPM</td>
         <td>1</td>
@@ -224,11 +227,13 @@
         <td>.</td>
         <td>.</td>
       </tr>
+      </tbody>
     </table>
 
     <p>You add another BPM point so that the measure is reset correctly</p>
 
     <table class="table text-center">
+      <tbody>
       <tr>
         <td>150 BPM</td>
         <td>1</td>
@@ -305,17 +310,19 @@
         <td>4</td>
         <td>.</td>
       </tr>
+      </tbody>
     </table>
     <h2 id="stops">Stops</h2>
     <p>This is another mystery, how do stops even work?</p>
     <p>
       Consider the following. Maybe after the first 4 beats, it suddenly goes
-      off-beat by 1/2.<br />
+      off-beat by 1/2.<br/>
       You could continue mapping that way, but for illustration, we'll re-sync
       it.
     </p>
 
     <table class="table text-center">
+      <tbody>
       <tr>
         <td>Rhythms</td>
         <td>o</td>
@@ -354,6 +361,7 @@
         <td>4</td>
         <td>.</td>
       </tr>
+      </tbody>
     </table>
 
     <p>
@@ -367,6 +375,7 @@
     </p>
 
     <table class="table text-center">
+      <tbody>
       <tr>
         <td>Rhythms</td>
         <td>o</td>
@@ -425,6 +434,7 @@
         <td>.</td>
         <td>.</td>
       </tr>
+      </tbody>
     </table>
 
     <p>In this case, the stop is 200ms long, exactly 1/2 of a 150 BPM Beat.</p>
@@ -433,7 +443,7 @@
       that it's in seconds.
     </p>
 
-    <hr />
+    <hr/>
     <h2 id="format-jumbling">Quick Head Summary</h2>
     <div class="row">
       <div class="col-md-4">
@@ -441,27 +451,27 @@
           <div class="card-header">Example <code>.sm</code></div>
           <div class="card-text font-monospace p-3">
             <p>
-              #OFFSET:-0.046;<br />
-              #BPMS:0.0=125.5,<br />
-              4.0=150.0;<br />
-              #STOPS:4.25=0.120;<br />
-              #NOTES:<br />
-              // ... <br />
-              dance-single:<br />
-              aaaa:<br />
-              Challenge:<br />
-              16:<br />
-              1,1,1,1,1:<br />
-              1002<br />
-              0000<br />
-              0000<br />
-              0000<br />
-              1003<br />
-              0000<br />
-              0000<br />
-              0000<br />
-              ,<br />
-              1211<br />
+              #OFFSET:-0.046;<br/>
+              #BPMS:0.0=125.5,<br/>
+              4.0=150.0;<br/>
+              #STOPS:4.25=0.120;<br/>
+              #NOTES:<br/>
+              // ... <br/>
+              dance-single:<br/>
+              aaaa:<br/>
+              Challenge:<br/>
+              16:<br/>
+              1,1,1,1,1:<br/>
+              1002<br/>
+              0000<br/>
+              0000<br/>
+              0000<br/>
+              1003<br/>
+              0000<br/>
+              0000<br/>
+              0000<br/>
+              ,<br/>
+              1211<br/>
               ...
             </p>
           </div>
@@ -505,9 +515,9 @@
               <p>
                 As mentioned, more details in the
                 <a
-                  class="text-decoration-none"
-                  href="https://github.com/stepmania/stepmania/wiki/sm"
-                  >GitHub</a
+                    class="text-decoration-none"
+                    href="https://github.com/stepmania/stepmania/wiki/sm"
+                >GitHub</a
                 >
               </p>
             </div>
@@ -519,7 +529,7 @@
 </template>
 
 <script>
-import { defineComponent } from "vue";
+import {defineComponent} from "vue";
 
 export default defineComponent({
   name: "Blog001View",

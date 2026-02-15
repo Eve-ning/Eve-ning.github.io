@@ -16,7 +16,7 @@
     </p>
     <p>
       <i
-        >Note that the end offset is determined by the final note in the map.</i
+      >Note that the end offset is determined by the final note in the map.</i
       >
     </p>
 
@@ -30,6 +30,7 @@
                 <span class="text-secondary small">150 - 600</span> (600)
               </h5>
               <table class="table">
+                <tbody>
                 <tr>
                   <th>OFFSET</th>
                   <th>BPM</th>
@@ -57,6 +58,7 @@
                   <td>-</td>
                   <td>End</td>
                 </tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -71,6 +73,7 @@
                 <span class="text-secondary small">150 - 300</span> (150)
               </h5>
               <table class="table">
+                <tbody>
                 <tr>
                   <th>OFFSET</th>
                   <th>BPM</th>
@@ -100,6 +103,7 @@
                   <td>-</td>
                   <td>End</td>
                 </tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -114,6 +118,7 @@
                 <span class="text-secondary small">200 - 300</span> (300)
               </h5>
               <table class="table">
+                <tbody>
                 <tr>
                   <th>OFFSET</th>
                   <th>BPM</th>
@@ -143,6 +148,7 @@
                   <td>-</td>
                   <td>End</td>
                 </tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -167,6 +173,7 @@
                     200 - 300 <span class="fw-bold">(300)</span>
                   </h5>
                   <table class="table">
+                    <tbody>
                     <tr>
                       <th>Offset</th>
                       <th>BPM</th>
@@ -197,6 +204,7 @@
                       <td>-</td>
                       <td>End</td>
                     </tr>
+                    </tbody>
                   </table>
                 </div>
               </div>
@@ -226,6 +234,7 @@
                     150 - 300 <span class="fw-bold">(150)</span>
                   </h5>
                   <table class="table">
+                    <tbody>
                     <tr>
                       <th>Offset</th>
                       <th>BPM</th>
@@ -256,6 +265,7 @@
                       <td>-</td>
                       <td>End</td>
                     </tr>
+                    </tbody>
                   </table>
                 </div>
               </div>
@@ -289,15 +299,15 @@
             <div class="card-header">Example .osu</div>
             <div class="card-body font-monospace lh-sm">
               <p>
-                [TimingPoints]<br />
-                0,100,4,2,0,50,1,0<br />
-                1000,300,4,2,0,50,1,0<br />
-                2000,100,4,2,0,50,1,0<br />
-                9000,300,4,2,0,50,1,0<br />
-                10000,600,4,2,0,50,1,0<br /><br />
-                [HitObjects]<br />
-                ...<br />
-                448,192,100000,5,0,0:0:0:0:<br />
+                [TimingPoints]<br/>
+                0,100,4,2,0,50,1,0<br/>
+                1000,300,4,2,0,50,1,0<br/>
+                2000,100,4,2,0,50,1,0<br/>
+                9000,300,4,2,0,50,1,0<br/>
+                10000,600,4,2,0,50,1,0<br/><br/>
+                [HitObjects]<br/>
+                ...<br/>
+                448,192,100000,5,0,0:0:0:0:<br/>
               </p>
               The final offset is 100,000ms.
             </div>
@@ -312,6 +322,7 @@
                   <span class="text-secondary small">100 - 600</span> (100)
                 </h5>
                 <table class="table">
+                  <tbody>
                   <tr>
                     <th>Offset</th>
                     <th>BPM</th>
@@ -347,6 +358,7 @@
                     <td>-</td>
                     <td>End</td>
                   </tr>
+                  </tbody>
                 </table>
               </div>
             </div>
@@ -369,16 +381,16 @@
             <div class="card-header">Example .osu</div>
             <div class="card-body font-monospace lh-sm">
               <p>
-                [TimingPoints]<br />
-                0,100,4,2,0,50,1,0<br />
-                1000,300,4,2,0,50,1,0<br />
-                2000,100,4,2,0,50,1,0<br />
-                9000,300,4,2,0,50,1,0<br />
-                10000,600,4,2,0,50,1,0<br />
-                0,200,4,2,0,50,1,0<br /><br />
-                [HitObjects]<br />
-                ...<br />
-                448,192,100000,5,0,0:0:0:0:<br />
+                [TimingPoints]<br/>
+                0,100,4,2,0,50,1,0<br/>
+                1000,300,4,2,0,50,1,0<br/>
+                2000,100,4,2,0,50,1,0<br/>
+                9000,300,4,2,0,50,1,0<br/>
+                10000,600,4,2,0,50,1,0<br/>
+                0,200,4,2,0,50,1,0<br/><br/>
+                [HitObjects]<br/>
+                ...<br/>
+                448,192,100000,5,0,0:0:0:0:<br/>
               </p>
               The final offset is 100,000ms.
             </div>
@@ -393,6 +405,7 @@
                   <span class="text-secondary small">100 - 600</span> (300)
                 </h5>
                 <table class="table">
+                  <tbody>
                   <tr>
                     <th>Offset</th>
                     <th>BPM</th>
@@ -433,6 +446,7 @@
                     <td>-</td>
                     <td>End</td>
                   </tr>
+                  </tbody>
                 </table>
               </div>
             </div>
