@@ -27,7 +27,7 @@
                   aria-current="page"
                   class="nav-link fw-bold"
               >
-                | {{ link.name }}
+                {{ link.name }}
               </router-link
               >
             </li>
