@@ -29,11 +29,13 @@
       >
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
           <li
-              v-for="(link, ix) in primary_links"
+              v-for="(link, ix) in PRIMARY_LINKS"
               :key="link.href"
               class="nav-item"
           >
+            <!-- Internal Link -->
             <router-link
+                v-if="!link.external"
                 :class="{ active: ix === 0 }"
                 :to="link.href"
                 aria-current="page"
@@ -41,31 +43,20 @@
             >
               {{ link.name }}
             </router-link>
-          </li>
-        </ul>
-      </div>
-    </nav>
-    <nav
-        v-if="secondary_links.length > 0"
-        class="navbar-light text-center shadow-sm bg-light"
-    >
-      <div class="container-fluid">
-        <div class="row w-100 g-0">
-          <div
-              v-for="(link, ix) in secondary_links"
-              :key="link.href"
-              class="col-6 col-md-4 col-lg-2 py-2"
-          >
-            <router-link
-                :class="{ active: ix === 0 }"
-                :to="link.href"
-                aria-current="page"
-                class="nav-link fst-italic text-secondary"
+
+            <!-- External Link -->
+            <a
+                v-else
+                :href="link.href"
+                class="nav-link fw-bold external-link"
+                target="_blank"
+                rel="noopener noreferrer"
             >
               {{ link.name }}
-            </router-link>
-          </div>
-        </div>
+              <i class="bi bi-box-arrow-up-right"></i>
+            </a>
+          </li>
+        </ul>
       </div>
     </nav>
   </div>
@@ -75,17 +66,16 @@
 export default {
   name: "NavComp",
   data(): {
-    primary_links: Array<{ href: string; name: string }>;
-    secondary_links: Array<{ href: string; name: string }>;
+    PRIMARY_LINKS: Array<{ href: string; name: string; external?: boolean }>;
   } {
     return {
-      primary_links: [
+      PRIMARY_LINKS: [
         {href: "/", name: "Home"},
         {href: "/projects/", name: "Projects"},
         {href: "/vsrgs/", name: "VSRG Pattern Gallery"},
         {href: "/express/", name: "express"},
+        {href: "https://eve-ning.github.io/", name: "Blog", external: true},
       ],
-      secondary_links: [],
     };
   },
 };
@@ -108,6 +98,22 @@ export default {
 .nav-link:hover {
   opacity: 0.5;
   letter-spacing: 1px;
+}
+
+.external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.external-link i {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.external-link:hover i {
+  transform: translateX(2px) translateY(-2px);
 }
 
 /* Mobile optimizations */
