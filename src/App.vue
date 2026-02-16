@@ -3,7 +3,11 @@
     <NavComp/>
     <main class="flex-grow-1">
       <router-view v-slot="{ Component }">
-        <component :is="Component"/>
+        <keep-alive>
+          <transition name="fade" mode="out-in">
+            <component :is="Component"/>
+          </transition>
+        </keep-alive>
       </router-view>
     </main>
     <FooterComp/>
@@ -33,11 +37,13 @@ export default {
   color: #2c3e50;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5 {
-  font-family: "Cambria", serif;
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>
