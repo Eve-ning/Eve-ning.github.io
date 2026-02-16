@@ -1,3 +1,3 @@
 module.exports = {
-    publicPath: "/website-vue-2/",
+    publicPath: "/home/",
 };
