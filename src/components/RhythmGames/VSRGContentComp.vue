@@ -50,19 +50,15 @@ export default defineComponent({
 }
 
 .pattern-canvas {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
   padding: 1.5rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   margin: 0 auto;
 }
 
 .pattern-canvas:hover {
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  transform: translateY(-4px);
+  border-color: #0066cc;
 }
 
 /* Responsive Design */

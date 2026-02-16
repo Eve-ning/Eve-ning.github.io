@@ -30,7 +30,7 @@ export default defineComponent({
     return {
       standardEvents: STANDARD_UPDATES,
       vsrgEvents: VSRG_UPDATES,
-    }; 
+    };
   },
 });
 </script>
@@ -43,26 +43,25 @@ export default defineComponent({
 }
 
 .events-container section:not(:last-child) {
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .events-container h5 {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #86868b;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.75rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
 .events-container h5 i {
-  font-size: 0.875rem;
-  color: #86868b;
+  font-size: 0.75rem;
 }
 
 /* Scrollbar styling */
@@ -77,10 +76,5 @@ export default defineComponent({
 .events-container::-webkit-scrollbar-thumb {
   background: #d2d2d7;
   border-radius: 10px;
-  transition: background 0.2s ease;
-}
-
-.events-container::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a6;
 }
 </style>

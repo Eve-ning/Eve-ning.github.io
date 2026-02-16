@@ -1,192 +1,267 @@
 <template>
-  <div class="container">
-    <h1 class="p-5 border-bottom text-center">express</h1>
-    <h5 class="fst-italic border-bottom text-center pb-2 mb-5">Music will define Movement.</h5>
-    <h5 class="fst-italic border-bottom text-center pb-2 mb-5">We are the artists, performers & the performance.</h5>
+  <div class="express-container">
+    <!-- Hero Section -->
+    <div class="express-hero">
+      <h1 class="express-title">express</h1>
+      <p class="express-tagline">Music will define Movement.</p>
+      <p class="express-tagline">We are the artists, performers & the performance.</p>
+    </div>
 
-    <div class="row g-4 pb-5 ">
-      <div v-for="(song, ix) of songs_" :key="song.title" :class="{'text-end': ix % 2 === 0 }"
-           class="col-6 border-bottom">
-        <h4>{{ ix + 1 }}</h4>
-        <h1 class="fw-bold ">{{ song.title }}</h1>
-
-        <h2 class="text-secondary">{{ song.artist }}</h2>
-        <h3 class="text-secondary fst-italic">{{ song.version }}</h3>
+    <!-- Song Grid Preview -->
+    <div class="songs-preview">
+      <div
+        v-for="(song, ix) of songs"
+        :key="song.title"
+        :class="['song-preview-card', { 'song-preview-right': ix % 2 === 0 }]"
+      >
+        <span class="song-number">{{ ix + 1 }}</span>
+        <h2 class="song-title">{{ song.title }}</h2>
+        <h3 class="song-artist">{{ song.artist }}</h3>
+        <p class="song-version">{{ song.version }}</p>
       </div>
     </div>
-    <div v-for="(song, ix) of songs" :key="song.title">
-      <div class="row mt-5 border-bottom">
-        <div class="col">
-          <span class="title-number">{{ ix + 1 }}.</span>
-          <span class="title-meta"> {{ song.artist }} - {{ song.title }}</span>
+
+    <!-- Detailed Song List -->
+    <div class="songs-detailed">
+      <div v-for="(song, ix) of songs" :key="`detail-${song.title}`" class="song-detail-card">
+        <div class="song-detail-header">
+          <span class="detail-number">{{ ix + 1 }}.</span>
+          <span class="detail-meta">{{ song.artist }} - {{ song.title }}</span>
         </div>
-      </div>
-      <div class="row">
-        <div class="col ps-3 text-secondary fw-bold">
-          <span style="font-size: 30px; padding-left: 30px;
-          font-family: 'Times New Roman',serif">{{ song.stage }}</span>
+        <div class="song-stage">
+          {{ song.stage }}
         </div>
-      </div>
-      <div class="row ms-4 ps-2 border-start">
-        {{ song.desc == "" ? desc() : song.desc }}
+        <div class="song-description">
+          {{ song.desc }}
+        </div>
       </div>
     </div>
   </div>
 </template>
 <script lang="ts">
-import {defineComponent} from "vue";
+import { defineComponent } from "vue";
+import { EXPRESS_SONGS } from "@/data/express";
 
 export default defineComponent({
   name: "ExpressComp",
-  data() {
-    return {
-      songs: [
-        {
-          title: "Intuition",
-          artist: "technoplanet",
-          stage: "Qualifiers",
-          version: "Advent of Colour",
-          desc: "A burst of fiery creativity, an unbounded expression of a song!\n" +
-              "Specifically made to cycle through all types of patterns within 2 minutes, it colours the playfield with prismatic patterns."
-        },
-        {
-          title: "Sanji Juunihun",
-          artist: "TAKU INOUE & Hoshimachi Suisei",
-          stage: "Round of 16",
-          version: "CHANGE THE WORLD",
-          desc: "Moving with the flow: The map takes you through highs & lows of the climaxes, " +
-              "emphasizing all the sweet spots with bursts and smooth grooves with graces. It's an experience."
-        },
-        {
-          title: "Phalanx",
-          artist: "USAO",
-          stage: "Quarterfinals",
-          version: "SKY_PIERCER",
-          desc: "Another banger by USAO. Speedy rolls accentuate the rumbles in the bass, " +
-              "heavy chords keeps the bangin' rhythm. This map goes lightspeed while keeping " +
-              "the movement smooth, making it a true test of speed & synchronization."
-        },
-        {
-          title: "Nhelv",
-          artist: "Silentroom",
-          stage: "Quarterfinals",
-          version: "Divergence & Convergence",
-          desc: "I would call it a grail map, something absolutely magnificent and grandeur. " +
-              "Every single sound manually tuned to describe its shape, form & colour. " +
-              "It's an enigma yet a beauty, all elements synergize with each other to " +
-              "form an expression of my perception."
-        },
-        {
-          title: "Jasmine Tea Girl",
-          artist: "polysha",
-          stage: "Semifinals",
-          version: "Shimmer",
-          desc: "A simple, straightforward chordjack map. " +
-              "Mapped as I loved the song, and the stella convert was too difficult! " +
-              "Though it's the least expressive map in the pack, " +
-              "I kept it here as a buffer between the halves of the pack. Enjoy on rates!"
-        },
-        {
-          title: "Knight Rider (Camellia's \"Knightstyle Razor-psy-harp\" Remix)",
-          artist: "USAO",
-          stage: "Finals",
-          version: "En Garde+ (Evening's Nouveau Flip)",
-          desc: "An upgrade from my Knight Rider En Garde map," +
-              "this features more detailed & complex sequences while maintaining smooth flow. " +
-              "Expressing the high-energy of the song with simple yet dense patterns " +
-              "makes this extremely comfortable & fun!"
-        },
-        {
-          title: "Life is PIANO",
-          artist: "Junk",
-          stage: "Finals",
-          version: "Life is COLABOO",
-          desc: "Somehow we got 8 people on this. An excellent map to play on rates too! " +
-              "Though just chordjacks, you can feel differing expressions from different mappers, " +
-              "making it a unique expression map in this pack."
-        },
-        {
-          title: "name of oath", // n
-          artist: "void feat. kotsukimiya, Gt. eba",
-          stage: "Grand Finals",
-          version: "Covenant",
-          desc: "A beautiful track on BMS delay. Respect to HiHiHiTHER's stella version. " +
-              "A smoother rendition that features 2 distinct parts, one for the vocals and another for " +
-              "the magnificent guitar solo. Though it seems random & chaotic, there's a theoretical " +
-              "arrangement for all patterns that expresses the power & emotion of the song. " +
-              "One of the last few planned maps for this MWC, but it never ends."
-        },
-        {
-          title: "Killing Rhythm (Camellia's \"Khaotic Re-Rhythmization\" Remix)", // k
-          artist: "DJ Myosuke",
-          stage: "Grand Finals",
-          version: "De-cadence",
-          desc: "A barrage of explosives rhythms, which is the focal of the map. It features 3 sections: " +
-              "First targets physical, second mental & a balance on the third. It's difficult to describe " +
-              "the expression of the map in words, it's tightly knits with the abrasiveness of the song. " +
-              "One thing's for sure, it invokes a sense of fear & dominance when I tested it, it's odd."
-        },
-        {
-          title: "KillerBeast", // b
-          artist: "Camellia",
-          stage: "Grand Finals",
-          version: "Rampage",
-          desc: "A collab with Remuring. I mapped the second part. One of my first times trying to map " +
-              "high level LNs, thankfully hybrids allowed me to pivot off of the rice sections quite well. " +
-              "While I can't guarantee the perfect expression, it's an important milestone to push through. " +
-              "In the future, we will try to improve the depiction & add colour. "
-        },
-        {
-          title: "Duplicity Shade", // tb
-          artist: "Hyun feat. Sennzai",
-          stage: "Grand Finals",
-          version: "Metamorphosis",
-          desc: "The final map of MWC, collabing with 5 other mappers. It truly paints a wonderful collage. " +
-              "It's impossible to create a unified expression with other souls, " +
-              "however the combination still makes another distinct expression, " +
-              "that makes Duplicity Shade unique. " +
-              "Masters of their own mapping language, blending together to cohesively translate a single track, " +
-              "it makes you wonder if it's ever possible to replicate this ever again."
-        },
-      ]
-    }
-  },
   computed: {
-    songs_(): Array<{ title: string, artist: string, stage: string, version: string }> {
-      const a = this.songs;
-      for (const i of a) {
-        i.artist = i.artist === "" ? "_".repeat(Math.random() * 20 + 5) : i.artist
-        i.title = i.title === "" ? "_".repeat(Math.random() * 20 + 5) : i.title
-        i.stage = i.stage === "" ? "_".repeat(Math.random() * 20 + 5) : i.stage
-        i.version = i.version === "" ? "_".repeat(Math.random() * 20 + 5) : i.version
-      }
-      return a;
-    }
-  },
-  methods: {
-    desc(): string {
-      let a: string = "";
-      for (let i = 0; i < 100; i++) {
-        a += "_".repeat(Math.random() * 15 + 1);
-        a += " ";
-      }
-      return a;
+    songs() {
+      return EXPRESS_SONGS;
     }
   }
 });
 </script>
 
 <style scoped>
-p {
-  font-size: x-large;
+.express-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
 }
 
-.title-number {
-  font: 80px "Times New Roman", sans-serif;
-
+/* Hero Section */
+.express-hero {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e5e5e5;
 }
 
-.title-meta {
-  font: 50px "Times New Roman", sans-serif;
+.express-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  color: #1d1d1f;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.express-tagline {
+  font-size: 1.125rem;
+  font-style: italic;
+  color: #6e6e73;
+  margin: 0.75rem 0;
+  line-height: 1.6;
+}
+
+/* Song Preview Grid */
+.songs-preview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.song-preview-card {
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  border-bottom: 3px solid #0066cc;
+  text-align: left;
+}
+
+.song-preview-right {
+  text-align: right;
+}
+
+.song-preview-card:hover {
+  border-color: #0066cc;
+}
+
+.song-number {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #86868b;
+  margin-bottom: 0.75rem;
+}
+
+.song-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1d1d1f;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.song-artist {
+  font-size: 1.25rem;
+  color: #6e6e73;
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+}
+
+.song-version {
+  font-size: 1rem;
+  font-style: italic;
+  color: #86868b;
+  margin: 0;
+}
+
+/* Detailed Song List */
+.songs-detailed {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.song-detail-card {
+  padding: 2rem;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+}
+
+.song-detail-card:hover {
+  background: #fff;
+}
+
+.song-detail-header {
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e5e5;
+  margin-bottom: 1rem;
+}
+
+.detail-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1d1d1f;
+  font-family: 'Times New Roman', serif;
+  margin-right: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.detail-meta {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1d1d1f;
+  font-family: 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
+
+.song-stage {
+  font-size: 1.875rem;
+  font-family: 'Times New Roman', serif;
+  color: #6e6e73;
+  font-weight: 600;
+  padding-left: 2rem;
+  margin-bottom: 1rem;
+}
+
+.song-description {
+  padding-left: 2rem;
+  border-left: 3px solid #0066cc;
+  margin-left: 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #6e6e73;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .express-container {
+    padding: 3rem 1.5rem;
+  }
+
+  .songs-preview {
+    gap: 1.5rem;
+  }
+
+  .express-hero {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .express-container {
+    padding: 2rem 1rem;
+  }
+
+  .songs-preview {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .song-preview-card {
+    padding: 1.5rem;
+    text-align: left;
+  }
+
+  .song-preview-right {
+    text-align: left;
+  }
+
+  .song-title {
+    font-size: 1.5rem;
+  }
+
+  .song-artist {
+    font-size: 1.125rem;
+  }
+
+  .song-detail-card {
+    padding: 1.5rem;
+  }
+
+  .detail-number {
+    font-size: 2rem;
+  }
+
+  .detail-meta {
+    font-size: 1.25rem;
+  }
+
+  .song-stage {
+    font-size: 1.5rem;
+    padding-left: 1rem;
+  }
+
+  .song-description {
+    padding-left: 1rem;
+    margin-left: 0.5rem;
+    font-size: 0.9375rem;
+  }
 }
 </style>

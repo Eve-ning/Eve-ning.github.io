@@ -86,13 +86,13 @@ export default defineComponent({
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 700;
   color: #1d1d1f;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   letter-spacing: -0.02em;
 }
 
 /* Major Projects */
 .major-projects-section {
-  margin-bottom: 5rem;
+  margin-bottom: 4rem;
 }
 
 .projects-grid {
@@ -102,18 +102,13 @@ export default defineComponent({
 }
 
 .project-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
 }
 
 .project-card:hover {
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-  transform: translateY(-4px);
+  border-color: #0066cc;
 }
 
 .project-link {
@@ -121,7 +116,6 @@ export default defineComponent({
   padding: 2rem;
   text-decoration: none;
   color: inherit;
-  height: 100%;
 }
 
 .project-header {
@@ -129,14 +123,9 @@ export default defineComponent({
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 2px solid transparent;
-  border-image: linear-gradient(90deg, #0066cc 0%, transparent 100%);
-  border-image-slice: 1;
-  border-left: 0;
-  border-right: 0;
-  border-top: 0;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #0066cc;
 }
 
 .project-title {
@@ -146,26 +135,17 @@ export default defineComponent({
   margin: 0;
   letter-spacing: -0.01em;
   line-height: 1.3;
-  transition: color 0.25s ease;
-}
-
-.project-card:hover .project-title {
-  color: #0066cc;
 }
 
 .badge-featured {
-  display: inline-flex;
-  align-items: center;
   padding: 0.25rem 0.75rem;
-  background: linear-gradient(135deg, #34c759 0%, #30d158 100%);
+  background: #34c759;
   color: white;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(52, 199, 89, 0.3);
 }
 
 .project-body {
@@ -184,9 +164,9 @@ export default defineComponent({
 }
 
 .project-footer {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid #e5e5e5;
   font-size: 0.875rem;
   color: #86868b;
   line-height: 1.5;
@@ -212,39 +192,18 @@ export default defineComponent({
   align-items: flex-start;
   gap: 1rem;
   padding: 1.25rem;
-  background: #fbfbfb;
-  border-radius: 12px;
+  background: #fafafa;
+  border-radius: 8px;
   text-decoration: none;
   color: inherit;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid transparent;
 }
 
 .minor-project-card:hover {
-  background: #ffffff;
-  transform: translateX(4px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.08);
+  background: #fff;
+  border-color: #e5e5e5;
 }
 
-.minor-project-icon {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffffff;
-  border-radius: 8px;
-  color: #0066cc;
-  font-size: 1.125rem;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.minor-project-card:hover .minor-project-icon {
-  transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
-}
 
 .minor-project-body {
   flex: 1;
@@ -263,56 +222,6 @@ export default defineComponent({
   flex-shrink: 0;
   color: #86868b;
   font-size: 0.875rem;
-  transition: all 0.25s ease;
 }
 
-.minor-project-card:hover .minor-project-arrow {
-  color: #0066cc;
-  transform: translateX(4px);
-}
-
-/* Responsive Design */
-@media (max-width: 992px) {
-  .projects-container {
-    padding: 3rem 1.5rem;
-  }
-
-  .major-projects-section {
-    margin-bottom: 4rem;
-  }
-
-  .section-heading {
-    margin-bottom: 2rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .projects-container {
-    padding: 2rem 1rem;
-  }
-
-  .projects-grid {
-    gap: 1.5rem;
-  }
-
-  .project-link {
-    padding: 1.5rem;
-  }
-
-  .project-title {
-    font-size: 1.25rem;
-  }
-
-  .project-body {
-    font-size: 0.9375rem;
-  }
-
-  .minor-projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .minor-project-card {
-    padding: 1rem;
-  }
-}
 </style>
