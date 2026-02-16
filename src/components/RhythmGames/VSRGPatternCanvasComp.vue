@@ -6,12 +6,12 @@
     </div>
     <p v-for="tag in tagTitles" :key="tag" class="tag btn btn-secondary">{{ tag }}</p>
     <canvas
-      ref="pattern"
-      :data-keys="keys"
-      :data-lines="lines"
-      :height="canvasHeight"
-      :width="width"
-      class="p-3 rounded-3 border bg-light mt-auto"
+        ref="pattern"
+        :data-keys="keys"
+        :data-lines="lines"
+        :height="canvasHeight"
+        :width="width"
+        class="p-3 rounded-3 border bg-light mt-auto"
     ></canvas>
   </div>
 </template>
@@ -115,9 +115,9 @@ export default defineComponent({
     },
 
     drawColumnSeparators(
-      ctx: CanvasRenderingContext2D,
-      canvasHeight: number,
-      colWidth: number
+        ctx: CanvasRenderingContext2D,
+        canvasHeight: number,
+        colWidth: number
     ): void {
       ctx.lineWidth = COLUMN_SEPARATOR_LINE_WIDTH;
       ctx.strokeStyle = COLORS.COLUMN_SEPARATOR;
@@ -136,11 +136,11 @@ export default defineComponent({
     },
 
     drawGridLine(
-      ctx: CanvasRenderingContext2D,
-      canvasWidth: number,
-      rowHeight: number,
-      rowIndex: number,
-      totalRows: number
+        ctx: CanvasRenderingContext2D,
+        canvasWidth: number,
+        rowHeight: number,
+        rowIndex: number,
+        totalRows: number
     ): void {
       if (!this.lines || (totalRows - rowIndex - 1) % this.lines === 0) {
         ctx.lineWidth = 1;
@@ -154,17 +154,17 @@ export default defineComponent({
     },
 
     drawRow(
-      ctx: CanvasRenderingContext2D,
-      row: string,
-      rowIndex: number,
-      colWidth: number,
-      rowHeight: number
+        ctx: CanvasRenderingContext2D,
+        row: string,
+        rowIndex: number,
+        colWidth: number,
+        rowHeight: number
     ): void {
       Array.from(row).forEach((col, colIndex) => {
         ctx.lineWidth = 1;
         ctx.fillStyle = colIndex % 2 === 0
-          ? COLORS.GRID_BACKGROUND_EVEN
-          : COLORS.GRID_BACKGROUND_ODD;
+            ? COLORS.GRID_BACKGROUND_EVEN
+            : COLORS.GRID_BACKGROUND_ODD;
 
         if (col !== " ") {
           this.drawNote(ctx, col as NoteType, rowIndex, colIndex, colWidth, rowHeight);
@@ -173,12 +173,12 @@ export default defineComponent({
     },
 
     drawNote(
-      ctx: CanvasRenderingContext2D,
-      noteType: NoteType,
-      rowIndex: number,
-      colIndex: number,
-      colWidth: number,
-      rowHeight: number
+        ctx: CanvasRenderingContext2D,
+        noteType: NoteType,
+        rowIndex: number,
+        colIndex: number,
+        colWidth: number,
+        rowHeight: number
     ): void {
       ctx.beginPath();
       ctx.strokeStyle = COLORS.NOTE_STROKE;
@@ -195,11 +195,11 @@ export default defineComponent({
     },
 
     drawLongNoteBody(
-      ctx: CanvasRenderingContext2D,
-      rowIndex: number,
-      colIndex: number,
-      colWidth: number,
-      rowHeight: number
+        ctx: CanvasRenderingContext2D,
+        rowIndex: number,
+        colIndex: number,
+        colWidth: number,
+        rowHeight: number
     ): void {
       const xOffset = colWidth * (1 - COLUMN_THICKNESS) / 2 + colWidth * (1 - LONG_NOTE_THICKNESS) / 2;
       const x = colIndex * colWidth + xOffset;
@@ -218,12 +218,12 @@ export default defineComponent({
     },
 
     drawNoteHead(
-      ctx: CanvasRenderingContext2D,
-      noteType: NoteType,
-      rowIndex: number,
-      colIndex: number,
-      colWidth: number,
-      rowHeight: number
+        ctx: CanvasRenderingContext2D,
+        noteType: NoteType,
+        rowIndex: number,
+        colIndex: number,
+        colWidth: number,
+        rowHeight: number
     ): void {
       const x = colIndex * colWidth + colWidth * (1 - COLUMN_THICKNESS) / 2;
       const y = (rowIndex + 1) * rowHeight;
@@ -231,7 +231,7 @@ export default defineComponent({
       const height = Math.min(-rowHeight * ROW_THICKNESS, -MIN_NOTE_HEIGHT);
 
       // Apply color based on note type
-      const { fillStyle, strokeStyle } = this.getNoteColors(noteType);
+      const {fillStyle, strokeStyle} = this.getNoteColors(noteType);
       ctx.fillStyle = fillStyle;
       ctx.strokeStyle = strokeStyle;
 
@@ -246,15 +246,15 @@ export default defineComponent({
     getNoteColors(noteType: NoteType): { fillStyle: string; strokeStyle: string } {
       switch (noteType) {
         case "R":
-          return { fillStyle: COLORS.NOTE_RED, strokeStyle: COLORS.NOTE_STROKE };
+          return {fillStyle: COLORS.NOTE_RED, strokeStyle: COLORS.NOTE_STROKE};
         case "G":
-          return { fillStyle: COLORS.NOTE_GREEN, strokeStyle: COLORS.NOTE_STROKE };
+          return {fillStyle: COLORS.NOTE_GREEN, strokeStyle: COLORS.NOTE_STROKE};
         case "B":
-          return { fillStyle: COLORS.NOTE_BLUE, strokeStyle: COLORS.NOTE_STROKE };
+          return {fillStyle: COLORS.NOTE_BLUE, strokeStyle: COLORS.NOTE_STROKE};
         case "X":
-          return { fillStyle: COLORS.NOTE_EMPTY, strokeStyle: COLORS.GRID_LINE };
+          return {fillStyle: COLORS.NOTE_EMPTY, strokeStyle: COLORS.GRID_LINE};
         default:
-          return { fillStyle: COLORS.GRID_BACKGROUND_ODD, strokeStyle: COLORS.NOTE_STROKE };
+          return {fillStyle: COLORS.GRID_BACKGROUND_ODD, strokeStyle: COLORS.NOTE_STROKE};
       }
     }
   }

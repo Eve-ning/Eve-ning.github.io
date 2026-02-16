@@ -3,10 +3,10 @@
     <a
         v-for="(event, ix) in events"
         :key="`${event.title}-${event.date}-${ix}`"
-        :href="event.href"
         :class="['event-item', { 'event-featured': ix === 0, 'event-disabled': !hasLink(event) }]"
-        :target="isExternalLink(event) ? '_blank' : undefined"
+        :href="event.href"
         :rel="isExternalLink(event) ? 'noopener noreferrer' : undefined"
+        :target="isExternalLink(event) ? '_blank' : undefined"
     >
       <div class="event-content">
         <div class="event-header">
@@ -28,8 +28,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from "vue";
-import { Update } from "@/types/update";
+import {defineComponent, PropType} from "vue";
+import {Update} from "@/types/update";
 
 export default defineComponent({
   name: "UpdateComp",
@@ -42,10 +42,10 @@ export default defineComponent({
   },
   setup() {
     const hasLink = (event: Update): boolean =>
-      event.href !== '#' && event.href !== '';
+        event.href !== '#' && event.href !== '';
 
     const isExternalLink = (event: Update): boolean =>
-      event.href.startsWith('http://') || event.href.startsWith('https://');
+        event.href.startsWith('http://') || event.href.startsWith('https://');
 
     return {
       hasLink,

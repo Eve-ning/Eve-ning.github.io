@@ -1,33 +1,33 @@
 <template>
   <div>
     <HeroTextComp
-      title="express"
-      :taglines="[
+        :taglines="[
         'Music will define Movement.',
         'We are the artists, performers & the performance.'
       ]"
+        title="express"
     />
 
     <div class="express-container">
-    <!-- Song Grid Preview -->
-    <div class="songs-preview">
-      <div
-        v-for="(song, ix) of songs"
-        :key="song.title"
-        :class="['song-preview-card', { 'song-preview-right': ix % 2 === 0 }]"
-      >
-        <span class="song-number">{{ ix + 1 }}</span>
-        <h2 class="song-title">{{ song.title }}</h2>
-        <h3 class="song-artist">{{ song.artist }}</h3>
-        <p class="song-version">{{ song.version }}</p>
+      <!-- Song Grid Preview -->
+      <div class="songs-preview">
+        <div
+            v-for="(song, ix) of songs"
+            :key="song.title"
+            :class="['song-preview-card', { 'song-preview-right': ix % 2 === 0 }]"
+        >
+          <span class="song-number">{{ ix + 1 }}</span>
+          <h2 class="song-title">{{ song.title }}</h2>
+          <h3 class="song-artist">{{ song.artist }}</h3>
+          <p class="song-version">{{ song.version }}</p>
+        </div>
       </div>
-    </div>
     </div>
   </div>
 </template>
 <script lang="ts">
-import { defineComponent } from "vue";
-import { EXPRESS_SONGS } from "@/data/express";
+import {defineComponent} from "vue";
+import {EXPRESS_SONGS} from "@/data/express";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
 export default defineComponent({

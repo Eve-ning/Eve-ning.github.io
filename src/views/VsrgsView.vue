@@ -1,8 +1,8 @@
 <template>
   <div>
     <HeroTextComp
-      title="Rhythm Game Shenanigans"
-      :taglines="['Exploring patterns and techniques in Vertical Scrolling Rhythm Games.']"
+        :taglines="['Exploring patterns and techniques in Vertical Scrolling Rhythm Games.']"
+        title="Rhythm Game Shenanigans"
     />
     <VSRGContentComp/>
   </div>

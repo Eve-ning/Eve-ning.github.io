@@ -13,8 +13,8 @@
           <a
               :href="proj.link"
               class="project-link"
-              target="_blank"
               rel="noopener noreferrer"
+              target="_blank"
           >
             <div class="project-header">
               <h3 class="project-title" v-html="proj.title"></h3>
@@ -41,8 +41,8 @@
             :key="proj.link"
             :href="proj.link"
             class="minor-project-card"
-            target="_blank"
             rel="noopener noreferrer"
+            target="_blank"
         >
           <div class="minor-project-icon">
             <i class="bi bi-folder2-open"></i>

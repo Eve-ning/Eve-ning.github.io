@@ -14,9 +14,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
-import { getRandomHeroImage } from "@/data/heroImages";
-import { HeroImage } from "@/types/heroImage";
+import {defineComponent} from "vue";
+import {getRandomHeroImage} from "@/data/heroImages";
+import {HeroImage} from "@/types/heroImage";
 
 export default defineComponent({
   name: "HeroImageComp",

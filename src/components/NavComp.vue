@@ -66,8 +66,7 @@ export default {
         {href: "/vsrgs/", name: "VSRG Pattern Gallery"},
         {href: "/express/", name: "express"},
       ],
-      secondary_links: [
-      ],
+      secondary_links: [],
     };
   },
 };

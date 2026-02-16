@@ -12,19 +12,19 @@
           </div>
           <div class="hero-roles">
             <div class="role-item">
-              <a href="https://github.com/Eve-ning" target="_blank" class="role-icon">
+              <a class="role-icon" href="https://github.com/Eve-ning" target="_blank">
                 <i class="bi bi-github"></i>
               </a>
               <span>Full-Stack Software Engineer</span>
             </div>
             <div class="role-item">
-              <a href="https://osu.ppy.sh/users/2193881" target="_blank" class="role-icon">
+              <a class="role-icon" href="https://osu.ppy.sh/users/2193881" target="_blank">
                 <i class="bi bi-music-note-beamed"></i>
               </a>
               <span>Decorated osu!mania mapper</span>
             </div>
             <div class="role-item">
-              <a href="https://www.pixiv.net/en/users/9885588" target="_blank" class="role-icon">
+              <a class="role-icon" href="https://www.pixiv.net/en/users/9885588" target="_blank">
                 <i class="bi bi-palette-fill"></i>
               </a>
               <span>2D/3D Artist</span>

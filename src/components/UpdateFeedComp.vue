@@ -5,7 +5,7 @@
         <i class="bi bi-calendar-event"></i>
         General Updates
       </h5>
-      <UpdateComp :events="standardEvents" />
+      <UpdateComp :events="standardEvents"/>
     </section>
 
     <section v-if="vsrgEvents.length > 0">
@@ -13,19 +13,19 @@
         <i class="bi bi-controller"></i>
         VSRG / osu!mania
       </h5>
-      <UpdateComp :events="vsrgEvents" />
+      <UpdateComp :events="vsrgEvents"/>
     </section>
   </div>
 </template>
 
 <script lang="ts">
 import UpdateComp from "@/components/UpdateComp.vue";
-import { defineComponent } from "vue";
-import { STANDARD_UPDATES, VSRG_UPDATES } from "@/data/updates";
+import {defineComponent} from "vue";
+import {STANDARD_UPDATES, VSRG_UPDATES} from "@/data/updates";
 
 export default defineComponent({
   name: "UpdateFeedComp",
-  components: { UpdateComp },
+  components: {UpdateComp},
   setup() {
     return {
       standardEvents: STANDARD_UPDATES,

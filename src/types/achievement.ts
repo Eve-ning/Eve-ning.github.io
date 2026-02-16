@@ -1,8 +1,8 @@
 export interface Achievement {
-  icon: string;
-  iconColor: string;
-  title: string;
-  description: string;
-  link: string;
-  linkText: string;
+    icon: string;
+    iconColor: string;
+    title: string;
+    description: string;
+    link: string;
+    linkText: string;
 }

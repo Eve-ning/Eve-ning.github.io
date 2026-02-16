@@ -1,8 +1,8 @@
 <template>
   <div>
     <HeroTextComp
-      title="Projects"
-      :taglines="['A showcase of my work in software development and creative projects.']"
+        :taglines="['A showcase of my work in software development and creative projects.']"
+        title="Projects"
     />
     <ProjectsContentComp/>
   </div>

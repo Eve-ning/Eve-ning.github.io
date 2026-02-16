@@ -4,7 +4,7 @@
     <main class="flex-grow-1">
       <router-view v-slot="{ Component }">
         <keep-alive>
-          <transition name="fade" mode="out-in">
+          <transition mode="out-in" name="fade">
             <component :is="Component"/>
           </transition>
         </keep-alive>

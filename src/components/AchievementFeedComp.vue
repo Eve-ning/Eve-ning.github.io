@@ -6,8 +6,8 @@
         :key="index"
         :href="achievement.link"
         class="achievement-item"
-        target="_blank"
         rel="noopener noreferrer"
+        target="_blank"
     >
       <div class="achievement-icon">
         <i :class="['bi', achievement.icon, achievement.iconColor]"></i>
@@ -25,8 +25,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
-import { ACHIEVEMENTS } from "@/data/achievements";
+import {defineComponent} from "vue";
+import {ACHIEVEMENTS} from "@/data/achievements";
 
 export default defineComponent({
   name: "AchievementFeedComp",
