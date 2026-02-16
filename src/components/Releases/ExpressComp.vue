@@ -10,16 +10,20 @@
 
     <div class="express-container">
       <!-- Song Grid Preview -->
-      <div class="songs-preview">
-        <div
-            v-for="(song, ix) of songs"
-            :key="song.title"
-            :class="['song-preview-card', { 'song-preview-right': ix % 2 === 0 }]"
-        >
-          <span class="song-number">{{ ix + 1 }}</span>
-          <h2 class="song-title">{{ song.title }}</h2>
-          <h3 class="song-artist">{{ song.artist }}</h3>
-          <p class="song-version">{{ song.version }}</p>
+      <div class="container-fluid">
+        <div class="row g-3 g-md-4">
+          <div
+              v-for="(song, ix) of songs"
+              :key="song.title"
+              class="col-12 col-md-6"
+          >
+            <div :class="['song-preview-card', { 'song-preview-right': ix % 2 === 0 }]">
+              <span class="song-number">{{ ix + 1 }}</span>
+              <h2 class="song-title">{{ song.title }}</h2>
+              <h3 class="song-artist">{{ song.artist }}</h3>
+              <p class="song-version">{{ song.version }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -47,15 +51,7 @@ export default defineComponent({
 .express-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem 4rem;
-}
-
-/* Song Preview Grid */
-.songs-preview {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-  margin-bottom: 4rem;
+  padding: 0 1rem 4rem;
 }
 
 .song-preview-card {
@@ -65,6 +61,8 @@ export default defineComponent({
   border: 1px solid #e5e5e5;
   border-bottom: 3px solid #0066cc;
   text-align: left;
+  height: 100%;
+  transition: all 0.2s ease;
 }
 
 .song-preview-right {
@@ -73,6 +71,8 @@ export default defineComponent({
 
 .song-preview-card:hover {
   border-color: #0066cc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .song-number {
@@ -106,4 +106,38 @@ export default defineComponent({
   margin: 0;
 }
 
+/* Mobile optimizations */
+@media (max-width: 767.98px) {
+  .express-container {
+    padding: 0 0.5rem 2rem;
+  }
+
+  .song-preview-card {
+    padding: 1.5rem;
+    text-align: left !important;
+  }
+
+  .song-preview-right {
+    text-align: left;
+  }
+
+  .song-title {
+    font-size: 1.5rem;
+  }
+
+  .song-artist {
+    font-size: 1.125rem;
+  }
+
+  .song-number {
+    font-size: 1.25rem;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .song-title {
+    font-size: 1.75rem;
+  }
+}
 </style>
