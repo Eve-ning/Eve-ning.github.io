@@ -1,18 +1,18 @@
 <template>
   <div class="events-container">
-    <section v-if="standardEvents.length > 0" class="mb-4">
-      <div class="d-flex align-items-center mb-3">
-        <i class="bi bi-calendar-event text-primary me-2"></i>
-        <h5 class="mb-0 fw-semibold">General Updates</h5>
-      </div>
+    <section v-if="standardEvents.length > 0">
+      <h5>
+        <i class="bi bi-calendar-event"></i>
+        General Updates
+      </h5>
       <UpdateComp :events="standardEvents" />
     </section>
 
     <section v-if="vsrgEvents.length > 0">
-      <div class="d-flex align-items-center mb-3">
-        <i class="bi bi-controller text-primary me-2"></i>
-        <h5 class="mb-0 fw-semibold">VSRG / osu!mania</h5>
-      </div>
+      <h5>
+        <i class="bi bi-controller"></i>
+        VSRG / osu!mania
+      </h5>
       <UpdateComp :events="vsrgEvents" />
     </section>
   </div>
@@ -30,7 +30,7 @@ export default defineComponent({
     return {
       standardEvents: STANDARD_UPDATES,
       vsrgEvents: VSRG_UPDATES,
-    };
+    }; 
   },
 });
 </script>
@@ -39,24 +39,48 @@ export default defineComponent({
 .events-container {
   max-height: 600px;
   overflow-y: auto;
-  padding-right: 8px;
+  padding-right: 0.5rem;
 }
 
+.events-container section:not(:last-child) {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.events-container h5 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #86868b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.events-container h5 i {
+  font-size: 0.875rem;
+  color: #86868b;
+}
+
+/* Scrollbar styling */
 .events-container::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 .events-container::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 10px;
+  background: transparent;
 }
 
 .events-container::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #d2d2d7;
   border-radius: 10px;
+  transition: background 0.2s ease;
 }
 
 .events-container::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #a1a1a6;
 }
 </style>

@@ -1,11 +1,16 @@
-export interface Project {
+export interface MajorProject {
     link: string;
-    title: string;
-    body: string;
-    footer: string;
+    title: string; // Can contain HTML with icons
+    body: string;  // Can contain HTML paragraphs
+    footer: string; // Can contain HTML with tech stack info
 }
 
-export const MAJOR_PROJECTS: Project[] = [
+export interface MinorProject {
+    link: string;
+    body: string; // Can contain HTML with project description
+}
+
+export const MAJOR_PROJECTS: MajorProject[] = [
     {
         link: "https://github.com/Eve-ning/FRModel",
         title:
@@ -51,39 +56,65 @@ export const MAJOR_PROJECTS: Project[] = [
                   <i class="fas fa-cloud"></i>`,
         body: `<p>Using Django, I pivot off of <span class="font-monospace">re:amberPy</span>
                to create an online tool hosted by Heroku.</p>`,
-        footer: `<p>Languages: Python, HTML, CSS, JS.<br/>
-                   Framework: Django, Bootstrap</p>`,
+        footer: `<p>Languages: Python.<br/>
+                   Web Framework: Django.<br/>
+                   HTML Framework: Bootstrap 5.<br/>
+                   Host: Heroku / Microsoft Azure</p>`,
+    },
+    {
+        link: "/",
+        title: `This Website <i class="fab fa-bootstrap"></i> <i class="fab fa-html5"></i>
+                  <i class="fas fa-cloud"></i> <i class="fab fa-vuejs"></i> <i class="fab fa-js"></i>`,
+        body: `<p>Using Bootstrap 5, I made this website from scratch :)</p>
+               <p>Not a fan of web development, but I'm proud of what I have done here.</p>
+               <p>Special Thanks to
+               <a class="text-primary text-decoration-none" href="https://twitter.com/IceDynamix">IceDynamix</a>
+               for introducing me to Vue!</p>`,
+        footer: `<p>Languages: HTML, CSS, JS<br/>
+                   HTML Framework: Bootstrap 5, Vue.JS.</p>`,
+    },
+    {
+        link: "https://share.streamlit.io/eve-ning/streamlit-example/analysis.py",
+        title: `Streamlit - re:amberPy <i class="bi bi-github"></i>\n
+                  <i class="fab fa-python"></i> <i class="fab fa-bootstrap"></i> <i class="fab fa-html5"></i>\n
+                  <i class="fas fa-cloud"></i>`,
+        body: `<p>Using Streamlit, with <span class="font-monospace">re:amberPy</span>
+               I create another online tool hosted by Streamlit Cloud!</p>`,
+        footer: `<p>Languages: Python.<br/>
+                   Web Framework: Django.<br/>
+                   HTML Framework: Bootstrap 5.<br/>
+                   Host: Heroku / Microsoft Azure</p>`,
     },
 ];
 
-export const MINOR_PROJECTS: Project[] = [
+export const MINOR_PROJECTS: MinorProject[] = [
     {
-        link: "https://github.com/Eve-ning/ppshift",
-        title: 'ppshift <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
-        body: `<p>The most controversial project.</p>
-               <p>Plots the difficulty by the approach you take towards difficulty.</p>
-               <p>Best described in the <b>README</b>.</p>`,
-        footer: `<p>Languages: Python.<br/>
-                   Wiki Framework: Sphinx</p>`,
+        link: "https://github.com/Eve-ning/vsrgtools",
+        body: "vsrg-tools: R-Variant of re:amberPy",
     },
     {
-        link: "https://github.com/Eve-ning/vfx-suite",
-        title: 'vfx-suite <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
-        body: `<p>A personal suite of scripts to automate tedious stuff in Vegas Pro.</p>`,
-        footer: `<p>Languages: Python.</p>`,
+        link: "https://github.com/Eve-ning/sv-tool",
+        body: "sv-tool: Ancient C++ CLI of re:amberPy",
     },
     {
-        link: "https://github.com/Eve-ning/Starside",
-        title: 'Starside <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
-        body: `<p>An old project with an ex-partner to detect and synchronize star constellations in 2 images.</p>
-               <p>It's a relic, but it still works.</p>`,
-        footer: `<p>Languages: Python.</p>`,
+        link: "https://github.com/Eve-ning/ARXScore",
+        body: "ARXScore: An XGBoost estimator for VSRG map difficulty estimation",
     },
     {
-        link: "",
-        title: 'gimmick.py <i class="bi bi-github"></i> <i class="fab fa-python"></i>',
-        body: `<p>osu!mania Ranked Scores Tracker.</p>
-               <p>Uses Selenium to scrape scores from osu! profiles.</p>`,
-        footer: `<p>Languages: Python.</p>`,
+        link: "https://github.com/Eve-ning/aleph0",
+        body: "aleph-0: Python code used to generate the visual Beatmap Aleph-0 Extended By LeaF.",
+    },
+    {
+        link: "https://github.com/Eve-ning/numpy_as_strided_guide",
+        body: `numpy_as_strided_guide: A LaTeX Document on how NumPy
+                 <span class="font-monospace">as_strided</span> operates`,
+    },
+    {
+        link: "https://github.com/Eve-ning/ppshift_ml",
+        body: "ppshift_ml: An early approach on map difficulty estimation using DNNs.",
+    },
+    {
+        link: "https://github.com/Eve-ning/SV-Crash-Course-LaTeX",
+        body: "SV-Crash-Course-LaTeX: A LaTeX document tutorial on how SVs in osu! operate.",
     },
 ];
