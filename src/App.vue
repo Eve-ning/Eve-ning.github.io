@@ -1,19 +1,25 @@
 <template>
-  <div id="app" class="container-fluid m-0 p-0">
-    <Nav />
-    <router-view v-slot="{ Component }">
-      <component :is="Component" />
-    </router-view>
-
-    <Footer />
+  <div id="app" class="d-flex flex-column min-vh-100 m-0 p-0">
+    <NavComp/>
+    <main class="flex-grow-1">
+      <router-view v-slot="{ Component }">
+        <keep-alive>
+          <transition mode="out-in" name="fade">
+            <component :is="Component"/>
+          </transition>
+        </keep-alive>
+      </router-view>
+    </main>
+    <FooterComp/>
   </div>
 </template>
 
 <script>
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import NavComp from "@/components/NavComp.vue";
+import FooterComp from "@/components/FooterComp.vue";
+
 export default {
-  components: { Footer, Nav },
+  components: {FooterComp, NavComp},
 };
 </script>
 
@@ -31,11 +37,13 @@ export default {
   color: #2c3e50;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5 {
-  font-family: "Cambria", serif;
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>

@@ -1,13 +1,32 @@
-import { createRouter, createWebHashHistory } from "vue-router";
-import blogRoute from "@/router/blog";
-import routes from "@/router/app";
-import releaseRoute from "@/router/release";
+import {createRouter, createWebHashHistory, RouteRecordRaw} from "vue-router";
+import HomeView from "@/views/HomeView.vue";
 
-routes.push(blogRoute);
-routes.push(releaseRoute)
+const routes: Array<RouteRecordRaw> = [
+    {
+        path: "/",
+        name: "Home",
+        component: HomeView,
+    },
+    {
+        path: "/projects",
+        name: "Projects",
+        component: () => import("@/views/ProjectsView.vue"),
+    },
+    {
+        path: "/vsrgs",
+        name: "Vsrgs",
+        component: () => import("@/views/VsrgsView.vue"),
+    },
+    {
+        path: "/express",
+        name: "Express",
+        component: () => import("@/views/ExpressView.vue"),
+    },
+];
+
 const router = createRouter({
-  history: createWebHashHistory(),
-  routes,
+    history: createWebHashHistory(),
+    routes,
 });
 
 export default router;
