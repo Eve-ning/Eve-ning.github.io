@@ -1,12 +1,14 @@
 <template>
-  <div class="express-container">
-    <!-- Hero Section -->
-    <div class="express-hero">
-      <h1 class="express-title">express</h1>
-      <p class="express-tagline">Music will define Movement.</p>
-      <p class="express-tagline">We are the artists, performers & the performance.</p>
-    </div>
+  <div>
+    <HeroTextComp
+      title="express"
+      :taglines="[
+        'Music will define Movement.',
+        'We are the artists, performers & the performance.'
+      ]"
+    />
 
+    <div class="express-container">
     <!-- Song Grid Preview -->
     <div class="songs-preview">
       <div
@@ -20,14 +22,19 @@
         <p class="song-version">{{ song.version }}</p>
       </div>
     </div>
+    </div>
   </div>
 </template>
 <script lang="ts">
 import { defineComponent } from "vue";
 import { EXPRESS_SONGS } from "@/data/express";
+import HeroTextComp from "@/components/HeroTextComp.vue";
 
 export default defineComponent({
   name: "ExpressComp",
+  components: {
+    HeroTextComp,
+  },
   computed: {
     songs() {
       return EXPRESS_SONGS;
@@ -40,31 +47,7 @@ export default defineComponent({
 .express-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem 2rem;
-}
-
-/* Hero Section */
-.express-hero {
-  text-align: center;
-  margin-bottom: 4rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.express-title {
-  font-size: clamp(3rem, 8vw, 5rem);
-  font-weight: 700;
-  color: #1d1d1f;
-  margin-bottom: 2rem;
-  letter-spacing: -0.02em;
-}
-
-.express-tagline {
-  font-size: 1.125rem;
-  font-style: italic;
-  color: #6e6e73;
-  margin: 0.75rem 0;
-  line-height: 1.6;
+  padding: 0 2rem 4rem;
 }
 
 /* Song Preview Grid */

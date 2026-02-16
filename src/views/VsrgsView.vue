@@ -1,15 +1,18 @@
 <template>
   <div>
-    <HeroImageComp title="Rhythm Game Shenanigans"/>
+    <HeroTextComp
+      title="Rhythm Game Shenanigans"
+      :taglines="['Exploring patterns and techniques in Vertical Scrolling Rhythm Games.']"
+    />
     <VSRGContentComp/>
   </div>
 </template>
 <script>
-import HeroImageComp from "@/components/HeroImageComp.vue";
+import HeroTextComp from "@/components/HeroTextComp.vue";
 import VSRGContentComp from "@/components/RhythmGames/VSRGContentComp.vue";
 
 export default {
   name: "VSRGs",
-  components: {VSRGContentComp, HeroImageComp},
+  components: {VSRGContentComp, HeroTextComp},
 };
 </script>
