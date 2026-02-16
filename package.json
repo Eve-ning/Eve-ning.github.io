@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "node clean.js & set NODE_OPTIONS=--openssl-legacy-provider & vue-cli-service build --dest docs",
+    "build": "node clean.js && vue-cli-service build --dest docs",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
