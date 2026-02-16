@@ -14,18 +14,21 @@
             <div class="role-item">
               <a class="role-icon" href="https://github.com/Eve-ning" target="_blank">
                 <i class="bi bi-github"></i>
+                <i class="bi bi-arrow-right p-1"></i>
               </a>
               <span>Full-Stack Software Engineer</span>
             </div>
             <div class="role-item">
               <a class="role-icon" href="https://osu.ppy.sh/users/2193881" target="_blank">
                 <i class="bi bi-music-note-beamed"></i>
+                <i class="bi bi-arrow-right p-1"></i>
               </a>
               <span>Decorated osu!mania mapper</span>
             </div>
             <div class="role-item">
               <a class="role-icon" href="https://www.pixiv.net/en/users/9885588" target="_blank">
                 <i class="bi bi-palette-fill"></i>
+                <i class="bi bi-arrow-right p-1"></i>
               </a>
               <span>2D/3D Artist</span>
             </div>
@@ -116,21 +119,17 @@ export default defineComponent({
 .role-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.3rem;
   color: #6e6e73;
-  font-size: 1rem;
 }
 
 .role-icon {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
   background: #f5f5f7;
-  border-radius: 6px;
+  border-radius: 1rem;
+  padding: 0.1rem 0.3rem;
   color: #1d1d1f;
-  text-decoration: none;
   font-size: 0.875rem;
 }
 
