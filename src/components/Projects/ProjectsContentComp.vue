@@ -6,7 +6,7 @@
 
       <div class="projects-grid">
         <div
-            v-for="(proj, index) in major"
+            v-for="proj in major"
             :key="proj.link"
             class="project-card major-project"
         >
@@ -18,7 +18,6 @@
           >
             <div class="project-header">
               <h3 class="project-title" v-html="proj.title"></h3>
-              <span v-if="index < 2" class="badge-featured">Featured</span>
             </div>
             <div class="project-body" v-html="proj.body"></div>
             <div
@@ -135,17 +134,6 @@ export default defineComponent({
   margin: 0;
   letter-spacing: -0.01em;
   line-height: 1.3;
-}
-
-.badge-featured {
-  padding: 0.25rem 0.75rem;
-  background: #34c759;
-  color: white;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  flex-shrink: 0;
 }
 
 .project-body {

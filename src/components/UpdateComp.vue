@@ -11,7 +11,6 @@
       <div class="event-content">
         <div class="event-header">
           <span class="event-title">{{ event.title }}</span>
-          <span v-if="ix === 0" class="badge-new">New</span>
         </div>
         <div class="event-date">
           <i class="bi bi-calendar3"></i>
@@ -78,15 +77,6 @@ export default defineComponent({
   border-color: #e5e5e5;
 }
 
-.event-featured {
-  background: #f5f9ff;
-  border-color: #e3f2ff;
-}
-
-.event-disabled {
-  cursor: default;
-  opacity: 0.65;
-}
 
 .event-content {
   display: flex;
@@ -107,20 +97,6 @@ export default defineComponent({
   color: #1d1d1f;
   line-height: 1.4;
   flex: 1;
-}
-
-.badge-new {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.125rem 0.5rem;
-  background: #34c759;
-  color: white;
-  border-radius: 4px;
-  font-size: 0.625rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
 }
 
 .event-date {
