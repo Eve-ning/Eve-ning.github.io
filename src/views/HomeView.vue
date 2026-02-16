@@ -44,11 +44,11 @@
           <AchievementFeedComp/>
         </section>
 
-        <!-- News -->
-        <section class="content-section news-section">
+        <!-- Updates -->
+        <section class="content-section update-section">
           <h2 class="section-title">
-            <i class="bi bi-newspaper"></i>
-            News
+            <i class="bi bi-info-circle"></i>
+            Updates
           </h2>
           <UpdateFeedComp/>
         </section>

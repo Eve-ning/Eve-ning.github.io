@@ -3,7 +3,7 @@
     <section v-if="standardEvents.length > 0">
       <h5>
         <i class="bi bi-calendar-event"></i>
-        General Updates
+        General
       </h5>
       <UpdateComp :events="standardEvents"/>
     </section>
