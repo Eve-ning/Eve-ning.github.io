@@ -1,23 +1,12 @@
 <template>
-  <div class="event-feed-container">
-    <EventItemComp
-        :items="items"
-        :key-prefix="keyPrefix"
-        :empty-message="emptyMessage"
-    >
-      <template #meta="{ item }">
-        <span class="event-link">
-          {{ item.linkText }}
-          <i class="bi bi-arrow-right"></i>
-        </span>
-      </template>
-    </EventItemComp>
+  <div class="event-feed">
+    <EventItemComp :items="items" :key-prefix="keyPrefix" :empty-message="emptyMessage"/>
   </div>
 </template>
 
 <script lang="ts">
-import EventItemComp from "@/components/EventItemComp.vue";
 import {defineComponent, PropType} from "vue";
+import EventItemComp from "@/components/EventItemComp.vue";
 import {EventItem} from "@/types/event";
 
 export default defineComponent({
@@ -26,8 +15,7 @@ export default defineComponent({
   props: {
     items: {
       type: Array as PropType<EventItem[]>,
-      required: true,
-      default: () => []
+      required: true
     },
     keyPrefix: {
       type: String,
@@ -42,22 +30,21 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.event-feed-container {
+.event-feed {
   max-height: 600px;
   overflow-y: auto;
   padding-right: 0.5rem;
 }
 
-/* Scrollbar styling */
-.event-feed-container::-webkit-scrollbar {
+.event-feed::-webkit-scrollbar {
   width: 6px;
 }
 
-.event-feed-container::-webkit-scrollbar-track {
+.event-feed::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.event-feed-container::-webkit-scrollbar-thumb {
+.event-feed::-webkit-scrollbar-thumb {
   background: #d2d2d7;
   border-radius: 10px;
 }

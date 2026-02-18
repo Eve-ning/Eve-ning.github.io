@@ -3,13 +3,11 @@ import {EventItem, EventCategory} from "@/types/event";
 export const UPDATES: EventItem[] = [
     {
         title: "I passed the Google Professional Cloud Architect Exam!",
-        link: "#",
         date: "1 October 2024",
         category: EventCategory.ACHIEVEMENT
     },
     {
         title: "I passed the Google Professional ML Engineer Exam!",
-        link: "#",
         date: "7 Jul 2023",
         category: EventCategory.ACHIEVEMENT
     },
@@ -21,7 +19,6 @@ export const UPDATES: EventItem[] = [
     },
     {
         title: "Last semester of school, will pause most hobbies! See you in July",
-        link: "#",
         date: "10 Mar 2023",
         category: EventCategory.GENERAL
     },
@@ -33,7 +30,7 @@ export const UPDATES: EventItem[] = [
     },
     {
         title: "Added 3 more maps to express",
-        link: "#",
+        link: "/express",
         date: "13 Feb 2022",
         category: EventCategory.VSRG
     },

@@ -10,7 +10,7 @@ export interface EventItem {
     iconColor?: string; // Optional: will be derived from category if not provided
     title: string;
     description?: string;
-    link: string;
+    link?: string;
     linkText?: string;
     date?: string;
     category: EventCategory;

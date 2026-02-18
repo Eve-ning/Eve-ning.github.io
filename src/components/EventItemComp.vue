@@ -1,12 +1,13 @@
 <template>
-  <div v-if="enrichedItems.length > 0" class="card-list">
-    <a
+  <div v-if="items.length > 0" class="card-list">
+    <component
         v-for="(item, index) in enrichedItems"
         :key="keyPrefix + index"
-        :class="['card-item', itemClass, { 'card-disabled': !hasLink(item) }]"
-        :href="item.link || '#'"
-        :rel="isExternal(item) ? 'noopener noreferrer' : undefined"
-        :target="isExternal(item) ? '_blank' : undefined"
+        :is="item.link ? 'a' : 'div'"
+        :class="['card-item', itemClass]"
+        :href="item.link"
+        :rel="item.link?.startsWith('http') ? 'noopener noreferrer' : undefined"
+        :target="item.link?.startsWith('http') ? '_blank' : undefined"
     >
       <div class="card-icon" :class="item.iconColor">
         <i class="bi" :class="item.icon"></i>
@@ -16,13 +17,14 @@
           <span class="card-title">{{ item.title }}</span>
         </div>
         <p v-if="item.description" class="card-description">{{ item.description }}</p>
-        <div class="card-meta">
+        <div class="card-meta" v-if="item.link">
           <slot name="meta" :item="item" :index="index">
-            {{ item.linkText || item.date }}
+            {{ item.linkText || "Link" }}
           </slot>
+          <i class="bi bi-arrow-right"></i>
         </div>
       </div>
-    </a>
+    </component>
   </div>
   <div v-else class="empty-state">
     <i class="bi bi-inbox"></i>
@@ -31,9 +33,8 @@
 </template>
 
 <script lang="ts">
-import {defineComponent, PropType, computed} from "vue";
-import {EventItem, CATEGORY_CONFIGS} from "@/types/event";
-
+import {computed, defineComponent, PropType} from "vue";
+import {CATEGORY_CONFIGS, EventItem} from "@/types/event";
 
 export default defineComponent({
   name: "EventItemComp",
@@ -57,14 +58,6 @@ export default defineComponent({
     }
   },
   setup(props) {
-    const hasLink = (item: EventItem): boolean => {
-      return item.link !== '';
-    };
-
-    const isExternal = (item: EventItem): boolean => {
-      return item.link.startsWith('http://') || item.link.startsWith('https://');
-    };
-
     const enrichedItems = computed(() => {
       return props.items.map(item => ({
         ...item,
@@ -73,11 +66,7 @@ export default defineComponent({
       }));
     });
 
-    return {
-      hasLink,
-      isExternal,
-      enrichedItems
-    };
+    return {enrichedItems};
   }
 });
 </script>
@@ -101,10 +90,11 @@ export default defineComponent({
   transition: all 0.2s ease;
 }
 
-.card-item:hover:not(.card-disabled) {
+.card-item[href]:hover {
   background: #fff;
   border-color: #e5e5e5;
   transform: translateY(-1px);
+  cursor: pointer;
 }
 
 .card-icon {
@@ -121,7 +111,7 @@ export default defineComponent({
   transition: all 0.2s ease;
 }
 
-.card-item:hover:not(.card-disabled) .card-icon {
+.card-item[href]:hover .card-icon {
   transform: scale(1.05);
 }
 
@@ -148,7 +138,7 @@ export default defineComponent({
 .card-description {
   font-size: 0.8125rem;
   color: #86868b;
-  margin: 0.25rem 0 0.5rem 0;
+  margin: 0.25rem 0;
   line-height: 1.4;
 }
 
