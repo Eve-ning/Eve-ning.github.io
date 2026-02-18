@@ -71,8 +71,8 @@ export default {
     return {
       PRIMARY_LINKS: [
         {href: "/", name: "Home"},
-        {href: "/projects/", name: "Projects"},
-        {href: "/vsrgs/", name: "VSRG Pattern Gallery"},
+        {href: "/gallery/", name: "Gallery"},
+        {href: "/vsrgs/", name: "VSRG"},
         {href: "/express/", name: "express"},
         {href: "https://eve-ning.github.io/", name: "Blog", external: true},
       ],

@@ -1,7 +1,5 @@
 <template>
   <div>
-    <HeroImageComp title="Good Evening."/>
-
     <div class="home-container">
       <!-- Hero/Intro Section -->
       <div class="hero-section">
@@ -57,6 +55,15 @@
               title="Updates"
           />
         </div>
+
+        <div class="col-12 col-lg-7">
+          <EventFeedComp :items="majorProjectsEvents" title="Major Projects" icon="bi-briefcase"
+                         key-prefix="major-project-"/>
+        </div>
+        <div class="col-12 col-lg-5">
+          <EventFeedComp :items="minorProjectsEvents" title="Other Projects" icon="bi-code-slash"
+                         key-prefix="minor-project-"/>
+        </div>
       </div>
     </div>
   </div>
@@ -67,17 +74,18 @@ import {defineComponent} from "vue";
 import EventFeedComp from "@/components/EventFeedComp.vue";
 import {ACHIEVEMENTS} from "@/data/achievements";
 import {UPDATES} from "@/data/updates";
-import HeroImageComp from "@/components/HeroImageComp.vue";
+import {MAJOR_PROJECTS, MINOR_PROJECTS} from "@/data/projects";
 
 export default defineComponent({
   components: {
-    HeroImageComp,
-    EventFeedComp,
+    EventFeedComp
   },
   setup() {
     return {
       achievements: ACHIEVEMENTS,
       updates: UPDATES,
+      majorProjectsEvents: MAJOR_PROJECTS,
+      minorProjectsEvents: MINOR_PROJECTS
     };
   },
 });

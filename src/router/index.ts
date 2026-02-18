@@ -8,11 +8,6 @@ const routes: Array<RouteRecordRaw> = [
         component: HomeView,
     },
     {
-        path: "/projects",
-        name: "Projects",
-        component: () => import("@/views/ProjectsView.vue"),
-    },
-    {
         path: "/vsrgs",
         name: "Vsrgs",
         component: () => import("@/views/VsrgsView.vue"),
@@ -21,6 +16,11 @@ const routes: Array<RouteRecordRaw> = [
         path: "/express",
         name: "Express",
         component: () => import("@/views/ExpressView.vue"),
+    },
+    {
+        path: "/gallery",
+        name: "Gallery",
+        component: () => import("@/views/GalleryView.vue"),
     },
 ];
 
