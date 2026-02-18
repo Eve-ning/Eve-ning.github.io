@@ -39,15 +39,15 @@
 <script lang="ts">
 import {defineComponent} from "vue";
 import EventItemComp from "@/components/EventItemComp.vue";
-import {MAJOR_PROJECTS_EVENTS, MINOR_PROJECTS_EVENTS} from "@/data/projects";
+import {MAJOR_PROJECTS, MINOR_PROJECTS} from "@/data/projects";
 
 export default defineComponent({
   name: "ProjectsContentComp",
   components: {EventItemComp},
   setup() {
     return {
-      majorProjectsEvents: MAJOR_PROJECTS_EVENTS,
-      minorProjectsEvents: MINOR_PROJECTS_EVENTS,
+      majorProjectsEvents: MAJOR_PROJECTS,
+      minorProjectsEvents: MINOR_PROJECTS,
     };
   },
 });
