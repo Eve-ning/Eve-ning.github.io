@@ -9,26 +9,34 @@
         :rel="item.link?.startsWith('http') ? 'noopener noreferrer' : undefined"
         :target="item.link?.startsWith('http') ? '_blank' : undefined"
     >
+      <!-- Icon -->
       <div class="card-icon" :class="item.iconColor">
         <i class="bi" :class="item.icon"></i>
       </div>
       <div class="card-content">
+        <!-- Title -->
         <div class="card-header">
-          <span class="card-title">{{ item.title }}</span>
+          <span class="card-title" v-html="item.title"></span>
         </div>
-        <p v-if="item.description" class="card-description">{{ item.description }}</p>
-        <div class="card-meta" v-if="item.link">
+
+        <!-- Only show the date if it's provided -->
+        <div v-if="item.date" class="card-date">
+          <i class="bi bi-calendar-event"></i>
+          {{ item.date }}
+        </div>
+
+        <!-- Only show the description if it's provided -->
+        <div v-if="item.description" class="card-description" v-html="item.description"></div>
+
+        <!-- Only show the link if it's provided -->
+        <div v-if="item.link" class="card-link">
           <slot name="meta" :item="item" :index="index">
-            {{ item.linkText || "Link" }}
+            {{ item.linkText || "Learn more" }}
           </slot>
           <i class="bi bi-arrow-right"></i>
         </div>
       </div>
     </component>
-  </div>
-  <div v-else class="empty-state">
-    <i class="bi bi-inbox"></i>
-    <span>{{ emptyMessage }}</span>
   </div>
 </template>
 
@@ -43,10 +51,6 @@ export default defineComponent({
       type: Array as PropType<EventItem[]>,
       required: true,
       default: () => []
-    },
-    emptyMessage: {
-      type: String,
-      default: "No items to display"
     },
     keyPrefix: {
       type: String,
@@ -75,7 +79,7 @@ export default defineComponent({
 .card-list {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.4rem;
 }
 
 .card-item {
@@ -115,60 +119,33 @@ export default defineComponent({
   transform: scale(1.05);
 }
 
-.card-content {
-  flex: 1;
-  min-width: 0;
-}
-
 .card-header {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
 }
 
 .card-title {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #1d1d1f;
-  margin: 0;
   line-height: 1.3;
 }
 
 .card-description {
-  font-size: 0.8125rem;
   color: #86868b;
   margin: 0.25rem 0;
   line-height: 1.4;
 }
 
-.card-meta {
+.card-link, .card-date, .card-description {
+  font-size: 0.8125rem;
+}
+
+.card-link {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.8125rem;
+  color: #0070f3;
   font-weight: 500;
-  color: #0066cc;
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 1rem;
-  color: #86868b;
-  text-align: center;
-}
-
-.empty-state i {
-  font-size: 2.5rem;
-  margin-bottom: 0.75rem;
-  opacity: 0.4;
-}
-
-.empty-state span {
-  font-size: 0.875rem;
 }
 
 /* Responsive adjustments */

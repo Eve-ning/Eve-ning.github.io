@@ -1,6 +1,6 @@
 <template>
   <div class="event-feed">
-    <EventItemComp :items="items" :key-prefix="keyPrefix" :empty-message="emptyMessage"/>
+    <EventItemComp :items="items" :key-prefix="keyPrefix"/>
   </div>
 </template>
 
@@ -21,17 +21,13 @@ export default defineComponent({
       type: String,
       default: "event-"
     },
-    emptyMessage: {
-      type: String,
-      default: "No events to display"
-    }
   }
 });
 </script>
 
 <style scoped>
 .event-feed {
-  max-height: 600px;
+  max-height: 500px;
   overflow-y: auto;
   padding-right: 0.5rem;
 }
@@ -49,13 +45,5 @@ export default defineComponent({
   border-radius: 10px;
 }
 
-.event-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
 
-.event-link i {
-  font-size: 0.75rem;
-}
 </style>

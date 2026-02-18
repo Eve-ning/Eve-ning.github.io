@@ -47,7 +47,6 @@
           <EventFeedComp
               :items="achievements"
               key-prefix="achievement-"
-              empty-message="No achievements to display"
           />
         </section>
 
@@ -60,7 +59,6 @@
           <EventFeedComp
               :items="updates"
               key-prefix="update-"
-              empty-message="No updates to display"
           />
         </section>
       </div>

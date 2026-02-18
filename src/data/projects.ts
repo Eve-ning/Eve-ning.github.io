@@ -1,3 +1,5 @@
+import {EventItem, EventCategory} from "@/types/event";
+
 export interface MajorProject {
     link: string;
     title: string; // Can contain HTML with icons
@@ -118,3 +120,32 @@ export const MINOR_PROJECTS: MinorProject[] = [
         body: "SV-Crash-Course-LaTeX: A LaTeX document tutorial on how SVs in osu! operate.",
     },
 ];
+
+// Convert projects to EventItem format
+export function convertMajorProjectToEventItem(project: MajorProject): EventItem {
+    return {
+        title: project.title,
+        description: project.body,
+        link: project.link,
+        linkText: "View Project",
+        category: EventCategory.PROJECT,
+        icon: "bi-folder-fill",
+        iconColor: "text-primary"
+    };
+}
+
+export function convertMinorProjectToEventItem(project: MinorProject): EventItem {
+    return {
+        title: project.body,
+        description: "",
+        link: project.link,
+        linkText: "View Project",
+        category: EventCategory.PROJECT,
+        icon: "bi-folder2-open",
+        iconColor: "text-secondary"
+    };
+}
+
+export const MAJOR_PROJECTS_EVENTS: EventItem[] = MAJOR_PROJECTS.map(convertMajorProjectToEventItem);
+export const MINOR_PROJECTS_EVENTS: EventItem[] = MINOR_PROJECTS.map(convertMinorProjectToEventItem);
+
