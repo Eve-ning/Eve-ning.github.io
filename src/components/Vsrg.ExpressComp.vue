@@ -26,11 +26,11 @@
 </template>
 <script lang="ts">
 import {defineComponent} from "vue";
-import {EXPRESS_SONGS} from "@/data/express";
+import {EXPRESS_SONGS} from "@/data/vsrg.express";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
 export default defineComponent({
-  name: "ExpressComp",
+  name: "VsrgExpressComp",
   components: {
     HeroTextComp,
   },
