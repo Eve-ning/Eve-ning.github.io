@@ -10,8 +10,8 @@
         <h1 class="section-heading">Major Projects</h1>
         <EventItemComp
             :items="majorProjectsEvents"
-            key-prefix="major-project-"
             item-class="major-project-item"
+            key-prefix="major-project-"
         />
       </section>
 
@@ -20,8 +20,8 @@
         <h2 class="section-heading">Other Projects</h2>
         <EventItemComp
             :items="minorProjectsEvents"
-            key-prefix="minor-project-"
             item-class="minor-project-item"
+            key-prefix="minor-project-"
         />
       </section>
     </div>

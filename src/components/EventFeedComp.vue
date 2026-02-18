@@ -1,7 +1,7 @@
 <template>
   <section class="event-feed-section">
     <h2 v-if="title" class="section-title">
-      <i v-if="icon" class="bi" :class="icon"></i>
+      <i v-if="icon" :class="icon" class="bi"></i>
       {{ title }}
     </h2>
     <div class="event-feed">

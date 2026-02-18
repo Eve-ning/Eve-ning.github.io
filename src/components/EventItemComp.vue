@@ -1,17 +1,17 @@
 <template>
   <div v-if="items.length > 0" class="card-list">
     <component
+        :is="item.link ? 'a' : 'div'"
         v-for="(item, index) in enrichedItems"
         :key="keyPrefix + index"
-        :is="item.link ? 'a' : 'div'"
         :class="['card-item', itemClass]"
         :href="item.link"
         :rel="item.link?.startsWith('http') ? 'noopener noreferrer' : undefined"
         :target="item.link?.startsWith('http') ? '_blank' : undefined"
     >
       <!-- Icon -->
-      <div class="card-icon" :class="item.iconColor">
-        <i class="bi" :class="item.icon"></i>
+      <div :class="item.iconColor" class="card-icon">
+        <i :class="item.icon" class="bi"></i>
       </div>
       <div class="card-content">
         <!-- Title -->
@@ -30,7 +30,7 @@
 
         <!-- Only show the link if it's provided -->
         <div v-if="item.link" class="card-link">
-          <slot name="meta" :item="item" :index="index">
+          <slot :index="index" :item="item" name="meta">
             {{ item.linkText || "Learn more" }}
           </slot>
           <i class="bi bi-arrow-right"></i>

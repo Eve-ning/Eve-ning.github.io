@@ -1,7 +1,7 @@
 <template>
   <div class="container-fluid">
     <nav class="navbar navbar-expand-lg navbar-light pb-2">
-      <router-link to="/" class="navbar-brand">
+      <router-link class="navbar-brand" to="/">
         <img
             id="logo"
             alt="logo"
@@ -12,13 +12,13 @@
       </router-link>
 
       <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarText"
           aria-controls="navbarText"
           aria-expanded="false"
           aria-label="Toggle navigation"
+          class="navbar-toggler"
+          data-bs-target="#navbarText"
+          data-bs-toggle="collapse"
+          type="button"
       >
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -49,8 +49,8 @@
                 v-else
                 :href="link.href"
                 class="nav-link fw-bold external-link"
-                target="_blank"
                 rel="noopener noreferrer"
+                target="_blank"
             >
               {{ link.name }}
               <i class="bi bi-box-arrow-up-right"></i>

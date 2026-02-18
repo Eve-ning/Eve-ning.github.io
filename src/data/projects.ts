@@ -1,4 +1,4 @@
-import {EventItem, EventCategory} from "@/types/event";
+import {EventCategory, EventItem} from "@/types/event";
 
 export const MAJOR_PROJECTS: EventItem[] = [
     {

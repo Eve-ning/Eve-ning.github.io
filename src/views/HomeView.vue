@@ -41,17 +41,17 @@
         <!-- Achievements -->
         <EventFeedComp
             :items="achievements"
+            icon="bi-trophy"
             key-prefix="achievement-"
             title="Achievements"
-            icon="bi-trophy"
         />
 
         <!-- Updates -->
         <EventFeedComp
             :items="updates"
+            icon="bi-info-circle"
             key-prefix="update-"
             title="Updates"
-            icon="bi-info-circle"
         />
       </div>
     </div>
