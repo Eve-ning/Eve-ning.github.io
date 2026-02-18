@@ -39,28 +39,20 @@
       <!-- Content Grid -->
       <div class="content-grid">
         <!-- Achievements -->
-        <section class="content-section achievements-section">
-          <h2 class="section-title">
-            <i class="bi bi-trophy"></i>
-            Achievements
-          </h2>
-          <EventFeedComp
-              :items="achievements"
-              key-prefix="achievement-"
-          />
-        </section>
+        <EventFeedComp
+            :items="achievements"
+            key-prefix="achievement-"
+            title="Achievements"
+            icon="bi-trophy"
+        />
 
         <!-- Updates -->
-        <section class="content-section update-section">
-          <h2 class="section-title">
-            <i class="bi bi-info-circle"></i>
-            Updates
-          </h2>
-          <EventFeedComp
-              :items="updates"
-              key-prefix="update-"
-          />
-        </section>
+        <EventFeedComp
+            :items="updates"
+            key-prefix="update-"
+            title="Updates"
+            icon="bi-info-circle"
+        />
       </div>
     </div>
   </div>
@@ -157,27 +149,6 @@ export default defineComponent({
   align-items: start;
 }
 
-.content-section {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.75rem;
-  border: 1px solid #e5e5e5;
-}
-
-.section-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1d1d1f;
-  margin-bottom: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.section-title i {
-  font-size: 1.125rem;
-  opacity: 0.6;
-}
 
 /* Responsive Design */
 @media (max-width: 992px) {
@@ -202,10 +173,6 @@ export default defineComponent({
 
   .home-container {
     padding: 2rem 1rem;
-  }
-
-  .content-section {
-    padding: 1.5rem;
   }
 }
 </style>

@@ -124,19 +124,19 @@ export default defineComponent({
 }
 
 .card-title {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: #1d1d1f;
   line-height: 1.3;
 }
 
 .card-description {
-  color: #86868b;
+  color: #3f3f3f;
   margin: 0.25rem 0;
   line-height: 1.4;
 }
 
-.card-link, .card-date, .card-description {
+.card-link, .card-date {
   font-size: 0.8125rem;
 }
 
