@@ -2,7 +2,7 @@
   <div class="vsrg-container">
     <div class="patterns-grid">
       <div v-for="ix in patterns.length" :key="ix" class="pattern-item">
-        <VSRGPatternCanvasComp
+        <VsrgPatternCanvasComp
             :ix="ix"
             :pattern="patterns[ix - 1]"
             :width="200"
@@ -14,13 +14,13 @@
 </template>
 
 <script lang="ts">
-import VSRGPatternCanvasComp from "@/components/RhythmGames/VSRGPatternCanvasComp.vue";
-import {PATTERN_CONTENT} from "@/data/vsrgs";
+import VsrgPatternCanvasComp from "@/components/Vsrg.PatternCanvasComp.vue";
 import {defineComponent} from "vue";
+import {PATTERN_CONTENT} from "@/data/vsrg.pattern";
 
 export default defineComponent({
-  name: "VSRGContentComp",
-  components: {VSRGPatternCanvasComp},
+  name: "VsrgPatternComp",
+  components: {VsrgPatternCanvasComp},
   computed: {
     patterns() {
       return PATTERN_CONTENT;

@@ -18,8 +18,8 @@
 
 <script lang="ts">
 import {defineComponent, PropType} from "vue";
-import {PatternContent} from "@/types/vsrgs.patternContent";
-import {PATTERN_META} from "@/data/vsrgs";
+import {PATTERN_META} from "@/data/vsrg.pattern";
+import {PatternContent} from "@/types/vsrg.pattern";
 
 // Drawing constants
 const CANVAS_HEIGHT_RATIO = 1.5;

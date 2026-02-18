@@ -4,15 +4,15 @@
         :taglines="['Simple pattern designs for VSRGs']"
         title="VSRG Pattern Gallery"
     />
-    <VSRGContentComp/>
+    <VsrgPatternComp/>
   </div>
 </template>
 <script>
 import HeroTextComp from "@/components/HeroTextComp.vue";
-import VSRGContentComp from "@/components/RhythmGames/VSRGContentComp.vue";
+import VsrgPatternComp from "@/components/Vsrg.PatternComp.vue";
 
 export default {
   name: "VSRGs",
-  components: {VSRGContentComp, HeroTextComp},
+  components: {VsrgPatternComp, HeroTextComp},
 };
 </script>

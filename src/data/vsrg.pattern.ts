@@ -1,7 +1,6 @@
-import {PatternContent} from "@/types/vsrgs.patternContent";
-import {PatternMeta} from "@/types/vsrgs.patternMeta";
+import {PatternContent, PatternMeta} from "@/types/vsrg.pattern";
 
-// Define pattern tags as a const object for type safety and single source of truth
+
 export const PATTERN_TAG = {
     stair: "stair",
     trill: "trill",

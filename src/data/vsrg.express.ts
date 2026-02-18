@@ -1,4 +1,4 @@
-import {ExpressSong} from "@/types/express";
+import {ExpressSong} from "@/types/vsrg.express";
 
 export const EXPRESS_SONGS: ExpressSong[] = [
     {

@@ -8,19 +8,29 @@ const routes: Array<RouteRecordRaw> = [
         component: HomeView,
     },
     {
-        path: "/vsrgs",
+        path: "/vsrg/pattern",
         name: "Vsrgs",
-        component: () => import("@/views/VsrgsView.vue"),
+        component: () => import("@/views/Vsrg.PatternView.vue"),
     },
     {
-        path: "/express",
+        path: "/vsrg/express",
         name: "Express",
-        component: () => import("@/views/ExpressView.vue"),
+        component: () => import("@/views/Vsrg.ExpressView.vue"),
     },
     {
         path: "/gallery",
         name: "Gallery",
         component: () => import("@/views/GalleryView.vue"),
+    },
+    {
+        path: "/blog",
+        name: "Blog",
+        component: () => import("@/views/BlogView.vue"),
+    },
+    {
+        path: "/blog/:id",
+        name: "BlogPost",
+        component: () => import("@/views/BlogPostView.vue"),
     },
 ];
 

@@ -29,13 +29,37 @@
       >
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
           <li
-              v-for="(link, ix) in PRIMARY_LINKS"
+              v-for="(link, ix) in NAV_ITEMS"
               :key="link.href"
-              class="nav-item"
+              :class="link.dropdown ? 'nav-item dropdown' : 'nav-item'"
           >
+            <!-- Dropdown Menu -->
+            <template v-if="link.dropdown">
+              <a
+                  class="nav-link dropdown-toggle fw-bold"
+                  href="#"
+                  :id="`dropdown-${ix}`"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+              >
+                {{ link.name }}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" :aria-labelledby="`dropdown-${ix}`">
+                <li v-for="sublink in link.items" :key="sublink.href">
+                  <router-link
+                      :to="sublink.href"
+                      class="dropdown-item"
+                  >
+                    {{ sublink.name }}
+                  </router-link>
+                </li>
+              </ul>
+            </template>
+
             <!-- Internal Link -->
             <router-link
-                v-if="!link.external"
+                v-else-if="!link.external && link.href"
                 :class="{ active: ix === 0 }"
                 :to="link.href"
                 aria-current="page"
@@ -66,15 +90,28 @@
 export default {
   name: "NavComp",
   data(): {
-    PRIMARY_LINKS: Array<{ href: string; name: string; external?: boolean }>;
+    NAV_ITEMS: Array<{
+      href?: string;
+      name: string;
+      external?: boolean;
+      dropdown?: boolean;
+      items?: Array<{ href: string; name: string }>;
+    }>;
   } {
     return {
-      PRIMARY_LINKS: [
+      NAV_ITEMS: [
         {href: "/", name: "Home"},
         {href: "/gallery/", name: "Gallery"},
-        {href: "/vsrgs/", name: "VSRG"},
-        {href: "/express/", name: "express"},
-        {href: "https://eve-ning.github.io/", name: "Blog", external: true},
+        {href: "/blog/", name: "Blog"},
+        {
+          name: "VSRG",
+          dropdown: true,
+          items: [
+            {href: "/vsrg/pattern/", name: "Patterns"},
+            {href: "/vsrg/express/", name: "Express"},
+          ]
+        },
+        {href: "https://eve-ning.github.io/", name: "External Blog", external: true},
       ],
     };
   },
@@ -87,17 +124,7 @@ export default {
 }
 
 #logo:hover {
-  opacity: 0.1 !important;
-  padding: 0.02em;
-}
-
-.nav-link {
-  transition: opacity 0.4s, letter-spacing 0.4s;
-}
-
-.nav-link:hover {
-  opacity: 0.5;
-  letter-spacing: 1px;
+  opacity: 0.1;
 }
 
 .external-link {
@@ -116,29 +143,20 @@ export default {
   transform: translateX(2px) translateY(-2px);
 }
 
-/* Mobile optimizations */
-@media (max-width: 991.98px) {
-  .navbar-collapse {
-    background: #fff;
-    padding: 1rem 0;
-    margin-top: 0.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-
-  .navbar-nav .nav-item {
-    padding: 0.25rem 0;
-  }
-
-  .navbar-nav .nav-link {
-    padding: 0.5rem 1rem;
-  }
+.dropdown-menu {
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
-/* Prevent text from wrapping on smaller screens */
-@media (max-width: 575.98px) {
-  .nav-link {
-    font-size: 0.875rem;
-  }
+.dropdown-item {
+  padding: 0.5rem 1rem;
 }
+
+.dropdown-item:hover {
+  background-color: #6a6a6a;
+  color: #fff;
+}
+
+
 </style>
