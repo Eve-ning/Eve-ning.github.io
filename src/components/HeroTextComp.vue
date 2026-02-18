@@ -30,7 +30,6 @@ export default defineComponent({
   text-align: center;
   margin-bottom: 4rem;
   padding: 4rem 2rem 2rem;
-  border-bottom: 1px solid #e5e5e5;
 }
 
 .hero-title {

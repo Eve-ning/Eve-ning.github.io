@@ -37,24 +37,26 @@
       </div>
 
       <!-- Content Grid -->
-      <div class="content-grid">
+      <div class="row g-4">
         <!-- Achievements -->
-        <section class="content-section achievements-section">
-          <h2 class="section-title">
-            <i class="bi bi-trophy"></i>
-            Achievements
-          </h2>
-          <AchievementFeedComp/>
-        </section>
+        <div class="col-12 col-lg-7">
+          <EventFeedComp
+              :items="achievements"
+              icon="bi-trophy"
+              key-prefix="achievement-"
+              title="Achievements"
+          />
+        </div>
 
         <!-- Updates -->
-        <section class="content-section update-section">
-          <h2 class="section-title">
-            <i class="bi bi-info-circle"></i>
-            Updates
-          </h2>
-          <UpdateFeedComp/>
-        </section>
+        <div class="col-12 col-lg-5">
+          <EventFeedComp
+              :items="updates"
+              icon="bi-info-circle"
+              key-prefix="update-"
+              title="Updates"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -62,15 +64,21 @@
 
 <script lang="ts">
 import {defineComponent} from "vue";
+import EventFeedComp from "@/components/EventFeedComp.vue";
+import {ACHIEVEMENTS} from "@/data/achievements";
+import {UPDATES} from "@/data/updates";
 import HeroImageComp from "@/components/HeroImageComp.vue";
-import AchievementFeedComp from "@/components/AchievementFeedComp.vue";
-import UpdateFeedComp from "@/components/UpdateFeedComp.vue";
 
 export default defineComponent({
   components: {
     HeroImageComp,
-    UpdateFeedComp,
-    AchievementFeedComp,
+    EventFeedComp,
+  },
+  setup() {
+    return {
+      achievements: ACHIEVEMENTS,
+      updates: UPDATES,
+    };
   },
 });
 </script>
@@ -137,50 +145,7 @@ export default defineComponent({
   background: #e8e8ed;
 }
 
-/* Content Grid */
-.content-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.content-section {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.75rem;
-  border: 1px solid #e5e5e5;
-}
-
-.section-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1d1d1f;
-  margin-bottom: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.section-title i {
-  font-size: 1.125rem;
-  opacity: 0.6;
-}
-
 /* Responsive Design */
-@media (max-width: 992px) {
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .home-container {
-    padding: 3rem 1.5rem;
-  }
-
-  .hero-section {
-    margin-bottom: 3rem;
-  }
-}
 
 @media (max-width: 768px) {
   .hero-content {
@@ -190,10 +155,6 @@ export default defineComponent({
 
   .home-container {
     padding: 2rem 1rem;
-  }
-
-  .content-section {
-    padding: 1.5rem;
   }
 }
 </style>
