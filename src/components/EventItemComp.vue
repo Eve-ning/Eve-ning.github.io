@@ -4,7 +4,7 @@
         v-for="(item, index) in items"
         :key="keyPrefix + index"
         :class="['card-item', itemClass, { 'card-disabled': !hasLink(item) }]"
-        :href="item.link || item.href || '#'"
+        :href="item.link || '#'"
         :rel="isExternal(item) ? 'noopener noreferrer' : undefined"
         :target="isExternal(item) ? '_blank' : undefined"
     >
