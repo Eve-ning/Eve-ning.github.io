@@ -102,6 +102,7 @@ export default {
       NAV_ITEMS: [
         {href: "/", name: "Home"},
         {href: "/gallery/", name: "Gallery"},
+        {href: "/blog/", name: "Blog"},
         {
           name: "VSRG",
           dropdown: true,
@@ -110,7 +111,7 @@ export default {
             {href: "/vsrg/express/", name: "Express"},
           ]
         },
-        {href: "https://eve-ning.github.io/", name: "Blog", external: true},
+        {href: "https://eve-ning.github.io/", name: "External Blog", external: true},
       ],
     };
   },

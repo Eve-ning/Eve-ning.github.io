@@ -22,6 +22,16 @@ const routes: Array<RouteRecordRaw> = [
         name: "Gallery",
         component: () => import("@/views/GalleryView.vue"),
     },
+    {
+        path: "/blog",
+        name: "Blog",
+        component: () => import("@/views/BlogView.vue"),
+    },
+    {
+        path: "/blog/:id",
+        name: "BlogPost",
+        component: () => import("@/views/BlogPostView.vue"),
+    },
 ];
 
 const router = createRouter({
