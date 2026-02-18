@@ -1,17 +1,28 @@
 <template>
   <div class="achievements-container">
-    <AchievementComp :achievements="achievements"/>
+    <EventItemComp
+        :items="achievements"
+        key-prefix="achievement-"
+        empty-message="No achievements to display"
+    >
+      <template #meta="{ item }">
+        <span class="achievement-link">
+          {{ item.linkText }}
+          <i class="bi bi-arrow-right"></i>
+        </span>
+      </template>
+    </EventItemComp>
   </div>
 </template>
 
 <script lang="ts">
-import AchievementComp from "@/components/AchievementComp.vue";
+import EventItemComp from "@/components/EventItemComp.vue";
 import {defineComponent} from "vue";
 import {ACHIEVEMENTS} from "@/data/achievements";
 
 export default defineComponent({
   name: "AchievementFeedComp",
-  components: {AchievementComp},
+  components: {EventItemComp},
   setup() {
     return {
       achievements: ACHIEVEMENTS,
@@ -39,5 +50,15 @@ export default defineComponent({
 .achievements-container::-webkit-scrollbar-thumb {
   background: #d2d2d7;
   border-radius: 10px;
+}
+
+.achievement-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.achievement-link i {
+  font-size: 0.75rem;
 }
 </style>
