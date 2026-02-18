@@ -1,7 +1,7 @@
 <template>
-  <div v-if="items.length > 0" class="card-list">
+  <div v-if="enrichedItems.length > 0" class="card-list">
     <a
-        v-for="(item, index) in items"
+        v-for="(item, index) in enrichedItems"
         :key="keyPrefix + index"
         :class="['card-item', itemClass, { 'card-disabled': !hasLink(item) }]"
         :href="item.link || '#'"
@@ -31,8 +31,8 @@
 </template>
 
 <script lang="ts">
-import {defineComponent, PropType} from "vue";
-import {EventItem} from "@/types/event";
+import {defineComponent, PropType, computed} from "vue";
+import {EventItem, CATEGORY_CONFIGS} from "@/types/event";
 
 
 export default defineComponent({
@@ -56,7 +56,7 @@ export default defineComponent({
       default: ""
     }
   },
-  setup() {
+  setup(props) {
     const hasLink = (item: EventItem): boolean => {
       return item.link !== '';
     };
@@ -65,9 +65,18 @@ export default defineComponent({
       return item.link.startsWith('http://') || item.link.startsWith('https://');
     };
 
+    const enrichedItems = computed(() => {
+      return props.items.map(item => ({
+        ...item,
+        icon: item.icon || CATEGORY_CONFIGS[item.category].icon,
+        iconColor: item.iconColor || CATEGORY_CONFIGS[item.category].iconColor
+      }));
+    });
+
     return {
       hasLink,
       isExternal,
+      enrichedItems
     };
   }
 });

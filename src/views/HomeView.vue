@@ -44,7 +44,11 @@
             <i class="bi bi-trophy"></i>
             Achievements
           </h2>
-          <AchievementFeedComp/>
+          <EventFeedComp
+              :items="achievements"
+              key-prefix="achievement-"
+              empty-message="No achievements to display"
+          />
         </section>
 
         <!-- Updates -->
@@ -53,7 +57,11 @@
             <i class="bi bi-info-circle"></i>
             Updates
           </h2>
-          <UpdateFeedComp/>
+          <EventFeedComp
+              :items="updates"
+              key-prefix="update-"
+              empty-message="No updates to display"
+          />
         </section>
       </div>
     </div>
@@ -63,14 +71,20 @@
 <script lang="ts">
 import {defineComponent} from "vue";
 import HeroImageComp from "@/components/HeroImageComp.vue";
-import AchievementFeedComp from "@/components/AchievementFeedComp.vue";
-import UpdateFeedComp from "@/components/UpdateFeedComp.vue";
+import EventFeedComp from "@/components/EventFeedComp.vue";
+import {ACHIEVEMENTS} from "@/data/achievements";
+import {UPDATES} from "@/data/updates";
 
 export default defineComponent({
   components: {
     HeroImageComp,
-    UpdateFeedComp,
-    AchievementFeedComp,
+    EventFeedComp,
+  },
+  setup() {
+    return {
+      achievements: ACHIEVEMENTS,
+      updates: UPDATES,
+    };
   },
 });
 </script>
