@@ -11,7 +11,6 @@
         <template #meta="{ item }">
           <span class="project-link-text">
             {{ item.linkText }}
-            <i class="bi bi-arrow-right"></i>
           </span>
         </template>
       </EventItemComp>
@@ -28,7 +27,6 @@
         <template #meta="{ item }">
           <span class="project-link-text">
             {{ item.linkText }}
-            <i class="bi bi-arrow-right"></i>
           </span>
         </template>
       </EventItemComp>
