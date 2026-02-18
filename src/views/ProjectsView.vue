@@ -5,25 +5,17 @@
         title="Projects"
     />
     <div class="projects-container">
-      <!-- Major Projects Section -->
-      <section class="major-projects-section">
-        <h1 class="section-heading">Major Projects</h1>
-        <EventItemComp
-            :items="majorProjectsEvents"
-            item-class="major-project-item"
-            key-prefix="major-project-"
-        />
-      </section>
-
-      <!-- Other Projects Section -->
-      <section class="minor-projects-section">
-        <h2 class="section-heading">Other Projects</h2>
-        <EventItemComp
-            :items="minorProjectsEvents"
-            item-class="minor-project-item"
-            key-prefix="minor-project-"
-        />
-      </section>
+      <!-- Content Grid -->
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <EventFeedComp :items="majorProjectsEvents" title="Major Projects" icon="bi-briefcase"
+                         key-prefix="major-project-"/>
+        </div>
+        <div class="col-12 col-lg-4">
+          <EventFeedComp :items="minorProjectsEvents" title="Other Projects" icon="bi-code-slash"
+                         key-prefix="minor-project-"/>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -31,13 +23,13 @@
 
 <script>
 import HeroTextComp from "@/components/HeroTextComp.vue";
-import EventItemComp from "@/components/EventItemComp.vue";
 import {MAJOR_PROJECTS, MINOR_PROJECTS} from "@/data/projects";
 import {defineComponent} from "vue";
+import EventFeedComp from "@/components/EventFeedComp.vue";
 
 export default defineComponent({
   name: "ProjectsContentComp",
-  components: {EventItemComp, HeroTextComp},
+  components: {EventFeedComp, HeroTextComp},
   setup() {
     return {
       majorProjectsEvents: MAJOR_PROJECTS,

@@ -37,22 +37,26 @@
       </div>
 
       <!-- Content Grid -->
-      <div class="content-grid">
+      <div class="row g-4">
         <!-- Achievements -->
-        <EventFeedComp
-            :items="achievements"
-            icon="bi-trophy"
-            key-prefix="achievement-"
-            title="Achievements"
-        />
+        <div class="col-12 col-lg-7">
+          <EventFeedComp
+              :items="achievements"
+              icon="bi-trophy"
+              key-prefix="achievement-"
+              title="Achievements"
+          />
+        </div>
 
         <!-- Updates -->
-        <EventFeedComp
-            :items="updates"
-            icon="bi-info-circle"
-            key-prefix="update-"
-            title="Updates"
-        />
+        <div class="col-12 col-lg-5">
+          <EventFeedComp
+              :items="updates"
+              icon="bi-info-circle"
+              key-prefix="update-"
+              title="Updates"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -60,10 +64,10 @@
 
 <script lang="ts">
 import {defineComponent} from "vue";
-import HeroImageComp from "@/components/HeroImageComp.vue";
 import EventFeedComp from "@/components/EventFeedComp.vue";
 import {ACHIEVEMENTS} from "@/data/achievements";
 import {UPDATES} from "@/data/updates";
+import HeroImageComp from "@/components/HeroImageComp.vue";
 
 export default defineComponent({
   components: {
@@ -141,29 +145,7 @@ export default defineComponent({
   background: #e8e8ed;
 }
 
-/* Content Grid */
-.content-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-
 /* Responsive Design */
-@media (max-width: 992px) {
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .home-container {
-    padding: 3rem 1.5rem;
-  }
-
-  .hero-section {
-    margin-bottom: 3rem;
-  }
-}
 
 @media (max-width: 768px) {
   .hero-content {
