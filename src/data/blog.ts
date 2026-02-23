@@ -7,7 +7,6 @@ import * as yaml from "js-yaml";
  */
 const BLOG_POST_IDS = [
     "2000-01-01-all-my-old-websites",
-    "2000-01-01-hello-world",
     "2018-03-23-amber",
     "2019-03-31-ppshift",
     "2019-05-26-SV-Crash-Course-LaTeX",
