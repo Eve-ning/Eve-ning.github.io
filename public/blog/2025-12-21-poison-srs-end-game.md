@@ -1,8 +1,7 @@
 ---
 title: "(Path of Exile 1) Evening's Poison Summon Raging Spirit End-Game Build "
-date: "2025-12-21"
 excerpt: "Extending Balormage's & Ghazzy's PSRS build guide for T17/Uber end-game content"
-tags: [ ]
+type: game
 ---
 
 We'll refer to **B**alormage & **G**hazzy's guide as "BG's PSRS".

@@ -35,9 +35,9 @@ import {getBlogPost} from "@/data/blog";
 import {BlogPost} from "@/types/blog";
 import {md} from "@/utils/markdown";
 import "katex/dist/katex.min.css";
-
 export default defineComponent({
   name: "BlogPostView",
+
   setup() {
     const route = useRoute();
     const post = ref<BlogPost | null>(null);
