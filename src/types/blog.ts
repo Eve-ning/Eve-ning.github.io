@@ -1,3 +1,5 @@
+import { EventCategory } from './event';
+
 /**
  * Blog post metadata and content
  */
@@ -14,4 +16,8 @@ export interface BlogPost {
     content: string;
     /** Categorization tags */
     tags: string[];
+    /** Blog post type/category (optional) */
+    type?: EventCategory;
+    /** External link (optional) */
+    link?: string;
 }

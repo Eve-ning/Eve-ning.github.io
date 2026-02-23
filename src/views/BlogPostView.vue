@@ -35,9 +35,9 @@ import {getBlogPost} from "@/data/blog";
 import {BlogPost} from "@/types/blog";
 import {md} from "@/utils/markdown";
 import "katex/dist/katex.min.css";
-
 export default defineComponent({
   name: "BlogPostView",
+
   setup() {
     const route = useRoute();
     const post = ref<BlogPost | null>(null);
@@ -202,28 +202,13 @@ export default defineComponent({
   margin-bottom: 1.5rem;
 }
 
+/* Inline code styling */
 .post-content :deep(code) {
   background: #f5f5f5;
   padding: 0.2rem 0.4rem;
   border-radius: 3px;
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-size: 0.9em;
-}
-
-.post-content :deep(pre) {
-  background: #0d1117;
-  border-radius: 8px;
-  padding: 1.5rem;
-  overflow-x: auto;
-  margin: 1.5rem 0;
-}
-
-.post-content :deep(pre code) {
-  background: none;
-  padding: 0;
-  color: #c9d1d9;
-  font-size: 0.95rem;
-  line-height: 1.6;
 }
 
 .post-content :deep(blockquote) {
@@ -303,6 +288,34 @@ export default defineComponent({
 .post-content :deep(.footnote-backref) {
   text-decoration: none;
   margin-left: 0.5rem;
+}
+
+/* Mermaid diagram styling */
+.post-content :deep(.mermaid) {
+  display: block;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+.post-content :deep(.mermaid svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-size: 16px;
+}
+
+.post-content :deep(.mermaid-error) {
+  color: #d73a49;
+  padding: 1rem;
+  background: #ffeef0;
+  border-radius: 6px;
+  border-left: 4px solid #d73a49;
 }
 
 @media (max-width: 768px) {
