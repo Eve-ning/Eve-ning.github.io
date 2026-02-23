@@ -18,6 +18,11 @@ export const createMarkdownRenderer = (): MarkdownIt => {
     mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
+        theme: 'default',
+        themeVariables: {
+            fontSize: '16px',
+            fontFamily: '"Segoe UI", serif',
+        },
     });
 
     const md = new MarkdownIt({
@@ -32,7 +37,16 @@ export const createMarkdownRenderer = (): MarkdownIt => {
                     const element = document.getElementById(id);
                     if (element) {
                         mermaid.render(`svg-${id}`, str)
-                            .then(result => element.innerHTML = result.svg)
+                            .then(result => {
+                                element.innerHTML = result.svg;
+                                // Remove fixed dimensions to make SVG responsive to zoom
+                                const svg = element.querySelector('svg');
+                                if (svg) {
+                                    svg.removeAttribute('width');
+                                    svg.removeAttribute('height');
+                                    svg.style.maxWidth = 'none';
+                                }
+                            })
                             .catch(error => {
                                 console.error('Mermaid error:', error);
                                 element.innerHTML = `<pre class="mermaid-error">Mermaid error: ${error.message}</pre>`;

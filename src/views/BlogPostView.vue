@@ -299,14 +299,15 @@ export default defineComponent({
   border: 1px solid #e1e4e8;
   border-radius: 6px;
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: auto;
+  max-height: 600px;
 }
 
 .post-content :deep(.mermaid svg) {
   display: block;
-  max-width: none;
+  width: 100%;
   height: auto;
-  min-width: 100%;
+  font-size: 16px;
 }
 
 .post-content :deep(.mermaid-error) {
