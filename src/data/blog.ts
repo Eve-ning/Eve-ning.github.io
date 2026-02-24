@@ -68,16 +68,69 @@ function extractDateFromFilename(filename: string): string | null {
     return match ? `${match[1]}-${match[2]}-${match[3]}` : null;
 }
 
+// Cache for blog posts metadata
+let cachedPosts: BlogPost[] | null = null;
+const cachedFullPosts: Map<string, BlogPost> = new Map();
+
 /**
- * Loads all blog posts from markdown files with frontmatter
+ * Loads blog post metadata (without full content) - fast for listing
+ */
+export const loadBlogPostsMetadata = async (): Promise<BlogPost[]> => {
+    if (cachedPosts) return cachedPosts;
+
+    const posts: BlogPost[] = [];
+
+    // Fetch all posts in parallel for speed
+    const fetchPromises = BLOG_POST_IDS.map(async (id) => {
+        try {
+            const response = await fetch(`${process.env.BASE_URL}blog/${id}.md`);
+            if (!response.ok) return null;
+
+            const markdown = await response.text();
+            const {data} = parseFrontmatter(markdown);
+            const date = extractDateFromFilename(id) || (data.date as string) || '1970-01-01';
+
+            // Skip posts missing essential data
+            if (!data.title) {
+                console.warn(`[Blog] Skipping "${id}" - missing title`);
+                return null;
+            }
+
+            return {
+                id,
+                title: data.title as string,
+                date,
+                excerpt: data.excerpt as string,
+                tags: (data.tags as string[]) || [],
+                type: data.type as EventCategory | undefined,
+                link: data.link as string | undefined,
+                content: '', // Don't load content for listing
+            } as BlogPost;
+        } catch (error) {
+            console.error(`[Blog] Failed to load "${id}":`, error);
+            return null;
+        }
+    });
+
+    const results = await Promise.all(fetchPromises);
+    posts.push(...results.filter((p): p is BlogPost => p !== null));
+
+    // Sort by date (newest first)
+    cachedPosts = posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return cachedPosts;
+}
+
+/**
+ * Loads all blog posts from markdown files with frontmatter (includes full content)
  */
 export const loadAllBlogPosts = async (): Promise<BlogPost[]> => {
     const posts: BlogPost[] = [];
 
-    for (const id of BLOG_POST_IDS) {
+    // Fetch all posts in parallel for speed
+    const fetchPromises = BLOG_POST_IDS.map(async (id) => {
         try {
             const response = await fetch(`${process.env.BASE_URL}blog/${id}.md`);
-            if (!response.ok) continue;
+            if (!response.ok) return null;
 
             const markdown = await response.text();
             const {data, content} = parseFrontmatter(markdown);
@@ -85,11 +138,11 @@ export const loadAllBlogPosts = async (): Promise<BlogPost[]> => {
 
             // Skip posts missing essential data
             if (!data.title) {
-                console.warn(`[Blog] Skipping "${id}" - missing title or excerpt`);
-                continue;
+                console.warn(`[Blog] Skipping "${id}" - missing title`);
+                return null;
             }
 
-            posts.push({
+            const post = {
                 id,
                 title: data.title as string,
                 date,
@@ -98,26 +151,64 @@ export const loadAllBlogPosts = async (): Promise<BlogPost[]> => {
                 type: data.type as EventCategory | undefined,
                 link: data.link as string | undefined,
                 content,
-            });
+            } as BlogPost;
+
+            cachedFullPosts.set(id, post);
+            return post;
         } catch (error) {
             console.error(`[Blog] Failed to load "${id}":`, error);
+            return null;
         }
-    }
+    });
+
+    const results = await Promise.all(fetchPromises);
+    posts.push(...results.filter((p): p is BlogPost => p !== null));
 
     // Sort by date (newest first)
     return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 };
 
 /**
- * Gets a single blog post by ID
+ * Gets a single blog post by ID with full content
  */
 export const getBlogPost = async (id: string): Promise<BlogPost | null> => {
-    const posts = await loadAllBlogPosts();
-    return posts.find(p => p.id === id) || null;
+    // Check cache first
+    if (cachedFullPosts.has(id)) {
+        return cachedFullPosts.get(id)!;
+    }
+
+    // Fetch individual post
+    try {
+        const response = await fetch(`${process.env.BASE_URL}blog/${id}.md`);
+        if (!response.ok) return null;
+
+        const markdown = await response.text();
+        const {data, content} = parseFrontmatter(markdown);
+        const date = extractDateFromFilename(id) || (data.date as string) || '1970-01-01';
+
+        if (!data.title) return null;
+
+        const post = {
+            id,
+            title: data.title as string,
+            date,
+            excerpt: data.excerpt as string,
+            tags: (data.tags as string[]) || [],
+            type: data.type as EventCategory | undefined,
+            link: data.link as string | undefined,
+            content,
+        } as BlogPost;
+
+        cachedFullPosts.set(id, post);
+        return post;
+    } catch (error) {
+        console.error(`[Blog] Failed to load "${id}":`, error);
+        return null;
+    }
 };
 
 /**
- * Gets all blog posts (alias for loadAllBlogPosts)
+ * Gets all blog posts metadata (fast, for listing - no full content)
  */
-export const getBlogPosts = loadAllBlogPosts;
+export const getBlogPosts = loadBlogPostsMetadata;
 
