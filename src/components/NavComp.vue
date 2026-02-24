@@ -111,7 +111,6 @@ export default {
             {href: "/vsrg/express/", name: "Express"},
           ]
         },
-        {href: "https://eve-ning.github.io/", name: "External Blog", external: true},
       ],
     };
   },
