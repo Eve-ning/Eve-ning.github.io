@@ -1,35 +1,33 @@
 <template>
   <div>
     <div class="home-container">
+      <HeroTextComp title="Good Evening"/>
       <!-- Hero/Intro Section -->
       <div class="hero-section">
-        <h1 class="hero-greeting">o wo)n~</h1>
-        <div class="hero-content">
-          <div class="hero-intro">
-            <p class="intro-name">I'm Evening</p>
+        <div class="hero-intro">
+          <p class="intro-name">I'm a </p>
+        </div>
+        <div class="hero-roles">
+          <div class="role-item">
+            <a class="role-icon" href="https://github.com/Eve-ning" target="_blank">
+              <i class="bi bi-github"></i>
+              <i class="bi bi-arrow-right p-1"></i>
+            </a>
+            <span>Full-Stack Software Engineer</span>
           </div>
-          <div class="hero-roles">
-            <div class="role-item">
-              <a class="role-icon" href="https://github.com/Eve-ning" target="_blank">
-                <i class="bi bi-github"></i>
-                <i class="bi bi-arrow-right p-1"></i>
-              </a>
-              <span>Full-Stack Software Engineer</span>
-            </div>
-            <div class="role-item">
-              <a class="role-icon" href="https://osu.ppy.sh/users/2193881" target="_blank">
-                <i class="bi bi-music-note-beamed"></i>
-                <i class="bi bi-arrow-right p-1"></i>
-              </a>
-              <span>Decorated osu!mania mapper</span>
-            </div>
-            <div class="role-item">
-              <a class="role-icon" href="https://www.pixiv.net/en/users/9885588" target="_blank">
-                <i class="bi bi-palette-fill"></i>
-                <i class="bi bi-arrow-right p-1"></i>
-              </a>
-              <span>2D/3D Artist</span>
-            </div>
+          <div class="role-item">
+            <a class="role-icon" href="https://osu.ppy.sh/users/2193881" target="_blank">
+              <i class="bi bi-music-note-beamed"></i>
+              <i class="bi bi-arrow-right p-1"></i>
+            </a>
+            <span>Decorated osu!mania mapper</span>
+          </div>
+          <div class="role-item">
+            <a class="role-icon" href="https://www.pixiv.net/en/users/9885588" target="_blank">
+              <i class="bi bi-palette-fill"></i>
+              <i class="bi bi-arrow-right p-1"></i>
+            </a>
+            <span>2D/3D Artist</span>
           </div>
         </div>
       </div>
@@ -75,9 +73,11 @@ import EventFeedComp from "@/components/EventFeedComp.vue";
 import {ACHIEVEMENTS} from "@/data/achievements";
 import {UPDATES} from "@/data/updates";
 import {MAJOR_PROJECTS, MINOR_PROJECTS} from "@/data/projects";
+import HeroTextComp from "@/components/HeroTextComp.vue";
 
 export default defineComponent({
   components: {
+    HeroTextComp,
     EventFeedComp
   },
   setup() {
@@ -100,30 +100,16 @@ export default defineComponent({
 
 /* Hero Section */
 .hero-section {
-  text-align: center;
-  margin-bottom: 4rem;
-}
-
-.hero-greeting {
-  font-size: clamp(3rem, 8vw, 5rem);
-  font-weight: 700;
-  color: #1d1d1f;
-  margin-bottom: 2rem;
-  letter-spacing: -0.02em;
-}
-
-.hero-content {
+  margin: 7rem 0;
   display: flex;
   justify-content: center;
-  gap: 3rem;
-  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .intro-name {
   font-size: 1.25rem;
   font-weight: 600;
   color: #1d1d1f;
-  margin: 0;
 }
 
 .hero-roles {
@@ -143,7 +129,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   background: #f5f5f7;
-  border-radius: 1rem;
+  border-radius: 25%;
   padding: 0.1rem 0.3rem;
   color: #1d1d1f;
   font-size: 0.875rem;
