@@ -6,11 +6,11 @@
     <div v-else-if="error" class="error">
       <h2>Post Not Found</h2>
       <p>{{ error }}</p>
-      <router-link to="/blog" class="btn btn-primary">Back to Blog</router-link>
+      <router-link class="btn btn-primary" to="/blog">Back to Blog</router-link>
     </div>
     <div v-else-if="post" class="post-container">
       <div class="post-header">
-        <router-link to="/blog" class="back-link">
+        <router-link class="back-link" to="/blog">
           <i class="bi bi-arrow-left"></i> Back to Blog
         </router-link>
         <h1 class="post-title">{{ post.title }}</h1>
@@ -35,6 +35,7 @@ import {getBlogPost} from "@/data/blog";
 import {BlogPost} from "@/types/blog";
 import {md} from "@/utils/markdown";
 import "katex/dist/katex.min.css";
+
 export default defineComponent({
   name: "BlogPostView",
 

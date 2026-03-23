@@ -55,12 +55,12 @@
         </div>
 
         <div class="col-12 col-lg-7">
-          <EventFeedComp :items="majorProjectsEvents" title="Major Projects" icon="bi-briefcase"
-                         key-prefix="major-project-"/>
+          <EventFeedComp :items="majorProjectsEvents" icon="bi-briefcase" key-prefix="major-project-"
+                         title="Major Projects"/>
         </div>
         <div class="col-12 col-lg-5">
-          <EventFeedComp :items="minorProjectsEvents" title="Other Projects" icon="bi-code-slash"
-                         key-prefix="minor-project-"/>
+          <EventFeedComp :items="minorProjectsEvents" icon="bi-code-slash" key-prefix="minor-project-"
+                         title="Other Projects"/>
         </div>
       </div>
     </div>

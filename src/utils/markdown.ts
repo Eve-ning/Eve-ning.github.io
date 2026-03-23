@@ -1,4 +1,3 @@
-
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/github.css';
@@ -74,7 +73,7 @@ export const createMarkdownRenderer = (): MarkdownIt => {
             if (lang && hljs.getLanguage(lang)) {
                 try {
                     return `<pre><code class="hljs language-${lang}">${
-                        hljs.highlight(str, { language: lang, ignoreIllegals: true }).value
+                        hljs.highlight(str, {language: lang, ignoreIllegals: true}).value
                     }</code></pre>`;
                 } catch (error) {
                     console.error('Syntax highlighting error:', error);

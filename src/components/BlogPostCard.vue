@@ -1,8 +1,8 @@
 <template>
   <div
-    class="blog-post-card"
-    :style="category ? { borderLeftColor: category.color } : {}"
-    @click="navigateToPost"
+      :style="category ? { borderLeftColor: category.color } : {}"
+      class="blog-post-card"
+      @click="navigateToPost"
   >
     <div class="post-header">
       <h3 class="post-title">{{ post.title }}</h3>
@@ -17,20 +17,20 @@
       </div>
       <div class="post-icons">
         <a
-          v-if="post.link"
-          :href="post.link"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="post-link-icon"
-          @click.stop
-          title="Visit external link"
+            v-if="post.link"
+            :href="post.link"
+            class="post-link-icon"
+            rel="noopener noreferrer"
+            target="_blank"
+            title="Visit external link"
+            @click.stop
         >
           <i class="bi bi-box-arrow-up-right"></i>
         </a>
         <i
-          v-if="category"
-          :class="['category-icon', 'bi', category.icon]"
-          :style="{ color: category.color }"
+            v-if="category"
+            :class="['category-icon', 'bi', category.icon]"
+            :style="{ color: category.color }"
         ></i>
       </div>
     </div>
@@ -38,10 +38,10 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType, computed } from "vue";
-import { BlogPost } from "@/types/blog";
-import { CATEGORY_CONFIGS } from "@/types/event";
-import { useRouter } from "vue-router";
+import {computed, defineComponent, PropType} from "vue";
+import {BlogPost} from "@/types/blog";
+import {CATEGORY_CONFIGS} from "@/types/event";
+import {useRouter} from "vue-router";
 
 export default defineComponent({
   name: "BlogPostCard",
@@ -55,11 +55,11 @@ export default defineComponent({
     const router = useRouter();
 
     const formattedDate = computed(() =>
-      new Date(props.post.date).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+        new Date(props.post.date).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
     );
 
     const category = computed(() => {

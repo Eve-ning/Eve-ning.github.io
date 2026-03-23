@@ -8,7 +8,7 @@
           @click="openModal(image)"
       >
         <div class="gallery-image-wrapper">
-          <img :src="image.src" :alt="image.description" class="gallery-image"/>
+          <img :alt="image.description" :src="image.src" class="gallery-image"/>
           <div class="gallery-overlay">
             <i class="bi bi-zoom-in"></i>
           </div>
@@ -27,8 +27,8 @@
         @click="closeModal"
     >
       <img
-          :src="selectedImage.src"
           :alt="selectedImage.description"
+          :src="selectedImage.src"
           class="modal-image"
           @click.stop
       />

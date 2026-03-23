@@ -1,6 +1,6 @@
 <template>
   <div>
-    <HeroTextComp title="Blog" :taglines="['Technical writings, tutorials, and thoughts']"/>
+    <HeroTextComp :taglines="['Technical writings, tutorials, and thoughts']" title="Blog"/>
     <div class="blog-container">
       <div v-if="loading" class="loading">
         <p>Loading posts...</p>
@@ -20,11 +20,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted } from "vue";
+import {defineComponent, onMounted, ref} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/components/BlogPostCard.vue";
-import { getBlogPosts } from "@/data/blog";
-import { BlogPost } from "@/types/blog";
+import {getBlogPosts} from "@/data/blog";
+import {BlogPost} from "@/types/blog";
 
 export default defineComponent({
   name: "BlogView",
@@ -41,7 +41,7 @@ export default defineComponent({
       loading.value = false;
     });
 
-    return { posts, loading };
+    return {posts, loading};
   },
 });
 </script>

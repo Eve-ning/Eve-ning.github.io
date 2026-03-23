@@ -36,16 +36,16 @@
             <!-- Dropdown Menu -->
             <template v-if="link.dropdown">
               <a
-                  class="nav-link dropdown-toggle fw-bold"
-                  href="#"
                   :id="`dropdown-${ix}`"
-                  role="button"
-                  data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  class="nav-link dropdown-toggle fw-bold"
+                  data-bs-toggle="dropdown"
+                  href="#"
+                  role="button"
               >
                 {{ link.name }}
               </a>
-              <ul class="dropdown-menu dropdown-menu-end" :aria-labelledby="`dropdown-${ix}`">
+              <ul :aria-labelledby="`dropdown-${ix}`" class="dropdown-menu dropdown-menu-end">
                 <li v-for="sublink in link.items" :key="sublink.href">
                   <router-link
                       :to="sublink.href"

@@ -1,4 +1,4 @@
-import { EventCategory } from './event';
+import {EventCategory} from './event';
 
 /**
  * Blog post metadata and content
