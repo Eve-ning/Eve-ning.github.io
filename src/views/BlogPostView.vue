@@ -290,34 +290,6 @@ export default defineComponent({
   margin-left: 0.5rem;
 }
 
-/* Mermaid diagram styling */
-.post-content :deep(.mermaid) {
-  display: block;
-  margin: 1.5rem 0;
-  padding: 1rem;
-  background: #f6f8fa;
-  border: 1px solid #e1e4e8;
-  border-radius: 6px;
-  overflow-x: auto;
-  overflow-y: auto;
-  max-height: 600px;
-}
-
-.post-content :deep(.mermaid svg) {
-  display: block;
-  width: 100%;
-  height: auto;
-  font-size: 16px;
-}
-
-.post-content :deep(.mermaid-error) {
-  color: #d73a49;
-  padding: 1rem;
-  background: #ffeef0;
-  border-radius: 6px;
-  border-left: 4px solid #d73a49;
-}
-
 @media (max-width: 768px) {
   .post-title {
     font-size: 2rem;

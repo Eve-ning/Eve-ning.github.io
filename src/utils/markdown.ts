@@ -1,3 +1,4 @@
+
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/github.css';
@@ -15,10 +16,23 @@ import mermaid from 'mermaid';
  * - HTML support, linkify, and typographer
  */
 export const createMarkdownRenderer = (): MarkdownIt => {
+    const commonConfig = {
+        useWidth: 900
+    };
+
     mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
         theme: 'default',
+        gantt: commonConfig,
+        sequence: commonConfig,
+        flowchart: commonConfig,
+        journey: commonConfig,
+        timeline: commonConfig,
+        class: commonConfig,
+        state: commonConfig,
+        er: commonConfig,
+        pie: commonConfig,
         themeVariables: {
             fontSize: '16px',
             fontFamily: '"Segoe UI", serif',
@@ -40,12 +54,12 @@ export const createMarkdownRenderer = (): MarkdownIt => {
                             .then(result => {
                                 element.innerHTML = result.svg;
                                 // Remove fixed dimensions to make SVG responsive to zoom
-                                const svg = element.querySelector('svg');
-                                if (svg) {
-                                    svg.removeAttribute('width');
-                                    svg.removeAttribute('height');
-                                    svg.style.maxWidth = 'none';
-                                }
+                                // const svg = element.querySelector('svg');
+                                // if (svg) {
+                                //     svg.removeAttribute('width');
+                                //     svg.removeAttribute('height');
+                                //     svg.style.maxWidth = 'none';
+                                // }
                             })
                             .catch(error => {
                                 console.error('Mermaid error:', error);
