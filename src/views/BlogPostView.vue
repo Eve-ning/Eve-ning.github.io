@@ -9,21 +9,19 @@
       <router-link class="btn btn-primary" to="/blog">Back to Blog</router-link>
     </div>
     <div v-else-if="post" class="post-container">
-      <div class="post-header">
-        <router-link class="back-link" to="/blog">
-          <i class="bi bi-arrow-left"></i> Back to Blog
-        </router-link>
-        <h1 class="post-title">{{ post.title }}</h1>
-        <div class="post-meta">
-          <span class="post-date">{{ formattedDate }}</span>
-          <div class="post-tags">
-            <span v-for="tag in post.tags" :key="tag" class="tag">
-              #{{ tag }}
-            </span>
-          </div>
+      <router-link class="back-link" to="/blog">
+        <i class="bi bi-arrow-left"></i> Back to Blog
+      </router-link>
+      <h1 class="post-title">{{ post.title }}</h1>
+      <div class="post-meta">
+        <span class="post-date">{{ formattedDate }}</span>
+        <div class="post-tags">
+          <span v-for="tag in post.tags" :key="tag" class="tag">
+            #{{ tag }}
+          </span>
         </div>
       </div>
-      <div class="post-content" v-html="renderedContent"></div>
+      <div class="markdown-content" v-html="renderedContent"></div>
     </div>
   </div>
 </template>
@@ -35,6 +33,7 @@ import {getBlogPost} from "@/data/blog";
 import {BlogPost} from "@/types/blog";
 import {md} from "@/utils/markdown";
 import "katex/dist/katex.min.css";
+import "@/assets/markdown.css";
 
 export default defineComponent({
   name: "BlogPostView",
@@ -88,6 +87,7 @@ export default defineComponent({
         }
     );
 
+
     return {
       post,
       loading,
@@ -127,24 +127,20 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #666;
+  color: var(--text-muted);
   text-decoration: none;
   margin-bottom: 2rem;
   transition: color 0.2s;
 }
 
 .back-link:hover {
-  color: #2c3e50;
-}
-
-.post-header {
-  margin-bottom: 3rem;
+  color: var(--text-primary);
 }
 
 .post-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
@@ -153,10 +149,11 @@ export default defineComponent({
   flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
+  margin-bottom: 3rem;
 }
 
 .post-date {
-  color: #666;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -167,145 +164,16 @@ export default defineComponent({
 }
 
 .tag {
-  background: #f0f0f0;
+  background: var(--bg-subtle);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
-  color: #666;
-}
-
-/* Markdown content styles */
-.post-content {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: #333;
-}
-
-.post-content :deep(h2) {
-  font-size: 2rem;
-  font-weight: 600;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  color: #2c3e50;
-  border-bottom: 2px solid #e0e0e0;
-  padding-bottom: 0.5rem;
-}
-
-.post-content :deep(h3) {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  color: #2c3e50;
-}
-
-.post-content :deep(p) {
-  margin-bottom: 1.5rem;
-}
-
-/* Inline code styling */
-.post-content :deep(code) {
-  background: #f5f5f5;
-  padding: 0.2rem 0.4rem;
-  border-radius: 3px;
-  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 0.9em;
-}
-
-.post-content :deep(blockquote) {
-  border-left: 4px solid #ddd;
-  padding-left: 1.5rem;
-  margin: 1.5rem 0;
-  color: #666;
-  font-style: italic;
-}
-
-.post-content :deep(a) {
-  color: #0366d6;
-  text-decoration: none;
-}
-
-.post-content :deep(a:hover) {
-  text-decoration: underline;
-}
-
-.post-content :deep(ul),
-.post-content :deep(ol) {
-  margin-bottom: 1.5rem;
-  padding-left: 2rem;
-}
-
-.post-content :deep(li) {
-  margin-bottom: 0.5rem;
-}
-
-.post-content :deep(table) {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.5rem 0;
-}
-
-.post-content :deep(th),
-.post-content :deep(td) {
-  border: 1px solid #ddd;
-  padding: 0.75rem;
-  text-align: left;
-}
-
-.post-content :deep(th) {
-  background: #f5f5f5;
-  font-weight: 600;
-}
-
-.post-content :deep(hr) {
-  border: none;
-  border-top: 2px solid #e0e0e0;
-  margin: 3rem 0;
-}
-
-/* Footnotes styling */
-.post-content :deep(.footnotes) {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #ddd;
-  font-size: 0.9em;
-  color: #666;
-}
-
-.post-content :deep(.footnotes ol) {
-  padding-left: 1.5rem;
-}
-
-.post-content :deep(.footnote-ref) {
-  text-decoration: none;
-  color: #0366d6;
-  font-weight: 500;
-}
-
-.post-content :deep(.footnote-ref):hover {
-  text-decoration: underline;
-}
-
-.post-content :deep(.footnote-backref) {
-  text-decoration: none;
-  margin-left: 0.5rem;
+  color: var(--text-muted);
 }
 
 @media (max-width: 768px) {
   .post-title {
     font-size: 2rem;
-  }
-
-  .post-content {
-    font-size: 1rem;
-  }
-
-  .post-content :deep(h2) {
-    font-size: 1.5rem;
-  }
-
-  .post-content :deep(h3) {
-    font-size: 1.25rem;
   }
 }
 </style>

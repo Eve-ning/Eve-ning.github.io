@@ -7,11 +7,11 @@ excerpt: "I tried VueJS again!"
 ---
 
 > **Websites Directory**
-> - [Ver. 1 Website (Jekyll)]({%- post_url 2020-02-23-website-jekyll -%})
-> - [Ver. 2 Website (HTML)]({%- post_url 2021-07-25-website-html -%})
-> - [Ver. 3 Website (Vue 1)]({%- post_url 2021-08-02-website-vue-1 -%})
-> - [Ver. 4 Website (Vue 2)]({%- post_url 2021-12-20-website-vue-2 -%})
-> - [Ver. 5 Website (Svelte)]({%- post_url 2023-12-03-website-svelte -%})
+> - [Ver. 1 Website (Jekyll)](./2020-02-23-website-jekyll)
+> - [Ver. 2 Website (HTML)](./2021-07-25-website-html)
+> - [Ver. 3 Website (Vue 1)](./2021-08-02-website-vue-1)
+> - [Ver. 4 Website (Vue 2)](./2021-12-20-website-vue-2)
+> - [Ver. 5 Website (Svelte)](./2023-12-03-website-svelte)
 > - Ver. 6 Website (this one!)
 
 # The 4th Website
@@ -69,5 +69,4 @@ It doesn't help that I'm still writing posts in HTML Tags
 
 It felt awful to do so every time. Considering the likes of Markdown, website
 editors like Wix/Wordpress etc., I knew there had to be a better solution out
-there. [Cue my next Website (Svelte)]({%- post_url
-2023-12-03-website-svelte -%})
+there. [Cue my next Website (Svelte)](2023-12-03-website-svelte)

@@ -50,15 +50,15 @@ export default defineComponent({
 }
 
 .pattern-canvas {
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 12px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border-color);
   padding: 1.5rem;
   margin: 0 auto;
 }
 
 .pattern-canvas:hover {
-  border-color: #0066cc;
+  border-color: var(--link-primary);
 }
 
 /* Responsive Design */

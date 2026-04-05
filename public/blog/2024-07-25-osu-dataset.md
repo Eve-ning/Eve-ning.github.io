@@ -9,7 +9,7 @@ type: vsrg
 
 If you've attempted to use osu!'s database dump in data.ppy.sh, you may know
 that it takes some elbow-grease and sweaty hands to load in data locally.
-That's the reason why I created [osu-data]({% post_url 2024-01-01-osu-data %}),
+That's the reason why I created [osu-data](./2024-01-01-osu-data),
 a **Dockerized** solution to load in your dataset through 2 commands:
 
 ```bash

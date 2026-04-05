@@ -51,10 +51,10 @@ export default defineComponent({
 
 .song-preview-card {
   padding: 2rem;
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 12px;
-  border: 1px solid #e5e5e5;
-  border-bottom: 3px solid #0066cc;
+  border: 1px solid var(--border-soft);
+  border-bottom: 3px solid var(--accent-primary);
   text-align: left;
   height: 100%;
   transition: all 0.2s ease;
@@ -65,23 +65,23 @@ export default defineComponent({
 }
 
 .song-preview-card:hover {
-  border-color: #0066cc;
+  border-color: var(--accent-primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .song-number {
   display: block;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #86868b;
+  color: var(--text-quaternary);
   margin-bottom: 0.75rem;
 }
 
 .song-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #1d1d1f;
+  color: var(--text-heading);
   margin: 0 0 0.75rem 0;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -89,7 +89,7 @@ export default defineComponent({
 
 .song-artist {
   font-size: 1.25rem;
-  color: #6e6e73;
+  color: var(--text-muted);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
@@ -97,7 +97,7 @@ export default defineComponent({
 .song-version {
   font-size: 1rem;
   font-style: italic;
-  color: #86868b;
+  color: var(--text-quaternary);
   margin: 0;
 }
 

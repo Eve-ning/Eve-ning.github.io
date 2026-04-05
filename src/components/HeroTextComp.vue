@@ -35,7 +35,7 @@ export default defineComponent({
 .hero-title {
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 700;
-  color: #1d1d1f;
+  color: var(--text-primary);
   margin-bottom: 2rem;
   letter-spacing: -0.02em;
 }
@@ -43,7 +43,7 @@ export default defineComponent({
 .hero-tagline {
   font-size: 1.125rem;
   font-style: italic;
-  color: #6e6e73;
+  color: var(--text-muted);
   margin: 0.75rem 0;
   line-height: 1.6;
 }

@@ -1,6 +1,7 @@
 <template>
   <div class="container-fluid">
     <nav class="navbar navbar-expand-lg navbar-light pb-2">
+      <!-- Logo -->
       <router-link class="navbar-brand" to="/">
         <img
             id="logo"
@@ -8,9 +9,11 @@
             class="rounded"
             height="30"
             src="@/assets/logo.svg"
+            :class="{ 'logo-dark': isDark }"
         />
       </router-link>
 
+      <!-- Hamburger Toggle -->
       <button
           aria-controls="navbarText"
           aria-expanded="false"
@@ -23,107 +26,63 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <div
-          id="navbarText"
-          class="collapse navbar-collapse"
-      >
+      <!-- Navigation Items & Theme Toggle -->
+      <div id="navbarText" class="collapse navbar-collapse">
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          <li
-              v-for="(link, ix) in NAV_ITEMS"
-              :key="link.href"
-              :class="link.dropdown ? 'nav-item dropdown' : 'nav-item'"
-          >
-            <!-- Dropdown Menu -->
-            <template v-if="link.dropdown">
-              <a
-                  :id="`dropdown-${ix}`"
-                  aria-expanded="false"
-                  class="nav-link dropdown-toggle fw-bold"
-                  data-bs-toggle="dropdown"
-                  href="#"
-                  role="button"
-              >
-                {{ link.name }}
-              </a>
-              <ul :aria-labelledby="`dropdown-${ix}`" class="dropdown-menu dropdown-menu-end">
-                <li v-for="sublink in link.items" :key="sublink.href">
-                  <router-link
-                      :to="sublink.href"
-                      class="dropdown-item"
-                  >
-                    {{ sublink.name }}
-                  </router-link>
-                </li>
-              </ul>
-            </template>
-
-            <!-- Internal Link -->
-            <router-link
-                v-else-if="!link.external && link.href"
-                :class="{ active: ix === 0 }"
-                :to="link.href"
-                aria-current="page"
-                class="nav-link fw-bold"
-            >
-              {{ link.name }}
-            </router-link>
-
-            <!-- External Link -->
-            <a
-                v-else
-                :href="link.href"
-                class="nav-link fw-bold external-link"
-                rel="noopener noreferrer"
-                target="_blank"
-            >
-              {{ link.name }}
-              <i class="bi bi-box-arrow-up-right"></i>
-            </a>
-          </li>
+          <NavItemComponent
+              v-for="(link, index) in NAV_ITEMS"
+              :key="getNavItemKey(link, index)"
+              :link="link"
+              :index="index"
+          />
         </ul>
+        <ThemeToggle :is-dark="isDark" @toggle="toggleDark()" />
       </div>
     </nav>
   </div>
 </template>
 
 <script lang="ts">
-export default {
+import { defineComponent } from "vue";
+import { useTheme } from "@/composables/useTheme";
+import { NAV_ITEMS, NavItem } from "@/data/navItems";
+import NavItemComponent from "./nav/NavItem.vue";
+import ThemeToggle from "./nav/ThemeToggle.vue";
+
+export default defineComponent({
   name: "NavComp",
-  data(): {
-    NAV_ITEMS: Array<{
-      href?: string;
-      name: string;
-      external?: boolean;
-      dropdown?: boolean;
-      items?: Array<{ href: string; name: string }>;
-    }>;
-  } {
+  components: {
+    NavItemComponent,
+    ThemeToggle,
+  },
+  setup() {
+    const { isDark, toggleDark } = useTheme();
+
+    const getNavItemKey = (link: NavItem, index: number): string => {
+      return link.dropdown ? `dropdown-${index}` : link.href || `nav-${index}`;
+    };
+
     return {
-      NAV_ITEMS: [
-        {href: "/", name: "Home"},
-        {href: "/gallery/", name: "Gallery"},
-        {href: "/blog/", name: "Blog"},
-        {
-          name: "VSRG",
-          dropdown: true,
-          items: [
-            {href: "/vsrg/pattern/", name: "Patterns"},
-            {href: "/vsrg/express/", name: "Express"},
-          ]
-        },
-      ],
+      isDark,
+      toggleDark,
+      NAV_ITEMS,
+      getNavItemKey,
     };
   },
-};
+});
 </script>
 
 <style scoped>
 #logo {
-  transition: opacity 0.4s ease-in-out, padding 1s;
+  transition: opacity 0.4s ease-in-out, padding 1s, filter 0.4s ease-in-out;
 }
 
 #logo:hover {
   opacity: 0.1;
+}
+
+#logo.logo-dark {
+  filter: invert(1);
 }
 
 .external-link {
@@ -153,9 +112,17 @@ export default {
 }
 
 .dropdown-item:hover {
-  background-color: #6a6a6a;
-  color: #fff;
+  background-color: var(--dropdown-item-hover-bg);
+  color: var(--dropdown-item-hover-text);
 }
 
+.theme-toggle {
+  margin-left: 0.5rem;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
 
+.theme-toggle:hover {
+  background: var(--bg-muted);
+}
 </style>

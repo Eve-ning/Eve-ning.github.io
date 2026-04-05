@@ -80,18 +80,18 @@ export default defineComponent({
 
 <style scoped>
 .blog-post-card {
-  border: 1px solid #e0e0e0;
-  border-left: 4px solid #e0e0e0;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-color);
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  background: white;
+  background: var(--bg-card);
 }
 
 .blog-post-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   transform: translateY(-2px);
 }
 
@@ -107,18 +107,18 @@ export default defineComponent({
   font-size: 1.5rem;
   font-weight: 600;
   margin: 0;
-  color: #2c3e50;
+  color: var(--text-primary);
   flex: 1;
 }
 
 .post-date {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--text-quaternary);
   white-space: nowrap;
 }
 
 .post-excerpt {
-  color: #555;
+  color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 1rem;
 }
@@ -138,11 +138,11 @@ export default defineComponent({
 }
 
 .tag {
-  background: #f0f0f0;
+  background: var(--bg-subtle);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
-  color: #666;
+  color: var(--text-quaternary);
 }
 
 .post-icons {
@@ -152,7 +152,7 @@ export default defineComponent({
 }
 
 .post-link-icon {
-  color: #0366d6;
+  color: var(--link-primary);
   font-size: 1.5rem;
   text-decoration: none;
   display: flex;
@@ -164,7 +164,7 @@ export default defineComponent({
 .post-link-icon:hover {
   opacity: 1;
   transform: translateY(-2px);
-  color: #0256c7;
+  color: var(--link-primary-hover);
 }
 
 .post-link-icon:active {
