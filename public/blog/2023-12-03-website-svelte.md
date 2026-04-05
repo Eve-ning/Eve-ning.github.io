@@ -7,11 +7,11 @@ excerpt: "Svelte? I had to choose the most niche language for the fun of it."
 ---
 
 > **Websites Directory**
-> - [Ver. 1 Website (Jekyll)]({%- post_url 2020-02-23-website-jekyll -%})
-> - [Ver. 2 Website (HTML)]({%- post_url 2021-07-25-website-html -%})
-> - [Ver. 3 Website (Vue 1)]({%- post_url 2021-08-02-website-vue-1 -%})
-> - [Ver. 4 Website (Vue 2)]({%- post_url 2021-12-20-website-vue-2 -%})
-> - [Ver. 5 Website (Svelte)]({%- post_url 2023-12-03-website-svelte -%})
+> - [Ver. 1 Website (Jekyll)](./2020-02-23-website-jekyll)
+> - [Ver. 2 Website (HTML)](./2021-07-25-website-html)
+> - [Ver. 3 Website (Vue 1)](./2021-08-02-website-vue-1)
+> - [Ver. 4 Website (Vue 2)](./2021-12-20-website-vue-2)
+> - [Ver. 5 Website (Svelte)](./2023-12-03-website-svelte)
 > - Ver. 6 Website (this one!)
 
 # The 5th Website
@@ -45,7 +45,7 @@ could achieve! I decided to give it a try
 ## Sanity CMS
 
 One of the key problems I identified on my
-[previous project]({%- post_url 2021-12-20-website-vue-2 -%}) and many of my
+[previous project](./2021-12-20-website-vue-2) and many of my
 prior ones, was that I spent so much time trying to wrangle with HTML tags in
 order to write a post. To avoid that, people tend to have a separate web app
 that you can write in a simpler language (like Markdown), which then transpiles

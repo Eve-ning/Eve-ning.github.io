@@ -7,11 +7,11 @@ excerpt: "The first website I built using a JavaScript framework, VueJS!"
 ---
 
 > **Websites Directory**
-> - [Ver. 1 Website (Jekyll)]({%- post_url 2020-02-23-website-jekyll -%})
-> - [Ver. 2 Website (HTML)]({%- post_url 2021-07-25-website-html -%})
-> - [Ver. 3 Website (Vue 1)]({%- post_url 2021-08-02-website-vue-1 -%})
-> - [Ver. 4 Website (Vue 2)]({%- post_url 2021-12-20-website-vue-2 -%})
-> - [Ver. 5 Website (Svelte)]({%- post_url 2023-12-03-website-svelte -%})
+> - [Ver. 1 Website (Jekyll)](./2020-02-23-website-jekyll)
+> - [Ver. 2 Website (HTML)](./2021-07-25-website-html)
+> - [Ver. 3 Website (Vue 1)](./2021-08-02-website-vue-1)
+> - [Ver. 4 Website (Vue 2)](./2021-12-20-website-vue-2)
+> - [Ver. 5 Website (Svelte)](./2023-12-03-website-svelte)
 > - Ver. 6 Website (this one!)
 
 # The 3rd Website
@@ -116,7 +116,7 @@ think this is a good definition of back-compatibility.
 
 Regardless, I had spent good time on this website design and I wanted to make
 something fresh, so I tried again on a blank slate, with Vue 3 on
-[a new website]({%- post_url 2021-12-20-website-vue-2 -%})
+[a new website](./2021-12-20-website-vue-2)
 
 
 
