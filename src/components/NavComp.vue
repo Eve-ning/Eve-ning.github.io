@@ -9,6 +9,7 @@
             class="rounded"
             height="30"
             src="@/assets/logo.svg"
+            :class="{ 'logo-dark': isDark }"
         />
       </router-link>
 
@@ -73,11 +74,15 @@ export default defineComponent({
 
 <style scoped>
 #logo {
-  transition: opacity 0.4s ease-in-out, padding 1s;
+  transition: opacity 0.4s ease-in-out, padding 1s, filter 0.4s ease-in-out;
 }
 
 #logo:hover {
   opacity: 0.1;
+}
+
+#logo.logo-dark {
+  filter: invert(1);
 }
 
 .external-link {
