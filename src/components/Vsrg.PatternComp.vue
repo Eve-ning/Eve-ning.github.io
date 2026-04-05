@@ -52,13 +52,13 @@ export default defineComponent({
 .pattern-canvas {
   background: var(--bg-card);
   border-radius: 12px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-color);
   padding: 1.5rem;
   margin: 0 auto;
 }
 
 .pattern-canvas:hover {
-  border-color: var(--accent-primary);
+  border-color: var(--link-primary);
 }
 
 /* Responsive Design */

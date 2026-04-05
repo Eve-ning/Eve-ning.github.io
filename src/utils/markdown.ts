@@ -7,6 +7,38 @@ import markdownItFootnote from 'markdown-it-footnote';
 import mermaid from 'mermaid';
 
 /**
+ * Updates Mermaid theme based on dark mode state
+ */
+export const setMermaidTheme = (): void => {
+    mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'loose',
+        theme: 'default',
+        gantt: { useWidth: 900 },
+        sequence: { useWidth: 900 },
+        flowchart: { useWidth: 900 },
+        journey: { useWidth: 900 },
+        timeline: { useWidth: 900 },
+        class: { useWidth: 900 },
+        state: { useWidth: 900 },
+        er: { useWidth: 900 },
+        pie: { useWidth: 900 },
+        themeVariables: {
+            fontSize: '16px',
+            fontFamily: '"Segoe UI", serif',
+            primaryColor: '#ffffff',
+            primaryBorderColor: '#d6d6d6',
+            lineColor: '#d6d6d6',
+            secondBkgColor: '#f5f5f7',
+            tertiaryColor: '#fafafa',
+            notebkgColor: '#f5f5f7',
+            noteBorderColor: '#d6d6d6',
+            textColor: '#2c3e50',
+        },
+    });
+};
+
+/**
  * Creates a configured MarkdownIt instance with:
  * - Syntax highlighting via highlight.js
  * - LaTeX/math rendering via KaTeX
@@ -15,28 +47,8 @@ import mermaid from 'mermaid';
  * - HTML support, linkify, and typographer
  */
 export const createMarkdownRenderer = (): MarkdownIt => {
-    const commonConfig = {
-        useWidth: 900
-    };
-
-    mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'loose',
-        theme: 'default',
-        gantt: commonConfig,
-        sequence: commonConfig,
-        flowchart: commonConfig,
-        journey: commonConfig,
-        timeline: commonConfig,
-        class: commonConfig,
-        state: commonConfig,
-        er: commonConfig,
-        pie: commonConfig,
-        themeVariables: {
-            fontSize: '16px',
-            fontFamily: '"Segoe UI", serif',
-        },
-    });
+    // Initialize with default theme (light mode)
+    setMermaidTheme();
 
     const md = new MarkdownIt({
         html: true,
@@ -52,13 +64,6 @@ export const createMarkdownRenderer = (): MarkdownIt => {
                         mermaid.render(`svg-${id}`, str)
                             .then(result => {
                                 element.innerHTML = result.svg;
-                                // Remove fixed dimensions to make SVG responsive to zoom
-                                // const svg = element.querySelector('svg');
-                                // if (svg) {
-                                //     svg.removeAttribute('width');
-                                //     svg.removeAttribute('height');
-                                //     svg.style.maxWidth = 'none';
-                                // }
                             })
                             .catch(error => {
                                 console.error('Mermaid error:', error);

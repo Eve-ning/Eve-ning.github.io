@@ -88,7 +88,7 @@ export default defineComponent({
 }
 
 .gallery-item {
-  background: var(--bg-card-subtle);
+  background: var(--bg-subtle);
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -98,7 +98,7 @@ export default defineComponent({
 
 .gallery-item:hover {
   background: var(--bg-card);
-  border-color: var(--border-soft);
+  border-color: var(--border-color);
   transform: translateY(-4px);
   box-shadow: var(--shadow-card-elevated);
 }

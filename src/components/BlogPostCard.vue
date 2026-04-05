@@ -80,8 +80,8 @@ export default defineComponent({
 
 <style scoped>
 .blog-post-card {
-  border: 1px solid var(--border-blog-card);
-  border-left: 4px solid var(--border-blog-card);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-color);
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -113,12 +113,12 @@ export default defineComponent({
 
 .post-date {
   font-size: 0.875rem;
-  color: var(--text-tertiary);
+  color: var(--text-quaternary);
   white-space: nowrap;
 }
 
 .post-excerpt {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 1rem;
 }
@@ -138,11 +138,11 @@ export default defineComponent({
 }
 
 .tag {
-  background: var(--bg-tag);
+  background: var(--bg-subtle);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
-  color: var(--text-tertiary);
+  color: var(--text-quaternary);
 }
 
 .post-icons {
@@ -152,7 +152,7 @@ export default defineComponent({
 }
 
 .post-link-icon {
-  color: var(--link-color);
+  color: var(--link-primary);
   font-size: 1.5rem;
   text-decoration: none;
   display: flex;
@@ -164,7 +164,7 @@ export default defineComponent({
 .post-link-icon:hover {
   opacity: 1;
   transform: translateY(-2px);
-  color: var(--link-color-hover);
+  color: var(--link-primary-hover);
 }
 
 .post-link-icon:active {

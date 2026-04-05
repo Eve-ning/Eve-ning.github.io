@@ -86,7 +86,7 @@ export default defineComponent({
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  background: var(--bg-card-subtle);
+  background: var(--bg-subtle);
   border-radius: 8px;
   text-decoration: none;
   color: inherit;
@@ -96,7 +96,7 @@ export default defineComponent({
 
 .card-item[href]:hover {
   background: var(--bg-card);
-  border-color: var(--border-soft);
+  border-color: var(--border-color);
   transform: translateY(-1px);
   cursor: pointer;
 }
@@ -111,7 +111,7 @@ export default defineComponent({
   background: var(--bg-card);
   border-radius: 8px;
   font-size: 1.25rem;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-color);
   transition: all 0.2s ease;
 }
 
@@ -126,12 +126,12 @@ export default defineComponent({
 .card-title {
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--text-heading);
+  color: var(--text-primary);
   line-height: 1.3;
 }
 
 .card-description {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   margin: 0.25rem 0;
   line-height: 1.4;
 }
@@ -144,7 +144,7 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--link-accent);
+  color: var(--link-primary);
   font-weight: 500;
 }
 

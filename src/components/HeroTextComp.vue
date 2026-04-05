@@ -35,7 +35,7 @@ export default defineComponent({
 .hero-title {
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 700;
-  color: var(--text-heading);
+  color: var(--text-primary);
   margin-bottom: 2rem;
   letter-spacing: -0.02em;
 }

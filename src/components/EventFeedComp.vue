@@ -44,13 +44,13 @@ export default defineComponent({
   background: var(--bg-card);
   border-radius: 12px;
   padding: 1.75rem;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-color);
 }
 
 .section-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--text-heading);
+  color: var(--text-primary);
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
