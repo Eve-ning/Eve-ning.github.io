@@ -95,7 +95,6 @@ export default defineComponent({
 .home-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem 2rem;
 }
 
 /* Hero Section */
@@ -109,7 +108,6 @@ export default defineComponent({
 .intro-name {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1d1d1f;
 }
 
 .hero-roles {
@@ -122,33 +120,19 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  color: #6e6e73;
 }
 
 .role-icon {
   display: flex;
   align-items: center;
-  background: #f5f5f7;
+  background: var(--bg-muted);
   border-radius: 25%;
   padding: 0.1rem 0.3rem;
-  color: #1d1d1f;
+  color: var(--text-primary);
   font-size: 0.875rem;
 }
 
 .role-icon:hover {
-  background: #e8e8ed;
-}
-
-/* Responsive Design */
-
-@media (max-width: 768px) {
-  .hero-content {
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .home-container {
-    padding: 2rem 1rem;
-  }
+  background: var(--bg-muted-hover);
 }
 </style>

@@ -4,6 +4,7 @@ import router from "./router";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
 import FontAwesomeIcon from "@/fa-icons";
+import "./assets/theme.css";
 
 
 import {dom} from "@fortawesome/fontawesome-svg-core";

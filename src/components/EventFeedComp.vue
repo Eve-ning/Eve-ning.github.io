@@ -41,16 +41,16 @@ export default defineComponent({
 
 <style scoped>
 .event-feed-section {
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 12px;
   padding: 1.75rem;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border-soft);
 }
 
 .section-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1d1d1f;
+  color: var(--text-heading);
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
@@ -77,7 +77,7 @@ export default defineComponent({
 }
 
 .event-feed::-webkit-scrollbar-thumb {
-  background: #d2d2d7;
+  background: var(--bg-placeholder);
   border-radius: 10px;
 }
 

@@ -1,5 +1,7 @@
 <template>
-  <div id="app" class="d-flex flex-column min-vh-100 m-0 p-0">
+  <div id="app" class="d-flex flex-column min-vh-100 m-0 p-0"
+       :data-bs-theme="isDark ? 'dark' : 'light'"
+  >
     <NavComp/>
     <main class="flex-grow-1">
       <router-view v-slot="{ Component }">
@@ -17,24 +19,31 @@
 <script>
 import NavComp from "@/components/NavComp.vue";
 import FooterComp from "@/components/FooterComp.vue";
+import {useTheme} from "@/composables/useTheme";
 
 export default {
   components: {FooterComp, NavComp},
+  setup() {
+    const {isDark} = useTheme();
+    return {isDark};
+  }
 };
 </script>
 
 <style>
+/* Theme tokens live in src/assets/theme.css */
 #app {
   font-family: "Segoe UI", serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #2c3e50;
-  background: rgb(250, 250, 250);
+  color: var(--text-primary);
+  background: var(--bg-page);
+  min-height: 100vh;
 }
 
 #nav a {
   font-weight: bold;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .fade-enter-active,

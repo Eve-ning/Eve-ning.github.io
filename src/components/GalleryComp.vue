@@ -88,7 +88,7 @@ export default defineComponent({
 }
 
 .gallery-item {
-  background: #fafafa;
+  background: var(--bg-card-subtle);
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -97,17 +97,17 @@ export default defineComponent({
 }
 
 .gallery-item:hover {
-  background: #fff;
-  border-color: #e5e5e5;
+  background: var(--bg-card);
+  border-color: var(--border-soft);
   transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card-elevated);
 }
 
 .gallery-image-wrapper {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #e5e5e5;
+  background: var(--bg-placeholder);
   position: relative;
 }
 
@@ -124,7 +124,7 @@ export default defineComponent({
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--bg-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,7 +133,7 @@ export default defineComponent({
 }
 
 .gallery-overlay i {
-  color: white;
+  color: var(--icon-on-dark);
   font-size: 2rem;
 }
 
@@ -150,13 +150,13 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #1d1d1f;
+  color: var(--text-heading);
   font-size: 0.9rem;
   font-weight: 500;
 }
 
 .gallery-description i {
-  color: #6e6e73;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -186,7 +186,7 @@ export default defineComponent({
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.9);
+  background: var(--bg-overlay-strong);
   display: flex;
   align-items: center;
   justify-content: center;
