@@ -36,48 +36,35 @@
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent, PropType, ref} from "vue";
-import {HeroImage} from "@/types/heroImage";
+<script setup lang="ts">
+import {ref} from "vue";
+import type {HeroImage} from "@/types/heroImage";
 
-export default defineComponent({
-  name: "GalleryComp",
-  props: {
-    images: {
-      type: Array as PropType<(HeroImage & { src: string })[]>,
-      required: true,
-    },
-    keyPrefix: {
-      type: String,
-      default: "gallery-",
-    },
-  },
-  setup() {
-    const selectedImage = ref<(HeroImage & { src: string }) | null>(null);
-    const showModal = ref(false);
+interface Props {
+  images: (HeroImage & { src: string })[];
+  keyPrefix?: string;
+}
 
-    const openModal = (image: HeroImage & { src: string }) => {
-      selectedImage.value = image;
-      showModal.value = true;
-      document.body.classList.add("modal-open");
-    };
-
-    const closeModal = () => {
-      showModal.value = false;
-      document.body.classList.remove("modal-open");
-      setTimeout(() => {
-        selectedImage.value = null;
-      }, 300);
-    };
-
-    return {
-      selectedImage,
-      showModal,
-      openModal,
-      closeModal,
-    };
-  },
+const props = withDefaults(defineProps<Props>(), {
+  keyPrefix: "gallery-",
 });
+
+const selectedImage = ref<(HeroImage & { src: string }) | null>(null);
+const showModal = ref(false);
+
+const openModal = (image: HeroImage & { src: string }) => {
+  selectedImage.value = image;
+  showModal.value = true;
+  document.body.classList.add("modal-open");
+};
+
+const closeModal = () => {
+  showModal.value = false;
+  document.body.classList.remove("modal-open");
+  setTimeout(() => {
+    selectedImage.value = null;
+  }, 300);
+};
 </script>
 
 <style scoped>

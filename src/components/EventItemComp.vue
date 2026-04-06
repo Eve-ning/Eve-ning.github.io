@@ -40,38 +40,27 @@
   </div>
 </template>
 
-<script lang="ts">
-import {computed, defineComponent, PropType} from "vue";
-import {CATEGORY_CONFIGS, EventItem} from "@/types/event";
+<script setup lang="ts">
+import {computed} from "vue";
+import {CATEGORY_CONFIGS, type EventItem} from "@/types/event";
 
-export default defineComponent({
-  name: "EventItemComp",
-  props: {
-    items: {
-      type: Array as PropType<EventItem[]>,
-      required: true,
-      default: () => []
-    },
-    keyPrefix: {
-      type: String,
-      default: "card-"
-    },
-    itemClass: {
-      type: String,
-      default: ""
-    }
-  },
-  setup(props) {
-    const enrichedItems = computed(() => {
-      return props.items.map(item => ({
-        ...item,
-        icon: item.icon || CATEGORY_CONFIGS[item.category].icon,
-        iconColor: item.iconColor || CATEGORY_CONFIGS[item.category].iconColor
-      }));
-    });
+interface Props {
+  items: EventItem[];
+  keyPrefix?: string;
+  itemClass?: string;
+}
 
-    return {enrichedItems};
-  }
+const props = withDefaults(defineProps<Props>(), {
+  keyPrefix: "card-",
+  itemClass: "",
+});
+
+const enrichedItems = computed(() => {
+  return props.items.map(item => ({
+    ...item,
+    icon: item.icon || CATEGORY_CONFIGS[item.category].icon,
+    iconColor: item.iconColor || CATEGORY_CONFIGS[item.category].iconColor
+  }));
 });
 </script>
 

@@ -10,32 +10,21 @@
   </section>
 </template>
 
-<script lang="ts">
-import {defineComponent, PropType} from "vue";
+<script setup lang="ts">
 import EventItemComp from "@/components/EventItemComp.vue";
-import {EventItem} from "@/types/event";
+import type {EventItem} from "@/types/event";
 
-export default defineComponent({
-  name: "EventFeedComp",
-  components: {EventItemComp},
-  props: {
-    items: {
-      type: Array as PropType<EventItem[]>,
-      required: true
-    },
-    keyPrefix: {
-      type: String,
-      default: "event-"
-    },
-    title: {
-      type: String,
-      default: ""
-    },
-    icon: {
-      type: String,
-      default: ""
-    }
-  }
+interface Props {
+  items: EventItem[];
+  keyPrefix?: string;
+  title?: string;
+  icon?: string;
+}
+
+withDefaults(defineProps<Props>(), {
+  keyPrefix: "event-",
+  title: "",
+  icon: "",
 });
 </script>
 

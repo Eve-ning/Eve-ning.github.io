@@ -37,45 +37,33 @@
   </div>
 </template>
 
-<script lang="ts">
-import {computed, defineComponent, PropType} from "vue";
-import {BlogPost} from "@/types/blog";
+<script setup lang="ts">
+import {computed} from "vue";
+import type {BlogPost} from "@/types/blog";
 import {CATEGORY_CONFIGS} from "@/types/event";
 import {useRouter} from "vue-router";
 
-export default defineComponent({
-  name: "BlogPostCard",
-  props: {
-    post: {
-      type: Object as PropType<BlogPost>,
-      required: true,
-    },
-  },
-  setup(props) {
-    const router = useRouter();
+interface Props {
+  post: BlogPost;
+}
 
-    const formattedDate = computed(() =>
-        new Date(props.post.date).toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })
-    );
+const props = defineProps<Props>();
+const router = useRouter();
 
-    const category = computed(() => {
-      if (!props.post.type) return null;
-      return CATEGORY_CONFIGS[props.post.type];
-    });
+const formattedDate = computed(() =>
+    new Date(props.post.date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+);
 
-    const navigateToPost = () => router.push(`/blog/${props.post.id}`);
-
-    return {
-      formattedDate,
-      category,
-      navigateToPost,
-    };
-  },
+const category = computed(() => {
+  if (!props.post.type) return null;
+  return CATEGORY_CONFIGS[props.post.type];
 });
+
+const navigateToPost = () => router.push(`/blog/${props.post.id}`);
 </script>
 
 <style scoped>

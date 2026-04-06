@@ -42,34 +42,17 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
-import { useTheme } from "@/composables/useTheme";
-import { NAV_ITEMS, NavItem } from "@/data/navItems";
+<script setup lang="ts">
+import {useTheme} from "@/composables/useTheme";
+import {NAV_ITEMS, type NavItem} from "@/data/navItems";
 import NavItemComponent from "./nav/NavItem.vue";
 import ThemeToggle from "./nav/ThemeToggle.vue";
 
-export default defineComponent({
-  name: "NavComp",
-  components: {
-    NavItemComponent,
-    ThemeToggle,
-  },
-  setup() {
-    const { isDark, toggleDark } = useTheme();
+const {isDark, toggleDark} = useTheme();
 
-    const getNavItemKey = (link: NavItem, index: number): string => {
-      return link.dropdown ? `dropdown-${index}` : link.href || `nav-${index}`;
-    };
-
-    return {
-      isDark,
-      toggleDark,
-      NAV_ITEMS,
-      getNavItemKey,
-    };
-  },
-});
+const getNavItemKey = (link: NavItem, index: number): string => {
+  return link.dropdown ? `dropdown-${index}` : link.href || `nav-${index}`;
+};
 </script>
 
 <style scoped>

@@ -23,21 +23,13 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, PropType } from "vue";
-import { NavItem as NavItemType } from "@/data/navItems";
+<script setup lang="ts">
+import type {NavItem as NavItemType} from "@/data/navItems";
 
-export default defineComponent({
-  name: "DropdownItem",
-  props: {
-    link: {
-      type: Object as PropType<NavItemType>,
-      required: true,
-    },
-    index: {
-      type: Number,
-      required: true,
-    },
-  },
-});
+interface Props {
+  link: NavItemType;
+  index: number;
+}
+
+defineProps<Props>();
 </script>

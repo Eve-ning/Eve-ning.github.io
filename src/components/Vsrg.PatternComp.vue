@@ -13,20 +13,11 @@
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import VsrgPatternCanvasComp from "@/components/Vsrg.PatternCanvasComp.vue";
-import {defineComponent} from "vue";
 import {PATTERN_CONTENT} from "@/data/vsrg.pattern";
 
-export default defineComponent({
-  name: "VsrgPatternComp",
-  components: {VsrgPatternCanvasComp},
-  computed: {
-    patterns() {
-      return PATTERN_CONTENT;
-    },
-  },
-});
+const patterns = PATTERN_CONTENT;
 </script>
 
 <style scoped>

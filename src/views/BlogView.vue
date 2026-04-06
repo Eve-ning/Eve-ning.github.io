@@ -1,14 +1,14 @@
 <template>
   <div>
     <HeroTextComp :taglines="['Technical writings, tutorials, and thoughts']" title="Blog"/>
-    <div class="blog-container">
-      <div v-if="loading" class="loading">
+    <div class="container mx-auto py-5 px-4" style="max-width: 900px;">
+      <div v-if="loading" class="text-center py-5 text-muted">
         <p>Loading posts...</p>
       </div>
-      <div v-else-if="posts.length === 0" class="no-posts">
+      <div v-else-if="posts.length === 0" class="text-center py-5 text-muted">
         <p>No blog posts yet. Check back soon!</p>
       </div>
-      <div v-else class="posts-grid">
+      <div v-else class="d-flex flex-column">
         <BlogPostCard
             v-for="post in posts"
             :key="post.id"
@@ -19,49 +19,20 @@
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent, onMounted, ref} from "vue";
+<script setup lang="ts">
+import {onMounted, ref} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/components/BlogPostCard.vue";
 import {getBlogPosts} from "@/data/blog";
-import {BlogPost} from "@/types/blog";
+import type {BlogPost} from "@/types/blog";
 
-export default defineComponent({
-  name: "BlogView",
-  components: {
-    HeroTextComp,
-    BlogPostCard,
-  },
-  setup() {
-    const posts = ref<BlogPost[]>([]);
-    const loading = ref(true);
+const posts = ref<BlogPost[]>([]);
+const loading = ref(true);
 
-    onMounted(async () => {
-      posts.value = await getBlogPosts();
-      loading.value = false;
-    });
-
-    return {posts, loading};
-  },
+onMounted(async () => {
+  posts.value = await getBlogPosts();
+  loading.value = false;
 });
 </script>
 
-<style scoped>
-.blog-container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
-}
-
-.loading,
-.no-posts {
-  text-align: center;
-  padding: 4rem 2rem;
-  color: #666;
-}
-
-.posts-grid {
-  display: flex;
-  flex-direction: column;
-}
-</style>
+<style scoped></style>

@@ -24,22 +24,11 @@
     </div>
   </div>
 </template>
-<script lang="ts">
-import {defineComponent} from "vue";
+<script setup lang="ts">
 import {EXPRESS_SONGS} from "@/data/vsrg.express";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
-export default defineComponent({
-  name: "VsrgExpressComp",
-  components: {
-    HeroTextComp,
-  },
-  computed: {
-    songs() {
-      return EXPRESS_SONGS;
-    }
-  }
-});
+const songs = EXPRESS_SONGS;
 </script>
 
 <style scoped>

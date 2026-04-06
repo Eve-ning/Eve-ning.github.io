@@ -19,37 +19,21 @@
   </li>
 </template>
 
-<script lang="ts">
-import { defineComponent, PropType, computed } from "vue";
-import { NavItem as NavItemType } from "@/data/navItems";
+<script setup lang="ts">
+import {computed} from "vue";
+import type {NavItem as NavItemType} from "@/data/navItems";
 import DropdownItem from "./DropdownItem.vue";
 import ExternalLink from "./ExternalLink.vue";
 
-export default defineComponent({
-  name: "NavItem",
-  components: {
-    DropdownItem,
-    ExternalLink,
-  },
-  props: {
-    link: {
-      type: Object as PropType<NavItemType>,
-      required: true,
-    },
-    index: {
-      type: Number,
-      required: true,
-    },
-  },
-  setup(props) {
-    const itemClasses = computed(() => ({
-      "nav-item": true,
-      dropdown: props.link.dropdown,
-    }));
+interface Props {
+  link: NavItemType;
+  index: number;
+}
 
-    return {
-      itemClasses,
-    };
-  },
-});
+const props = defineProps<Props>();
+
+const itemClasses = computed(() => ({
+  "nav-item": true,
+  dropdown: props.link.dropdown,
+}));
 </script>

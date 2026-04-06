@@ -7,21 +7,14 @@
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent, PropType} from "vue";
+<script setup lang="ts">
+interface Props {
+  title: string;
+  taglines?: string[];
+}
 
-export default defineComponent({
-  name: "HeroTextComp",
-  props: {
-    title: {
-      type: String,
-      required: true,
-    },
-    taglines: {
-      type: Array as PropType<string[]>,
-      default: () => [],
-    },
-  },
+withDefaults(defineProps<Props>(), {
+  taglines: () => [],
 });
 </script>
 
