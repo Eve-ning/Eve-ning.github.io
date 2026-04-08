@@ -112,7 +112,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-decoration: none;
   margin-bottom: 2rem;
   transition: color 0.2s;
@@ -138,7 +138,7 @@ watch(
 }
 
 .post-date {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 
@@ -149,11 +149,11 @@ watch(
 }
 
 .tag {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 @media (max-width: 768px) {

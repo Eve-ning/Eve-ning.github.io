@@ -36,7 +36,7 @@ withDefaults(defineProps<Props>(), {
 .hero-tagline {
   font-size: 1.125rem;
   font-style: italic;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 0.75rem 0;
   line-height: 1.6;
 }

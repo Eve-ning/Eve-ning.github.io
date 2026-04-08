@@ -101,12 +101,12 @@ const navigateToPost = () => router.push(`/blog/${props.post.id}`);
 
 .post-date {
   font-size: 0.875rem;
-  color: var(--text-quaternary);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .post-excerpt {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.6;
   margin-bottom: 1rem;
 }
@@ -126,11 +126,11 @@ const navigateToPost = () => router.push(`/blog/${props.post.id}`);
 }
 
 .tag {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
-  color: var(--text-quaternary);
+  color: var(--text-secondary);
 }
 
 .post-icons {

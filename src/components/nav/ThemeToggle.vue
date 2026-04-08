@@ -26,6 +26,6 @@ defineEmits<{toggle: []}>();
 }
 
 .theme-toggle:hover {
-  background: var(--bg-muted);
+  background: var(--bg-secondary);
 }
 </style>

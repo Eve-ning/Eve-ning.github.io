@@ -95,8 +95,8 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 }
 
 .dropdown-item:hover {
-  background-color: var(--dropdown-item-hover-bg);
-  color: var(--dropdown-item-hover-text);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .theme-toggle {
@@ -106,6 +106,6 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 }
 
 .theme-toggle:hover {
-  background: var(--bg-muted);
+  background: var(--bg-secondary);
 }
 </style>

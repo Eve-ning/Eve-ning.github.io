@@ -42,8 +42,8 @@ const songs = EXPRESS_SONGS;
   padding: 2rem;
   background: var(--bg-card);
   border-radius: 12px;
-  border: 1px solid var(--border-soft);
-  border-bottom: 3px solid var(--accent-primary);
+  border: 1px solid var(--border-color);
+  border-bottom: 3px solid var(--link-primary);
   text-align: left;
   height: 100%;
   transition: all 0.2s ease;
@@ -54,7 +54,7 @@ const songs = EXPRESS_SONGS;
 }
 
 .song-preview-card:hover {
-  border-color: var(--accent-primary);
+  border-color: var(--link-primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-card);
 }
@@ -63,14 +63,14 @@ const songs = EXPRESS_SONGS;
   display: block;
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--text-quaternary);
+  color: var(--text-secondary);
   margin-bottom: 0.75rem;
 }
 
 .song-title {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--text-heading);
+  color: var(--text-primary);
   margin: 0 0 0.75rem 0;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -78,7 +78,7 @@ const songs = EXPRESS_SONGS;
 
 .song-artist {
   font-size: 1.25rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 0 0 0.5rem 0;
   font-weight: 500;
 }
@@ -86,7 +86,7 @@ const songs = EXPRESS_SONGS;
 .song-version {
   font-size: 1rem;
   font-style: italic;
-  color: var(--text-quaternary);
+  color: var(--text-secondary);
   margin: 0;
 }
 

@@ -66,7 +66,7 @@ withDefaults(defineProps<Props>(), {
 }
 
 .event-feed::-webkit-scrollbar-thumb {
-  background: var(--bg-placeholder);
+  background: var(--bg-secondary);
   border-radius: 10px;
 }
 

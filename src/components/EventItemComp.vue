@@ -75,7 +75,7 @@ const enrichedItems = computed(() => {
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   border-radius: 8px;
   text-decoration: none;
   color: inherit;
@@ -120,7 +120,7 @@ const enrichedItems = computed(() => {
 }
 
 .card-description {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 0.25rem 0;
   line-height: 1.4;
 }

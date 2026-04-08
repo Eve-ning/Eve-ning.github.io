@@ -45,7 +45,7 @@ interface Props {
   keyPrefix?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   keyPrefix: "gallery-",
 });
 
@@ -75,7 +75,7 @@ const closeModal = () => {
 }
 
 .gallery-item {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -94,7 +94,7 @@ const closeModal = () => {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--bg-placeholder);
+  background: var(--bg-secondary);
   position: relative;
 }
 
@@ -120,7 +120,7 @@ const closeModal = () => {
 }
 
 .gallery-overlay i {
-  color: var(--icon-on-dark);
+  color: var(--text-primary);
   font-size: 2rem;
 }
 
@@ -137,13 +137,13 @@ const closeModal = () => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-heading);
+  color: var(--text-primary);
   font-size: 0.9rem;
   font-weight: 500;
 }
 
 .gallery-description i {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 

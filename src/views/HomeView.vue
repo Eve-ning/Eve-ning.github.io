@@ -85,11 +85,11 @@ const minorProjectsEvents = MINOR_PROJECTS;
 <style scoped>
 .badge {
   color: var(--text-primary);
-  background: var(--bg-muted) !important;
+  background: var(--bg-secondary) !important;
   transition: all 0.2s ease;
 }
 
 .badge:hover {
-  background: var(--bg-muted-hover) !important;
+  background: var(--link-primary) !important;
 }
 </style>
