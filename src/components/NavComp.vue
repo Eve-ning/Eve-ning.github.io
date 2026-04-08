@@ -5,11 +5,11 @@
       <router-link class="navbar-brand" to="/">
         <img
             id="logo"
+            :class="{ 'logo-dark': isDark }"
             alt="logo"
             class="rounded"
             height="30"
             src="@/assets/logo.svg"
-            :class="{ 'logo-dark': isDark }"
         />
       </router-link>
 
@@ -32,17 +32,17 @@
           <NavItemComponent
               v-for="(link, index) in NAV_ITEMS"
               :key="getNavItemKey(link, index)"
-              :link="link"
               :index="index"
+              :link="link"
           />
         </ul>
-        <ThemeToggle :is-dark="isDark" @toggle="toggleDark()" />
+        <ThemeToggle :is-dark="isDark" @toggle="toggleDark()"/>
       </div>
     </nav>
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import {useTheme} from "@/composables/useTheme";
 import {NAV_ITEMS, type NavItem} from "@/data/navItems";
 import NavItemComponent from "./nav/NavItem.vue";

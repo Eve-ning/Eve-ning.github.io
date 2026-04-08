@@ -7,7 +7,7 @@
         <p class="fs-6 fw-semibold">I'm a</p>
         <div class="d-flex flex-column gap-2">
           <div v-for="profile in profiles" :key="profile.url" class="d-flex align-items-center gap-2">
-            <a class="badge rounded-pill bg-secondary" :href="profile.url" target="_blank">
+            <a :href="profile.url" class="badge rounded-pill bg-secondary" target="_blank">
               <i :class="`bi ${profile.icon}`"></i>
               <i class="bi bi-arrow-right ms-1"></i>
             </a>
@@ -51,7 +51,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import EventFeedComp from "@/components/EventFeedComp.vue";
 import {ACHIEVEMENTS} from "@/data/achievements";
 import {UPDATES} from "@/data/updates";

@@ -19,7 +19,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import {onMounted, ref} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/components/BlogPostCard.vue";

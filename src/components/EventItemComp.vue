@@ -40,7 +40,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import {computed} from "vue";
 import {CATEGORY_CONFIGS, type EventItem} from "@/types/event";
 

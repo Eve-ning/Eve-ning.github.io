@@ -10,7 +10,7 @@
   </section>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import EventItemComp from "@/components/EventItemComp.vue";
 import type {EventItem} from "@/types/event";
 

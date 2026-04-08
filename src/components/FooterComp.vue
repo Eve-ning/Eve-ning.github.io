@@ -12,7 +12,7 @@
   </footer>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import {useTheme} from "@/composables/useTheme";
 
 type FooterLink = {

@@ -3,6 +3,6 @@
     <VsrgExpressComp/>
   </div>
 </template>
-<script setup lang="ts">
+<script lang="ts" setup>
 import VsrgExpressComp from "@/components/Vsrg.ExpressComp.vue";
 </script>

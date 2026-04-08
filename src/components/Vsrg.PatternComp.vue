@@ -13,7 +13,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import VsrgPatternCanvasComp from "@/components/Vsrg.PatternCanvasComp.vue";
 import {PATTERN_CONTENT} from "@/data/vsrg.pattern";
 

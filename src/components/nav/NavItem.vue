@@ -1,7 +1,7 @@
 <template>
   <li :class="itemClasses">
     <!-- Dropdown Menu -->
-    <DropdownItem v-if="link.dropdown" :link="link" :index="index" />
+    <DropdownItem v-if="link.dropdown" :index="index" :link="link"/>
 
     <!-- Internal Link -->
     <router-link
@@ -15,11 +15,11 @@
     </router-link>
 
     <!-- External Link -->
-    <ExternalLink v-else :link="link" />
+    <ExternalLink v-else :link="link"/>
   </li>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import {computed} from "vue";
 import type {NavItem as NavItemType} from "@/data/navItems";
 import DropdownItem from "./DropdownItem.vue";

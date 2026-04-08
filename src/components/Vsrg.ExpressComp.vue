@@ -24,7 +24,7 @@
     </div>
   </div>
 </template>
-<script setup lang="ts">
+<script lang="ts" setup>
 import {EXPRESS_SONGS} from "@/data/vsrg.express";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 

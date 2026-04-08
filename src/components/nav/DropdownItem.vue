@@ -23,7 +23,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import type {NavItem as NavItemType} from "@/data/navItems";
 
 interface Props {

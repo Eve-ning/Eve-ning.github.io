@@ -7,7 +7,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import GalleryComp from "@/components/GalleryComp.vue";
 import {GALLERY_IMAGES} from "@/data/gallery";
 import HeroTextComp from "@/components/HeroTextComp.vue";

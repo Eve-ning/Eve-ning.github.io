@@ -9,13 +9,13 @@
   </button>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 interface Props {
   isDark: boolean;
 }
 
 defineProps<Props>();
-defineEmits<{toggle: []}>();
+defineEmits<{ toggle: [] }>();
 </script>
 
 <style scoped>
