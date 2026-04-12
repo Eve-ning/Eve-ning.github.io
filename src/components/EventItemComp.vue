@@ -40,38 +40,27 @@
   </div>
 </template>
 
-<script lang="ts">
-import {computed, defineComponent, PropType} from "vue";
-import {CATEGORY_CONFIGS, EventItem} from "@/types/event";
+<script lang="ts" setup>
+import {computed} from "vue";
+import {CATEGORY_CONFIGS, type EventItem} from "@/types/event";
 
-export default defineComponent({
-  name: "EventItemComp",
-  props: {
-    items: {
-      type: Array as PropType<EventItem[]>,
-      required: true,
-      default: () => []
-    },
-    keyPrefix: {
-      type: String,
-      default: "card-"
-    },
-    itemClass: {
-      type: String,
-      default: ""
-    }
-  },
-  setup(props) {
-    const enrichedItems = computed(() => {
-      return props.items.map(item => ({
-        ...item,
-        icon: item.icon || CATEGORY_CONFIGS[item.category].icon,
-        iconColor: item.iconColor || CATEGORY_CONFIGS[item.category].iconColor
-      }));
-    });
+interface Props {
+  items: EventItem[];
+  keyPrefix?: string;
+  itemClass?: string;
+}
 
-    return {enrichedItems};
-  }
+const props = withDefaults(defineProps<Props>(), {
+  keyPrefix: "card-",
+  itemClass: "",
+});
+
+const enrichedItems = computed(() => {
+  return props.items.map(item => ({
+    ...item,
+    icon: item.icon || CATEGORY_CONFIGS[item.category].icon,
+    iconColor: item.iconColor || CATEGORY_CONFIGS[item.category].iconColor
+  }));
 });
 </script>
 
@@ -86,7 +75,7 @@ export default defineComponent({
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   border-radius: 8px;
   text-decoration: none;
   color: inherit;
@@ -131,7 +120,7 @@ export default defineComponent({
 }
 
 .card-description {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin: 0.25rem 0;
   line-height: 1.4;
 }

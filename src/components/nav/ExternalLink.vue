@@ -10,17 +10,12 @@
   </a>
 </template>
 
-<script lang="ts">
-import { defineComponent, PropType } from "vue";
-import { NavItem as NavItemType } from "@/data/navItems";
+<script lang="ts" setup>
+import type {NavItem as NavItemType} from "@/data/navItems";
 
-export default defineComponent({
-  name: "ExternalLink",
-  props: {
-    link: {
-      type: Object as PropType<NavItemType>,
-      required: true,
-    },
-  },
-});
+interface Props {
+  link: NavItemType;
+}
+
+defineProps<Props>();
 </script>

@@ -12,8 +12,7 @@
   </footer>
 </template>
 
-<script lang="ts">
-import {defineComponent} from "vue";
+<script lang="ts" setup>
 import {useTheme} from "@/composables/useTheme";
 
 type FooterLink = {
@@ -22,20 +21,14 @@ type FooterLink = {
   name: string;
 };
 
-export default defineComponent({
-  name: "FooterComp",
-  setup() {
-    const {isDark} = useTheme();
-    const links: FooterLink[] = [
-      {href: "https://www.linkedin.com/in/jcrq/", logo: "bi-linkedin", name: "LinkedIn"},
-      {href: "https://twitter.com/dev_evening", logo: "bi-twitter", name: "Twitter"},
-      {href: "https://github.com/Eve-ning/", logo: "bi-github", name: "GitHub"},
-      {href: "https://www.pixiv.net/en/users/9885588", logo: "bi-brush", name: "pixiv"},
-    ];
+const {isDark} = useTheme();
 
-    return {isDark, links};
-  },
-});
+const links: FooterLink[] = [
+  {href: "https://www.linkedin.com/in/jcrq/", logo: "bi-linkedin", name: "LinkedIn"},
+  {href: "https://twitter.com/dev_evening", logo: "bi-twitter", name: "Twitter"},
+  {href: "https://github.com/Eve-ning/", logo: "bi-github", name: "GitHub"},
+  {href: "https://www.pixiv.net/en/users/9885588", logo: "bi-brush", name: "pixiv"},
+];
 </script>
 
 <style scoped></style>

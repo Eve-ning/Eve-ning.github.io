@@ -37,45 +37,33 @@
   </div>
 </template>
 
-<script lang="ts">
-import {computed, defineComponent, PropType} from "vue";
-import {BlogPost} from "@/types/blog";
+<script lang="ts" setup>
+import {computed} from "vue";
+import type {BlogPost} from "@/types/blog";
 import {CATEGORY_CONFIGS} from "@/types/event";
 import {useRouter} from "vue-router";
 
-export default defineComponent({
-  name: "BlogPostCard",
-  props: {
-    post: {
-      type: Object as PropType<BlogPost>,
-      required: true,
-    },
-  },
-  setup(props) {
-    const router = useRouter();
+interface Props {
+  post: BlogPost;
+}
 
-    const formattedDate = computed(() =>
-        new Date(props.post.date).toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })
-    );
+const props = defineProps<Props>();
+const router = useRouter();
 
-    const category = computed(() => {
-      if (!props.post.type) return null;
-      return CATEGORY_CONFIGS[props.post.type];
-    });
+const formattedDate = computed(() =>
+    new Date(props.post.date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+);
 
-    const navigateToPost = () => router.push(`/blog/${props.post.id}`);
-
-    return {
-      formattedDate,
-      category,
-      navigateToPost,
-    };
-  },
+const category = computed(() => {
+  if (!props.post.type) return null;
+  return CATEGORY_CONFIGS[props.post.type];
 });
+
+const navigateToPost = () => router.push(`/blog/${props.post.id}`);
 </script>
 
 <style scoped>
@@ -113,12 +101,12 @@ export default defineComponent({
 
 .post-date {
   font-size: 0.875rem;
-  color: var(--text-quaternary);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .post-excerpt {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   line-height: 1.6;
   margin-bottom: 1rem;
 }
@@ -138,11 +126,11 @@ export default defineComponent({
 }
 
 .tag {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
-  color: var(--text-quaternary);
+  color: var(--text-secondary);
 }
 
 .post-icons {

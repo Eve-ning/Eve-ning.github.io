@@ -26,77 +26,62 @@
   </div>
 </template>
 
-<script lang="ts">
-import {computed, defineComponent, onMounted, ref, watch} from "vue";
+<script lang="ts" setup>
+import {computed, onMounted, ref, watch} from "vue";
 import {useRoute} from "vue-router";
 import {getBlogPost} from "@/data/blog";
-import {BlogPost} from "@/types/blog";
+import type {BlogPost} from "@/types/blog";
 import {md} from "@/utils/markdown";
 import "katex/dist/katex.min.css";
 import "@/assets/markdown.css";
 
-export default defineComponent({
-  name: "BlogPostView",
+const route = useRoute();
+const post = ref<BlogPost | null>(null);
+const loading = ref(true);
+const error = ref<string | null>(null);
 
-  setup() {
-    const route = useRoute();
-    const post = ref<BlogPost | null>(null);
-    const loading = ref(true);
-    const error = ref<string | null>(null);
-
-    const formattedDate = computed(() => {
-      if (!post.value) return "";
-      return new Date(post.value.date).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
-    });
-
-    const renderedContent = computed(() => {
-      if (!post.value?.content) return "";
-      return md.render(post.value.content);
-    });
-
-    const loadPost = async () => {
-      loading.value = true;
-      error.value = null;
-
-      const postId = route.params.id as string;
-      const loadedPost = await getBlogPost(postId);
-
-      if (loadedPost) {
-        post.value = loadedPost;
-      } else {
-        error.value = `Could not load blog post: ${postId}`;
-      }
-
-      loading.value = false;
-    };
-
-    onMounted(() => {
-      loadPost();
-    });
-
-    watch(
-        () => route.params.id,
-        () => {
-          if (route.name === "BlogPost") {
-            loadPost();
-          }
-        }
-    );
-
-
-    return {
-      post,
-      loading,
-      error,
-      formattedDate,
-      renderedContent,
-    };
-  },
+const formattedDate = computed(() => {
+  if (!post.value) return "";
+  return new Date(post.value.date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 });
+
+const renderedContent = computed(() => {
+  if (!post.value?.content) return "";
+  return md.render(post.value.content);
+});
+
+const loadPost = async () => {
+  loading.value = true;
+  error.value = null;
+
+  const postId = route.params.id as string;
+  const loadedPost = await getBlogPost(postId);
+
+  if (loadedPost) {
+    post.value = loadedPost;
+  } else {
+    error.value = `Could not load blog post: ${postId}`;
+  }
+
+  loading.value = false;
+};
+
+onMounted(() => {
+  loadPost();
+});
+
+watch(
+    () => route.params.id,
+    () => {
+      if (route.name === "BlogPost") {
+        loadPost();
+      }
+    }
+);
 </script>
 
 <style scoped>
@@ -127,7 +112,7 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-decoration: none;
   margin-bottom: 2rem;
   transition: color 0.2s;
@@ -153,7 +138,7 @@ export default defineComponent({
 }
 
 .post-date {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 
@@ -164,11 +149,11 @@ export default defineComponent({
 }
 
 .tag {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 @media (max-width: 768px) {

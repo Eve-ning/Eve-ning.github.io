@@ -36,48 +36,35 @@
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent, PropType, ref} from "vue";
-import {HeroImage} from "@/types/heroImage";
+<script lang="ts" setup>
+import {ref} from "vue";
+import type {HeroImage} from "@/types/heroImage";
 
-export default defineComponent({
-  name: "GalleryComp",
-  props: {
-    images: {
-      type: Array as PropType<(HeroImage & { src: string })[]>,
-      required: true,
-    },
-    keyPrefix: {
-      type: String,
-      default: "gallery-",
-    },
-  },
-  setup() {
-    const selectedImage = ref<(HeroImage & { src: string }) | null>(null);
-    const showModal = ref(false);
+interface Props {
+  images: (HeroImage & { src: string })[];
+  keyPrefix?: string;
+}
 
-    const openModal = (image: HeroImage & { src: string }) => {
-      selectedImage.value = image;
-      showModal.value = true;
-      document.body.classList.add("modal-open");
-    };
-
-    const closeModal = () => {
-      showModal.value = false;
-      document.body.classList.remove("modal-open");
-      setTimeout(() => {
-        selectedImage.value = null;
-      }, 300);
-    };
-
-    return {
-      selectedImage,
-      showModal,
-      openModal,
-      closeModal,
-    };
-  },
+withDefaults(defineProps<Props>(), {
+  keyPrefix: "gallery-",
 });
+
+const selectedImage = ref<(HeroImage & { src: string }) | null>(null);
+const showModal = ref(false);
+
+const openModal = (image: HeroImage & { src: string }) => {
+  selectedImage.value = image;
+  showModal.value = true;
+  document.body.classList.add("modal-open");
+};
+
+const closeModal = () => {
+  showModal.value = false;
+  document.body.classList.remove("modal-open");
+  setTimeout(() => {
+    selectedImage.value = null;
+  }, 300);
+};
 </script>
 
 <style scoped>
@@ -88,7 +75,7 @@ export default defineComponent({
 }
 
 .gallery-item {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -107,7 +94,7 @@ export default defineComponent({
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--bg-placeholder);
+  background: var(--bg-secondary);
   position: relative;
 }
 
@@ -133,7 +120,7 @@ export default defineComponent({
 }
 
 .gallery-overlay i {
-  color: var(--icon-on-dark);
+  color: var(--text-primary);
   font-size: 2rem;
 }
 
@@ -150,13 +137,13 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-heading);
+  color: var(--text-primary);
   font-size: 0.9rem;
   font-weight: 500;
 }
 
 .gallery-description i {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 

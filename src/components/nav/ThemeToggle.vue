@@ -9,19 +9,13 @@
   </button>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
+<script lang="ts" setup>
+interface Props {
+  isDark: boolean;
+}
 
-export default defineComponent({
-  name: "ThemeToggle",
-  props: {
-    isDark: {
-      type: Boolean,
-      required: true,
-    },
-  },
-  emits: ["toggle"],
-});
+defineProps<Props>();
+defineEmits<{ toggle: [] }>();
 </script>
 
 <style scoped>
@@ -32,6 +26,6 @@ export default defineComponent({
 }
 
 .theme-toggle:hover {
-  background: var(--bg-muted);
+  background: var(--bg-secondary);
 }
 </style>

@@ -28,7 +28,7 @@
 }
 
 .markdown-content code {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   padding: 0.2rem 0.4rem;
   border-radius: 3px;
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
@@ -40,7 +40,7 @@
   border-left: 4px solid var(--border-color);
   padding-left: 1.5rem;
   margin: 1.5rem 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-style: italic;
 }
 
@@ -78,7 +78,7 @@
 }
 
 .markdown-content th {
-  background: var(--bg-subtle);
+  background: var(--bg-secondary);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -94,7 +94,7 @@
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-color);
   font-size: 0.9em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .markdown-content .footnotes ol {

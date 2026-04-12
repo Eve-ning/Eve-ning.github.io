@@ -1,33 +1,17 @@
 <template>
   <div>
-    <div class="home-container">
+    <div class="container">
       <HeroTextComp title="Good Evening"/>
       <!-- Hero/Intro Section -->
-      <div class="hero-section">
-        <div class="hero-intro">
-          <p class="intro-name">I'm a </p>
-        </div>
-        <div class="hero-roles">
-          <div class="role-item">
-            <a class="role-icon" href="https://github.com/Eve-ning" target="_blank">
-              <i class="bi bi-github"></i>
-              <i class="bi bi-arrow-right p-1"></i>
+      <div class="my-5 py-5 d-flex justify-content-center gap-2">
+        <p class="fs-6 fw-semibold">I'm a</p>
+        <div class="d-flex flex-column gap-2">
+          <div v-for="profile in profiles" :key="profile.url" class="d-flex align-items-center gap-2">
+            <a :href="profile.url" class="badge rounded-pill bg-secondary" target="_blank">
+              <i :class="`bi ${profile.icon}`"></i>
+              <i class="bi bi-arrow-right ms-1"></i>
             </a>
-            <span>Full-Stack Software Engineer</span>
-          </div>
-          <div class="role-item">
-            <a class="role-icon" href="https://osu.ppy.sh/users/2193881" target="_blank">
-              <i class="bi bi-music-note-beamed"></i>
-              <i class="bi bi-arrow-right p-1"></i>
-            </a>
-            <span>Decorated osu!mania mapper</span>
-          </div>
-          <div class="role-item">
-            <a class="role-icon" href="https://www.pixiv.net/en/users/9885588" target="_blank">
-              <i class="bi bi-palette-fill"></i>
-              <i class="bi bi-arrow-right p-1"></i>
-            </a>
-            <span>2D/3D Artist</span>
+            <span>{{ profile.label }}</span>
           </div>
         </div>
       </div>
@@ -67,72 +51,45 @@
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent} from "vue";
+<script lang="ts" setup>
 import EventFeedComp from "@/components/EventFeedComp.vue";
 import {ACHIEVEMENTS} from "@/data/achievements";
 import {UPDATES} from "@/data/updates";
 import {MAJOR_PROJECTS, MINOR_PROJECTS} from "@/data/projects";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
-export default defineComponent({
-  components: {
-    HeroTextComp,
-    EventFeedComp
+const profiles = [
+  {
+    url: "https://github.com/Eve-ning",
+    icon: "bi-github",
+    label: "Full-Stack Software Engineer",
   },
-  setup() {
-    return {
-      achievements: ACHIEVEMENTS,
-      updates: UPDATES,
-      majorProjectsEvents: MAJOR_PROJECTS,
-      minorProjectsEvents: MINOR_PROJECTS
-    };
+  {
+    url: "https://osu.ppy.sh/users/2193881",
+    icon: "bi-music-note-beamed",
+    label: "Decorated osu!mania mapper",
   },
-});
+  {
+    url: "https://www.pixiv.net/en/users/9885588",
+    icon: "bi-palette-fill",
+    label: "2D/3D Artist",
+  },
+];
+
+const achievements = ACHIEVEMENTS;
+const updates = UPDATES;
+const majorProjectsEvents = MAJOR_PROJECTS;
+const minorProjectsEvents = MINOR_PROJECTS;
 </script>
 
 <style scoped>
-.home-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* Hero Section */
-.hero-section {
-  margin: 7rem 0;
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.intro-name {
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.hero-roles {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.role-item {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.role-icon {
-  display: flex;
-  align-items: center;
-  background: var(--bg-muted);
-  border-radius: 25%;
-  padding: 0.1rem 0.3rem;
+.badge {
   color: var(--text-primary);
-  font-size: 0.875rem;
+  background: var(--bg-secondary) !important;
+  transition: all 0.2s ease;
 }
 
-.role-icon:hover {
-  background: var(--bg-muted-hover);
+.badge:hover {
+  background: var(--link-primary) !important;
 }
 </style>

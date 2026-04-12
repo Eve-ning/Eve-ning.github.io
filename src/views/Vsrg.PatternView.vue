@@ -7,12 +7,7 @@
     <VsrgPatternComp/>
   </div>
 </template>
-<script>
+<script lang="ts" setup>
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import VsrgPatternComp from "@/components/Vsrg.PatternComp.vue";
-
-export default {
-  name: "VSRGs",
-  components: {VsrgPatternComp, HeroTextComp},
-};
 </script>

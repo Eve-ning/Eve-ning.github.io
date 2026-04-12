@@ -1,36 +1,18 @@
 <template>
   <div>
     <HeroTextComp :taglines="[' A collection of my photography, digital art, and 3D renders.']" title="Gallery"/>
-    <div class="gallery-container">
+    <div class="container mx-auto py-5 px-4" style="max-width: 1200px;">
       <GalleryComp :images="galleryImages"/>
     </div>
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent} from "vue";
+<script lang="ts" setup>
 import GalleryComp from "@/components/GalleryComp.vue";
 import {GALLERY_IMAGES} from "@/data/gallery";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
-export default defineComponent({
-  name: "GalleryView",
-  components: {
-    HeroTextComp,
-    GalleryComp,
-  },
-  setup() {
-    return {
-      galleryImages: GALLERY_IMAGES,
-    };
-  },
-});
+const galleryImages = GALLERY_IMAGES;
 </script>
 
-<style scoped>
-.gallery-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
-}
-</style>
+<style scoped></style>

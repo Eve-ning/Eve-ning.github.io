@@ -1,6 +1,6 @@
 <template>
-  <div id="app" class="d-flex flex-column min-vh-100 m-0 p-0"
-       :data-bs-theme="isDark ? 'dark' : 'light'"
+  <div id="app" :data-bs-theme="isDark ? 'dark' : 'light'"
+       class="d-flex flex-column min-vh-100 m-0 p-0"
   >
     <NavComp/>
     <main class="flex-grow-1">

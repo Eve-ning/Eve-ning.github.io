@@ -5,11 +5,11 @@
       <router-link class="navbar-brand" to="/">
         <img
             id="logo"
+            :class="{ 'logo-dark': isDark }"
             alt="logo"
             class="rounded"
             height="30"
             src="@/assets/logo.svg"
-            :class="{ 'logo-dark': isDark }"
         />
       </router-link>
 
@@ -32,44 +32,27 @@
           <NavItemComponent
               v-for="(link, index) in NAV_ITEMS"
               :key="getNavItemKey(link, index)"
-              :link="link"
               :index="index"
+              :link="link"
           />
         </ul>
-        <ThemeToggle :is-dark="isDark" @toggle="toggleDark()" />
+        <ThemeToggle :is-dark="isDark" @toggle="toggleDark()"/>
       </div>
     </nav>
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
-import { useTheme } from "@/composables/useTheme";
-import { NAV_ITEMS, NavItem } from "@/data/navItems";
+<script lang="ts" setup>
+import {useTheme} from "@/composables/useTheme";
+import {NAV_ITEMS, type NavItem} from "@/data/navItems";
 import NavItemComponent from "./nav/NavItem.vue";
 import ThemeToggle from "./nav/ThemeToggle.vue";
 
-export default defineComponent({
-  name: "NavComp",
-  components: {
-    NavItemComponent,
-    ThemeToggle,
-  },
-  setup() {
-    const { isDark, toggleDark } = useTheme();
+const {isDark, toggleDark} = useTheme();
 
-    const getNavItemKey = (link: NavItem, index: number): string => {
-      return link.dropdown ? `dropdown-${index}` : link.href || `nav-${index}`;
-    };
-
-    return {
-      isDark,
-      toggleDark,
-      NAV_ITEMS,
-      getNavItemKey,
-    };
-  },
-});
+const getNavItemKey = (link: NavItem, index: number): string => {
+  return link.dropdown ? `dropdown-${index}` : link.href || `nav-${index}`;
+};
 </script>
 
 <style scoped>
@@ -112,8 +95,8 @@ export default defineComponent({
 }
 
 .dropdown-item:hover {
-  background-color: var(--dropdown-item-hover-bg);
-  color: var(--dropdown-item-hover-text);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .theme-toggle {
@@ -123,6 +106,6 @@ export default defineComponent({
 }
 
 .theme-toggle:hover {
-  background: var(--bg-muted);
+  background: var(--bg-secondary);
 }
 </style>

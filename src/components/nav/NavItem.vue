@@ -1,7 +1,7 @@
 <template>
   <li :class="itemClasses">
     <!-- Dropdown Menu -->
-    <DropdownItem v-if="link.dropdown" :link="link" :index="index" />
+    <DropdownItem v-if="link.dropdown" :index="index" :link="link"/>
 
     <!-- Internal Link -->
     <router-link
@@ -15,41 +15,25 @@
     </router-link>
 
     <!-- External Link -->
-    <ExternalLink v-else :link="link" />
+    <ExternalLink v-else :link="link"/>
   </li>
 </template>
 
-<script lang="ts">
-import { defineComponent, PropType, computed } from "vue";
-import { NavItem as NavItemType } from "@/data/navItems";
+<script lang="ts" setup>
+import {computed} from "vue";
+import type {NavItem as NavItemType} from "@/data/navItems";
 import DropdownItem from "./DropdownItem.vue";
 import ExternalLink from "./ExternalLink.vue";
 
-export default defineComponent({
-  name: "NavItem",
-  components: {
-    DropdownItem,
-    ExternalLink,
-  },
-  props: {
-    link: {
-      type: Object as PropType<NavItemType>,
-      required: true,
-    },
-    index: {
-      type: Number,
-      required: true,
-    },
-  },
-  setup(props) {
-    const itemClasses = computed(() => ({
-      "nav-item": true,
-      dropdown: props.link.dropdown,
-    }));
+interface Props {
+  link: NavItemType;
+  index: number;
+}
 
-    return {
-      itemClasses,
-    };
-  },
-});
+const props = defineProps<Props>();
+
+const itemClasses = computed(() => ({
+  "nav-item": true,
+  dropdown: props.link.dropdown,
+}));
 </script>
