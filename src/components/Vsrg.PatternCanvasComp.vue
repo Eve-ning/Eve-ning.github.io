@@ -6,7 +6,7 @@
     </div>
     <p v-for="tag in tagTitles" :key="tag" class="tag btn btn-secondary">{{ tag }}</p>
     <canvas
-        ref="pattern"
+        ref="canvasElement"
         :data-keys="keys"
         :data-lines="lines"
         :height="canvasHeight"
@@ -16,8 +16,9 @@
   </div>
 </template>
 
-<script lang="ts">
-import {defineComponent, PropType} from "vue";
+<script setup lang="ts">
+import { ref, computed, onMounted } from "vue";
+import { PropType } from "vue";
 import {PATTERN_META} from "@/data/vsrg.pattern";
 import {PatternContent} from "@/types/vsrg.pattern";
 
@@ -47,217 +48,209 @@ const COLORS = {
 
 type NoteType = ' ' | 'o' | 'R' | 'G' | 'B' | 'X' | '^' | '|';
 
-export default defineComponent({
-  name: "VSRGPatternCanvasComp",
-  props: {
-    width: {
-      type: Number,
-      default: 300,
-    },
-    pattern: {
-      type: Object as PropType<PatternContent>,
-      required: true,
-    },
-    ix: Number,
+// Props
+const props = defineProps({
+  width: {
+    type: Number,
+    default: 300,
   },
-  computed: {
-    canvasHeight(): number {
-      return this.width * CANVAS_HEIGHT_RATIO;
-    },
-    keys(): number {
-      return this.pattern.keys;
-    },
-    lines(): number {
-      return this.pattern.lines;
-    },
-    patternTags(): Array<string> {
-      return this.pattern.tags;
-    },
-    tagTitles(): Array<string> {
-      return this.patternTags.map(tag => PATTERN_META[tag].title);
-    }
+  pattern: {
+    type: Object as PropType<PatternContent>,
+    required: true,
   },
-  mounted() {
-    this.drawPattern();
-  },
-  methods: {
-    drawPattern(): void {
-      const canvas = this.$refs.pattern as HTMLCanvasElement;
-      if (!canvas) return;
+  ix: Number,
+});
 
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+// Template references
+const canvasElement = ref<HTMLCanvasElement>();
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+// Computed properties
+const canvasHeight = computed(() => props.width * CANVAS_HEIGHT_RATIO);
+const keys = computed(() => props.pattern.keys);
+const lines = computed(() => props.pattern.lines);
+const patternTags = computed(() => props.pattern.tags);
+const tagTitles = computed(() => patternTags.value.map(tag => PATTERN_META[tag].title));
 
-      const rows = this.pattern.data;
-      this.renderPattern(ctx, canvas, rows);
-    },
+// Methods
+const drawPattern = () => {
+  const canvas = canvasElement.value;
+  if (!canvas) return;
 
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
 
-    renderPattern(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, rows: string[]): void {
-      const canvasWidth = canvas.width;
-      const canvasHeight = canvas.height * CANVAS_DISPLAY_HEIGHT_RATIO;
-      const colWidth = canvasWidth / this.keys;
-      const rowHeight = canvasHeight / rows.length;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Set initial styles
-      ctx.fillStyle = COLORS.NOTE_DEFAULT;
-      ctx.strokeStyle = COLORS.NOTE_STROKE;
+  const rows = props.pattern.data;
+  renderPattern(ctx, canvas, rows);
+};
 
-      // Draw column separators first (so they appear behind everything else)
-      this.drawColumnSeparators(ctx, canvasHeight, colWidth);
+const renderPattern = (ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, rows: string[]) => {
+  const canvasWidth = canvas.width;
+  const canvasHeight = canvas.height * CANVAS_DISPLAY_HEIGHT_RATIO;
+  const colWidth = canvasWidth / keys.value;
+  const rowHeight = canvasHeight / rows.length;
 
-      rows.forEach((row, rowIndex) => {
-        this.drawGridLine(ctx, canvasWidth, rowHeight, rowIndex, rows.length);
-        this.drawRow(ctx, row, rowIndex, colWidth, rowHeight);
-      });
-    },
+  // Set initial styles
+  ctx.fillStyle = COLORS.NOTE_DEFAULT;
+  ctx.strokeStyle = COLORS.NOTE_STROKE;
 
-    drawColumnSeparators(
-        ctx: CanvasRenderingContext2D,
-        canvasHeight: number,
-        colWidth: number
-    ): void {
-      ctx.lineWidth = COLUMN_SEPARATOR_LINE_WIDTH;
-      ctx.strokeStyle = COLORS.COLUMN_SEPARATOR;
-      ctx.globalAlpha = COLUMN_SEPARATOR_OPACITY;
+  // Draw column separators first (so they appear behind everything else)
+  drawColumnSeparators(ctx, canvasHeight, colWidth);
 
-      // Draw vertical lines between columns
-      for (let i = 1; i < this.keys; i++) {
-        const x = i * colWidth;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvasHeight);
-        ctx.stroke();
-      }
+  rows.forEach((row, rowIndex) => {
+    drawGridLine(ctx, canvasWidth, rowHeight, rowIndex, rows.length);
+    drawRow(ctx, row, rowIndex, colWidth, rowHeight);
+  });
+};
 
-      ctx.globalAlpha = 1.0; // Reset alpha for other drawings
-    },
+const drawColumnSeparators = (
+    ctx: CanvasRenderingContext2D,
+    canvasHeight: number,
+    colWidth: number
+) => {
+  ctx.lineWidth = COLUMN_SEPARATOR_LINE_WIDTH;
+  ctx.strokeStyle = COLORS.COLUMN_SEPARATOR;
+  ctx.globalAlpha = COLUMN_SEPARATOR_OPACITY;
 
-    drawGridLine(
-        ctx: CanvasRenderingContext2D,
-        canvasWidth: number,
-        rowHeight: number,
-        rowIndex: number,
-        totalRows: number
-    ): void {
-      if (!this.lines || (totalRows - rowIndex - 1) % this.lines === 0) {
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.strokeStyle = COLORS.GRID_LINE;
-        const y = (rowIndex + 1) * rowHeight;
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvasWidth, y);
-        ctx.stroke();
-      }
-    },
-
-    drawRow(
-        ctx: CanvasRenderingContext2D,
-        row: string,
-        rowIndex: number,
-        colWidth: number,
-        rowHeight: number
-    ): void {
-      Array.from(row).forEach((col, colIndex) => {
-        ctx.lineWidth = 1;
-        ctx.fillStyle = colIndex % 2 === 0
-            ? COLORS.GRID_BACKGROUND_EVEN
-            : COLORS.GRID_BACKGROUND_ODD;
-
-        if (col !== " ") {
-          this.drawNote(ctx, col as NoteType, rowIndex, colIndex, colWidth, rowHeight);
-        }
-      });
-    },
-
-    drawNote(
-        ctx: CanvasRenderingContext2D,
-        noteType: NoteType,
-        rowIndex: number,
-        colIndex: number,
-        colWidth: number,
-        rowHeight: number
-    ): void {
-      ctx.beginPath();
-      ctx.strokeStyle = COLORS.NOTE_STROKE;
-
-      // Draw long note body
-      if (noteType === "|" || noteType === "^") {
-        this.drawLongNoteBody(ctx, rowIndex, colIndex, colWidth, rowHeight);
-      }
-
-      // Draw note head
-      if (this.isNoteHead(noteType)) {
-        this.drawNoteHead(ctx, noteType, rowIndex, colIndex, colWidth, rowHeight);
-      }
-    },
-
-    drawLongNoteBody(
-        ctx: CanvasRenderingContext2D,
-        rowIndex: number,
-        colIndex: number,
-        colWidth: number,
-        rowHeight: number
-    ): void {
-      const xOffset = colWidth * (1 - COLUMN_THICKNESS) / 2 + colWidth * (1 - LONG_NOTE_THICKNESS) / 2;
-      const x = colIndex * colWidth + xOffset;
-      const y = rowIndex * rowHeight;
-      const width = colWidth * COLUMN_THICKNESS * LONG_NOTE_THICKNESS;
-      const height = rowHeight;
-
-      ctx.fillRect(x, y, width, height);
-
-      // Draw long note borders
-      ctx.moveTo(x, y);
-      ctx.lineTo(x, y + height);
-      ctx.moveTo(x + width, y);
-      ctx.lineTo(x + width, y + height);
-      ctx.stroke();
-    },
-
-    drawNoteHead(
-        ctx: CanvasRenderingContext2D,
-        noteType: NoteType,
-        rowIndex: number,
-        colIndex: number,
-        colWidth: number,
-        rowHeight: number
-    ): void {
-      const x = colIndex * colWidth + colWidth * (1 - COLUMN_THICKNESS) / 2;
-      const y = (rowIndex + 1) * rowHeight;
-      const width = colWidth * COLUMN_THICKNESS;
-      const height = Math.min(-rowHeight * ROW_THICKNESS, -MIN_NOTE_HEIGHT);
-
-      // Apply color based on note type
-      const {fillStyle, strokeStyle} = this.getNoteColors(noteType);
-      ctx.fillStyle = fillStyle;
-      ctx.strokeStyle = strokeStyle;
-
-      ctx.fillRect(x, y, width, height);
-      ctx.strokeRect(x, y, width, height);
-    },
-
-    isNoteHead(noteType: NoteType): boolean {
-      return ["o", "R", "G", "B", "X", "^"].includes(noteType);
-    },
-
-    getNoteColors(noteType: NoteType): { fillStyle: string; strokeStyle: string } {
-      switch (noteType) {
-        case "R":
-          return {fillStyle: COLORS.NOTE_RED, strokeStyle: COLORS.NOTE_STROKE};
-        case "G":
-          return {fillStyle: COLORS.NOTE_GREEN, strokeStyle: COLORS.NOTE_STROKE};
-        case "B":
-          return {fillStyle: COLORS.NOTE_BLUE, strokeStyle: COLORS.NOTE_STROKE};
-        case "X":
-          return {fillStyle: COLORS.NOTE_EMPTY, strokeStyle: COLORS.GRID_LINE};
-        default:
-          return {fillStyle: COLORS.GRID_BACKGROUND_ODD, strokeStyle: COLORS.NOTE_STROKE};
-      }
-    }
+  // Draw vertical lines between columns
+  for (let i = 1; i < keys.value; i++) {
+    const x = i * colWidth;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, canvasHeight);
+    ctx.stroke();
   }
+
+  ctx.globalAlpha = 1.0; // Reset alpha for other drawings
+};
+
+const drawGridLine = (
+    ctx: CanvasRenderingContext2D,
+    canvasWidth: number,
+    rowHeight: number,
+    rowIndex: number,
+    totalRows: number
+) => {
+  if (!lines.value || (totalRows - rowIndex - 1) % lines.value === 0) {
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.strokeStyle = COLORS.GRID_LINE;
+    const y = (rowIndex + 1) * rowHeight;
+    ctx.moveTo(0, y);
+    ctx.lineTo(canvasWidth, y);
+    ctx.stroke();
+  }
+};
+
+const drawRow = (
+    ctx: CanvasRenderingContext2D,
+    row: string,
+    rowIndex: number,
+    colWidth: number,
+    rowHeight: number
+) => {
+  Array.from(row).forEach((col, colIndex) => {
+    ctx.lineWidth = 1;
+    ctx.fillStyle = colIndex % 2 === 0
+        ? COLORS.GRID_BACKGROUND_EVEN
+        : COLORS.GRID_BACKGROUND_ODD;
+
+    if (col !== " ") {
+      drawNote(ctx, col as NoteType, rowIndex, colIndex, colWidth, rowHeight);
+    }
+  });
+};
+
+const drawNote = (
+    ctx: CanvasRenderingContext2D,
+    noteType: NoteType,
+    rowIndex: number,
+    colIndex: number,
+    colWidth: number,
+    rowHeight: number
+) => {
+  ctx.beginPath();
+  ctx.strokeStyle = COLORS.NOTE_STROKE;
+
+  // Draw long note body
+  if (noteType === "|" || noteType === "^") {
+    drawLongNoteBody(ctx, rowIndex, colIndex, colWidth, rowHeight);
+  }
+
+  // Draw note head
+  if (isNoteHead(noteType)) {
+    drawNoteHead(ctx, noteType, rowIndex, colIndex, colWidth, rowHeight);
+  }
+};
+
+const drawLongNoteBody = (
+    ctx: CanvasRenderingContext2D,
+    rowIndex: number,
+    colIndex: number,
+    colWidth: number,
+    rowHeight: number
+) => {
+  const xOffset = colWidth * (1 - COLUMN_THICKNESS) / 2 + colWidth * (1 - LONG_NOTE_THICKNESS) / 2;
+  const x = colIndex * colWidth + xOffset;
+  const y = rowIndex * rowHeight;
+  const width = colWidth * COLUMN_THICKNESS * LONG_NOTE_THICKNESS;
+  const height = rowHeight;
+
+  ctx.fillRect(x, y, width, height);
+
+  // Draw long note borders
+  ctx.moveTo(x, y);
+  ctx.lineTo(x, y + height);
+  ctx.moveTo(x + width, y);
+  ctx.lineTo(x + width, y + height);
+  ctx.stroke();
+};
+
+const drawNoteHead = (
+    ctx: CanvasRenderingContext2D,
+    noteType: NoteType,
+    rowIndex: number,
+    colIndex: number,
+    colWidth: number,
+    rowHeight: number
+) => {
+  const x = colIndex * colWidth + colWidth * (1 - COLUMN_THICKNESS) / 2;
+  const y = (rowIndex + 1) * rowHeight;
+  const width = colWidth * COLUMN_THICKNESS;
+  const height = Math.min(-rowHeight * ROW_THICKNESS, -MIN_NOTE_HEIGHT);
+
+  // Apply color based on note type
+  const {fillStyle, strokeStyle} = getNoteColors(noteType);
+  ctx.fillStyle = fillStyle;
+  ctx.strokeStyle = strokeStyle;
+
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeRect(x, y, width, height);
+};
+
+const isNoteHead = (noteType: NoteType): boolean => {
+  return ["o", "R", "G", "B", "X", "^"].includes(noteType);
+};
+
+const getNoteColors = (noteType: NoteType): { fillStyle: string; strokeStyle: string } => {
+  switch (noteType) {
+    case "R":
+      return {fillStyle: COLORS.NOTE_RED, strokeStyle: COLORS.NOTE_STROKE};
+    case "G":
+      return {fillStyle: COLORS.NOTE_GREEN, strokeStyle: COLORS.NOTE_STROKE};
+    case "B":
+      return {fillStyle: COLORS.NOTE_BLUE, strokeStyle: COLORS.NOTE_STROKE};
+    case "X":
+      return {fillStyle: COLORS.NOTE_EMPTY, strokeStyle: COLORS.GRID_LINE};
+    default:
+      return {fillStyle: COLORS.GRID_BACKGROUND_ODD, strokeStyle: COLORS.NOTE_STROKE};
+  }
+};
+
+// Lifecycle
+onMounted(() => {
+  drawPattern();
 });
 </script>
 
