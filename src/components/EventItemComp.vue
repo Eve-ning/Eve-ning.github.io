@@ -133,7 +133,7 @@ const enrichedItems = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--link-primary);
+  color: var(--color-primary);
   font-weight: 500;
 }
 

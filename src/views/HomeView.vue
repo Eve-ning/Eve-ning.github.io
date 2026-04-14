@@ -90,6 +90,6 @@ const minorProjectsEvents = MINOR_PROJECTS;
 }
 
 .badge:hover {
-  background: var(--link-primary) !important;
+  background: var(--color-primary) !important;
 }
 </style>

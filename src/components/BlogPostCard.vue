@@ -140,7 +140,7 @@ const navigateToPost = () => router.push(`/blog/${props.post.id}`);
 }
 
 .post-link-icon {
-  color: var(--link-primary);
+  color: var(--color-primary);
   font-size: 1.5rem;
   text-decoration: none;
   display: flex;
@@ -152,7 +152,7 @@ const navigateToPost = () => router.push(`/blog/${props.post.id}`);
 .post-link-icon:hover {
   opacity: 1;
   transform: translateY(-2px);
-  color: var(--link-primary-hover);
+  color: var(--color-primary-hover);
 }
 
 .post-link-icon:active {

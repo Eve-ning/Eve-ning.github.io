@@ -8,17 +8,19 @@
         title="express"
     />
 
-    <div class="express-container container-fluid row g-3 g-md-4">
-      <div
-          v-for="(song, ix) of songs"
-          :key="song.title"
-          class="col-12 col-md-6"
-      >
-        <div :class="['song-preview-card', { 'song-preview-right': ix % 2 === 0 }]">
-          <span class="song-number">{{ ix + 1 }}</span>
-          <h2 class="song-title">{{ song.title }}</h2>
-          <h3 class="song-artist">{{ song.artist }}</h3>
-          <p class="song-version">{{ song.version }}</p>
+    <div class="container">
+      <div class="row g-3 g-md-4">
+        <div
+            v-for="(song, ix) of songs"
+            :key="song.title"
+            class="col-12 col-md-6"
+        >
+          <div :class="['song-preview-card', { 'song-preview-right': ix % 2 === 0 }]">
+            <span class="song-number">{{ ix + 1 }}</span>
+            <h2 class="song-title">{{ song.title }}</h2>
+            <h3 class="song-artist">{{ song.artist }}</h3>
+            <p class="song-version">{{ song.version }}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -32,21 +34,14 @@ const songs = EXPRESS_SONGS;
 </script>
 
 <style scoped>
-.express-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem 4rem;
-}
-
 .song-preview-card {
   padding: 2rem;
   background: var(--bg-card);
   border-radius: 12px;
   border: 1px solid var(--border-color);
-  border-bottom: 3px solid var(--link-primary);
+  border-bottom: 3px solid var(--color-primary);
   text-align: left;
   height: 100%;
-  transition: all 0.2s ease;
 }
 
 .song-preview-right {
@@ -54,7 +49,7 @@ const songs = EXPRESS_SONGS;
 }
 
 .song-preview-card:hover {
-  border-color: var(--link-primary);
+  border-color: var(--color-primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-card);
 }
@@ -62,25 +57,18 @@ const songs = EXPRESS_SONGS;
 .song-number {
   display: block;
   font-size: 1.5rem;
-  font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 0.75rem;
 }
 
 .song-title {
-  font-size: 2rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0 0 0.75rem 0;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
 }
 
 .song-artist {
   font-size: 1.25rem;
   color: var(--text-secondary);
-  margin: 0 0 0.5rem 0;
-  font-weight: 500;
 }
 
 .song-version {
@@ -88,40 +76,5 @@ const songs = EXPRESS_SONGS;
   font-style: italic;
   color: var(--text-secondary);
   margin: 0;
-}
-
-/* Mobile optimizations */
-@media (max-width: 767.98px) {
-  .express-container {
-    padding: 0 0.5rem 2rem;
-  }
-
-  .song-preview-card {
-    padding: 1.5rem;
-    text-align: left !important;
-  }
-
-  .song-preview-right {
-    text-align: left;
-  }
-
-  .song-title {
-    font-size: 1.5rem;
-  }
-
-  .song-artist {
-    font-size: 1.125rem;
-  }
-
-  .song-number {
-    font-size: 1.25rem;
-  }
-}
-
-/* Tablet adjustments */
-@media (min-width: 768px) and (max-width: 991.98px) {
-  .song-title {
-    font-size: 1.75rem;
-  }
 }
 </style>

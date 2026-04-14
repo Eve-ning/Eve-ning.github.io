@@ -1,5 +1,5 @@
 <template>
-  <div class="blog-post-view">
+  <div>
     <div v-if="loading" class="loading">
       <p>Loading...</p>
     </div>
@@ -85,9 +85,6 @@ watch(
 </script>
 
 <style scoped>
-.blog-post-view {
-  min-height: 60vh;
-}
 
 .loading,
 .error {
@@ -105,7 +102,7 @@ watch(
 .post-container {
   max-width: 900px;
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: 4rem 0;
 }
 
 .back-link {
@@ -114,7 +111,7 @@ watch(
   gap: 0.5rem;
   color: var(--text-secondary);
   text-decoration: none;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   transition: color 0.2s;
 }
 
@@ -123,7 +120,6 @@ watch(
 }
 
 .post-title {
-  font-size: 2.5rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 1rem;
@@ -139,7 +135,6 @@ watch(
 
 .post-date {
   color: var(--text-secondary);
-  font-size: 1rem;
 }
 
 .post-tags {
@@ -154,11 +149,5 @@ watch(
   border-radius: 12px;
   font-size: 0.875rem;
   color: var(--text-secondary);
-}
-
-@media (max-width: 768px) {
-  .post-title {
-    font-size: 2rem;
-  }
 }
 </style>

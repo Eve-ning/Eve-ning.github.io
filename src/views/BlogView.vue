@@ -1,14 +1,14 @@
 <template>
   <div>
     <HeroTextComp :taglines="['Technical writings, tutorials, and thoughts']" title="Blog"/>
-    <div class="container mx-auto py-5 px-4" style="max-width: 900px;">
-      <div v-if="loading" class="text-center py-5 text-muted">
+    <div class="container" style="max-width: 900px;">
+      <div v-if="loading" class="text-center text-muted">
         <p>Loading posts...</p>
       </div>
-      <div v-else-if="posts.length === 0" class="text-center py-5 text-muted">
+      <div v-else-if="posts.length === 0" class="text-center text-muted">
         <p>No blog posts yet. Check back soon!</p>
       </div>
-      <div v-else class="d-flex flex-column">
+      <div v-else>
         <BlogPostCard
             v-for="post in posts"
             :key="post.id"

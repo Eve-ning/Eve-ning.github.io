@@ -45,13 +45,13 @@
 }
 
 .markdown-content a {
-  color: var(--link-primary);
+  color: var(--color-primary);
   text-decoration: none;
 }
 
 .markdown-content a:hover {
   text-decoration: underline;
-  color: var(--link-primary-hover);
+  color: var(--color-primary-hover);
 }
 
 .markdown-content ul,
@@ -103,13 +103,13 @@
 
 .markdown-content .footnote-ref {
   text-decoration: none;
-  color: var(--link-primary);
+  color: var(--color-primary);
   font-weight: 500;
 }
 
 .markdown-content .footnote-ref:hover {
   text-decoration: underline;
-  color: var(--link-primary-hover);
+  color: var(--color-primary-hover);
 }
 
 .markdown-content .footnote-backref {

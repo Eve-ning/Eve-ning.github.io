@@ -30,6 +30,6 @@ const patterns = PATTERN_CONTENT;
 }
 
 .card:hover {
-  border-color: var(--link-primary) !important;
+  border-color: var(--color-primary) !important;
 }
 </style>
