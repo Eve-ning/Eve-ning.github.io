@@ -21,39 +21,35 @@
         </ul>
       </section>
 
-      <!-- Content Grid -->
-      <div class="row g-4 home-feeds">
-        <!-- Achievements -->
-        <div class="col-12 col-lg-7">
-          <EventFeedComp
-              :items="achievements"
-              icon="bi-trophy"
-              title="Achievements"
-          />
-        </div>
+      <main class="home-content">
+        <section aria-labelledby="timeline-heading" class="home-section timeline-section">
+          <div class="section-heading">
+            <h2 id="timeline-heading">Highlights</h2>
+          </div>
+          <EventItemComp :initial-limit="6" :items="timelineEvents" variant="timeline"/>
+        </section>
 
-        <!-- Updates -->
-        <div class="col-12 col-lg-5">
-          <EventFeedComp
-              :items="updates"
-              icon="bi-info-circle"
-              title="Updates"
-          />
-        </div>
+        <section aria-labelledby="featured-projects-heading" class="home-section projects-section">
+          <div class="section-heading">
+            <h2 id="featured-projects-heading">Major Projects</h2>
+          </div>
+          <EventItemComp :initial-limit="4" :items="majorProjectsEvents" variant="feature"/>
+        </section>
 
-        <div class="col-12 col-lg-7">
-          <EventFeedComp :items="majorProjectsEvents" icon="bi-briefcase" title="Major Projects"/>
-        </div>
-        <div class="col-12 col-lg-5">
-          <EventFeedComp :items="minorProjectsEvents" icon="bi-code-slash" title="Other Projects"/>
-        </div>
-      </div>
+        <section aria-labelledby="other-projects-heading" class="home-section other-projects-section">
+          <div class="section-heading">
+            <h2 id="other-projects-heading">Other Projects</h2>
+          </div>
+          <EventItemComp :initial-limit="6" :items="minorProjectsEvents" variant="compact"/>
+        </section>
+      </main>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import EventFeedComp from "@/components/EventFeedComp.vue";
+import {computed} from "vue";
+import EventItemComp from "@/components/EventItemComp.vue";
 import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/data/homeFeed";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
@@ -75,8 +71,16 @@ const profiles = [
   },
 ];
 
-const achievements = ACHIEVEMENTS;
-const updates = UPDATES;
+const timelineEvents = computed(() => [...ACHIEVEMENTS, ...UPDATES]
+    .map((item, index) => ({item, index}))
+    .sort((left, right) => {
+      if (!left.item.date && !right.item.date) return left.index - right.index;
+      if (!left.item.date) return 1;
+      if (!right.item.date) return -1;
+      return right.item.date.localeCompare(left.item.date) || left.index - right.index;
+    })
+    .map(({item}) => item));
+
 const majorProjectsEvents = MAJOR_PROJECTS;
 const minorProjectsEvents = MINOR_PROJECTS;
 </script>
@@ -153,8 +157,26 @@ const minorProjectsEvents = MINOR_PROJECTS;
   font-size: 0.75rem;
 }
 
-.home-feeds {
-  padding-bottom: 4rem;
+.home-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 5rem;
+}
+
+.home-section + .home-section {
+  margin-top: 3.5rem;
+}
+
+.section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
 }
 
 @media (max-width: 575px) {
@@ -177,8 +199,12 @@ const minorProjectsEvents = MINOR_PROJECTS;
     width: 100%;
   }
 
-  .home-feeds {
-    padding-bottom: 2.5rem;
+  .home-content {
+    padding-bottom: 3rem;
+  }
+
+  .home-section + .home-section {
+    margin-top: 3.25rem;
   }
 }
 </style>
