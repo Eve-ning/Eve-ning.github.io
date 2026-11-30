@@ -31,16 +31,19 @@ withDefaults(defineProps<Props>(), {
 <style scoped>
 .event-feed-section {
   background: var(--bg-card);
-  border-radius: 12px;
-  padding: 1.75rem;
+  border-radius: 1rem;
+  padding: 1.5rem;
   border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
 }
 
 .section-title {
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -48,17 +51,19 @@ withDefaults(defineProps<Props>(), {
 
 .section-title i {
   font-size: 1.125rem;
-  opacity: 0.6;
+  color: var(--color-primary);
 }
 
 .event-feed {
   max-height: 500px;
   overflow-y: auto;
-  padding-right: 0.5rem;
+  padding: 0.15rem 0.35rem 0.15rem 0;
+  scrollbar-color: var(--border-color) transparent;
+  scrollbar-width: thin;
 }
 
 .event-feed::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .event-feed::-webkit-scrollbar-track {
@@ -66,13 +71,13 @@ withDefaults(defineProps<Props>(), {
 }
 
 .event-feed::-webkit-scrollbar-thumb {
-  background: var(--bg-secondary);
+  background: var(--border-color);
   border-radius: 10px;
 }
 
 @media (max-width: 768px) {
   .event-feed-section {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 }
 </style>

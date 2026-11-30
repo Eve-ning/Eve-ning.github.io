@@ -1,23 +1,28 @@
 <template>
-  <div>
-    <div class="container">
-      <HeroTextComp title="Good Evening"/>
-      <!-- Hero/Intro Section -->
-      <div class="my-5 py-5 d-flex justify-content-center gap-2">
-        <p class="fs-6 fw-semibold">I'm a</p>
-        <div class="d-flex flex-column gap-2">
-          <div v-for="profile in profiles" :key="profile.url" class="d-flex align-items-center gap-2">
-            <a :href="profile.url" class="badge rounded-pill bg-secondary" target="_blank">
-              <i :class="`bi ${profile.icon}`"></i>
-              <i class="bi bi-arrow-right ms-1"></i>
+  <div class="home-page">
+    <div class="container home-container">
+      <HeroTextComp :taglines="['Projects, writing, and creative work']" title="Good Evening"/>
+      <section aria-label="About me" class="home-intro">
+        <p class="intro-label">About</p>
+        <ul class="profile-list">
+          <li v-for="profile in profiles" :key="profile.url">
+            <a
+                :aria-label="`Visit my ${profile.label} profile`"
+                :href="profile.url"
+                class="profile-link"
+                rel="noopener noreferrer"
+                target="_blank"
+            >
+              <i :class="`bi ${profile.icon}`" aria-hidden="true"></i>
+              <span>{{ profile.label }}</span>
+              <i aria-hidden="true" class="bi bi-arrow-up-right profile-arrow"></i>
             </a>
-            <span>{{ profile.label }}</span>
-          </div>
-        </div>
-      </div>
+          </li>
+        </ul>
+      </section>
 
       <!-- Content Grid -->
-      <div class="row g-4">
+      <div class="row g-4 home-feeds">
         <!-- Achievements -->
         <div class="col-12 col-lg-7">
           <EventFeedComp
@@ -83,13 +88,112 @@ const minorProjectsEvents = MINOR_PROJECTS;
 </script>
 
 <style scoped>
-.badge {
-  color: var(--text-primary);
-  background: var(--bg-secondary) !important;
-  transition: all 0.2s ease;
+.home-container {
+  max-width: 1160px;
 }
 
-.badge:hover {
-  background: var(--color-primary) !important;
+.home-page :deep(.hero-text) {
+  margin-bottom: 1.5rem;
+  padding-top: 3.25rem;
+}
+
+.home-page :deep(.hero-title) {
+  margin-bottom: 0.75rem;
+}
+
+.home-page :deep(.hero-tagline) {
+  font-style: normal;
+}
+
+.home-intro {
+  margin: 0 auto 3.5rem;
+  max-width: 820px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.intro-label {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.profile-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  background: var(--bg-card);
+  color: var(--color-primary);
+}
+
+.profile-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.profile-arrow {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.home-feeds {
+  padding-bottom: 4rem;
+}
+
+@media (max-width: 575px) {
+  .home-page :deep(.hero-text) {
+    padding-top: 2.5rem;
+  }
+
+  .home-intro {
+    margin-bottom: 2.5rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .profile-list {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .profile-link {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .home-feeds {
+    padding-bottom: 2.5rem;
+  }
 }
 </style>

@@ -68,26 +68,31 @@ const enrichedItems = computed(() => {
 .card-list {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.55rem;
 }
 
 .card-item {
   display: flex;
-  gap: 1rem;
-  padding: 1rem;
+  gap: 0.9rem;
+  padding: 0.95rem;
   background: var(--bg-secondary);
-  border-radius: 8px;
+  border-radius: 0.75rem;
   text-decoration: none;
   color: inherit;
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .card-item[href]:hover {
   background: var(--bg-card);
-  border-color: var(--border-color);
+  border-color: var(--color-primary);
   transform: translateY(-1px);
-  cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+
+.card-item[href]:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .card-icon {
@@ -98,7 +103,7 @@ const enrichedItems = computed(() => {
   align-items: center;
   justify-content: center;
   background: var(--bg-card);
-  border-radius: 8px;
+  border-radius: 0.65rem;
   font-size: 1.25rem;
   border: 1px solid var(--border-color);
   transition: all 0.2s ease;
@@ -113,7 +118,7 @@ const enrichedItems = computed(() => {
 }
 
 .card-title {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.3;
@@ -121,20 +126,38 @@ const enrichedItems = computed(() => {
 
 .card-description {
   color: var(--text-secondary);
-  margin: 0.25rem 0;
-  line-height: 1.4;
+  margin: 0.4rem 0 0;
+  line-height: 1.55;
 }
 
 .card-link, .card-date {
   font-size: 0.8125rem;
 }
 
+.card-date {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+}
+
+.card-date i {
+  margin-right: 0.2rem;
+}
+
 .card-link {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  margin-top: 0.55rem;
   color: var(--color-primary);
   font-weight: 500;
+}
+
+.card-link i {
+  transition: transform 0.2s ease;
+}
+
+.card-item[href]:hover .card-link i {
+  transform: translateX(3px);
 }
 
 /* Responsive adjustments */
