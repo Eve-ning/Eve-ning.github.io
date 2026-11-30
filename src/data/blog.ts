@@ -85,7 +85,7 @@ export const loadBlogPostsMetadata = async (): Promise<BlogPost[]> => {
     if (cachedPostList) return cachedPostList;
     if (pendingPostList) return pendingPostList;
 
-    pendingPostList = fetch(`${import.meta.env.BASE_URL}blog/index.json`)
+    pendingPostList = fetch(`${import.meta.env.BASE_URL}blog-index.json`)
         .then(async response => {
             if (!response.ok) {
                 throw new Error(`Failed to load blog index (${response.status} ${response.statusText}).`);

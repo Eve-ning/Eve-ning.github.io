@@ -1,4 +1,4 @@
-import {readdir, readFile, stat, writeFile} from "node:fs/promises";
+import {readdir, readFile, stat, unlink, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import * as yaml from "js-yaml";
@@ -8,7 +8,8 @@ const blogDirectory = path.join(root, "public", "blog");
 const galleryDirectory = path.join(root, "src", "assets", "gallery");
 const galleryManifestPath = path.join(root, "src", "content", "gallery.json");
 const homeFeedDirectory = path.join(root, "src", "content", "home-feed");
-const blogIndexPath = path.join(blogDirectory, "index.json");
+const blogIndexPath = path.join(root, "public", "blog-index.json");
+const legacyBlogIndexPath = path.join(blogDirectory, "index.json");
 const validCategories = new Set([
     "general",
     "vsrg",
@@ -288,6 +289,11 @@ if (errors.length) {
 } else if (process.argv.includes("--check")) {
     console.log(`Content is valid: ${posts.length} blog posts, gallery entries, and ${homeFeedEntries} home feed entries are ready.`);
 } else {
+    try {
+        await unlink(legacyBlogIndexPath);
+    } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+    }
     await writeFile(blogIndexPath, `${JSON.stringify(posts, null, 2)}\n`, "utf8");
     console.log(`Prepared metadata for ${posts.length} blog posts and validated ${homeFeedEntries} home feed entries.`);
 }
