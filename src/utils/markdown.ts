@@ -130,3 +130,52 @@ export const createMarkdownRenderer = (): ReturnType<typeof MarkdownIt> => {
 
 /** Singleton markdown renderer instance */
 export const md = createMarkdownRenderer();
+
+export interface MarkdownHeading {
+    id: string;
+    text: string;
+    level: number;
+}
+
+export const renderMarkdownWithHeadings = (source: string): {
+    html: string;
+    headings: MarkdownHeading[];
+} => {
+    const tokens = md.parse(source, {});
+    const headings: MarkdownHeading[] = [];
+    const slugCounts = new Map<string, number>();
+
+    tokens.forEach((token, index) => {
+        if (token.type !== "heading_open") return;
+
+        const inline = tokens[index + 1];
+        if (inline?.type !== "inline") return;
+
+        const text = inline.children
+            ?.filter(child => ["text", "code_inline", "image"].includes(child.type))
+            .map(child => child.content)
+            .join("")
+            .trim() || inline.content.trim();
+        const baseId = text
+            .normalize("NFKD")
+            .replace(/\p{M}/gu, "")
+            .toLowerCase()
+            .replace(/[^\p{L}\p{N}]+/gu, "-")
+            .replace(/^-|-$/g, "") || "section";
+        const occurrence = slugCounts.get(baseId) ?? 0;
+        slugCounts.set(baseId, occurrence + 1);
+
+        const id = occurrence === 0 ? baseId : `${baseId}-${occurrence + 1}`;
+        token.attrSet("id", id);
+        headings.push({
+            id,
+            text,
+            level: Number(token.tag.slice(1)),
+        });
+    });
+
+    return {
+        html: md.renderer.render(tokens, md.options, {}),
+        headings,
+    };
+};

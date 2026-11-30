@@ -29,6 +29,15 @@
   line-height: 1.3;
 }
 
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  scroll-margin-top: 1.5rem;
+}
+
 .markdown-content p {
   margin-bottom: 1.35rem;
 }
