@@ -172,11 +172,48 @@ const minorProjectsEvents = MINOR_PROJECTS;
 }
 
 .section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin: 0;
   color: var(--text-primary);
   font-size: clamp(1.65rem, 3vw, 2rem);
   font-weight: 650;
   letter-spacing: -0.035em;
+}
+
+.section-heading h2::before {
+  background: transparent;
+  color: var(--color-primary);
+  content: "✦";
+  font-size: 0.72em;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-heading h2::before {
+    animation: heading-star-twinkle 7s ease-in-out infinite;
+  }
+
+  .home-section:nth-child(2) .section-heading h2::before {
+    animation-delay: -2.3s;
+  }
+
+  .home-section:nth-child(3) .section-heading h2::before {
+    animation-delay: -4.6s;
+  }
+
+  @keyframes heading-star-twinkle {
+    0%, 100% {
+      opacity: 0.68;
+      transform: scale(0.94);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
 }
 
 @media (max-width: 575px) {

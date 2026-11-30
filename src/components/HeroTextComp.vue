@@ -58,11 +58,12 @@ withDefaults(defineProps<Props>(), {
   top: 50%;
   left: 50%;
   padding: 0 0.45rem;
-  background: var(--bg-page);
+  background: transparent;
   color: var(--color-primary);
   content: "✦";
   font-size: 0.8rem;
   line-height: 1;
+  text-shadow: 0 0 4px var(--bg-page), 0 0 4px var(--bg-page);
   transform: translate(-50%, -50%);
 }
 
@@ -72,7 +73,15 @@ withDefaults(defineProps<Props>(), {
   font-weight: 700;
   margin: 0 0 0.85rem;
   padding-bottom: 0.08em;
-  background: linear-gradient(105deg, var(--color-primary), var(--color-signature-deep));
+  background: linear-gradient(
+    105deg,
+    var(--color-primary),
+    color-mix(in srgb, var(--color-primary) 35%, var(--color-signature-deep)),
+    var(--color-signature-deep),
+    color-mix(in srgb, var(--color-primary) 35%, var(--color-signature-deep)),
+    var(--color-primary)
+  );
+  background-size: 250% 100%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.02em;
@@ -107,6 +116,14 @@ withDefaults(defineProps<Props>(), {
     animation: star-glimmer 4s ease-in-out infinite alternate;
   }
 
+  .hero-divider::after {
+    animation: star-turn 8s ease-in-out infinite;
+  }
+
+  .hero-title {
+    animation: gradient-drift 18s ease-in-out infinite alternate;
+  }
+
   @keyframes star-glimmer {
     from {
       filter: drop-shadow(0 0 1px color-mix(in srgb, var(--color-primary) 25%, transparent));
@@ -116,6 +133,28 @@ withDefaults(defineProps<Props>(), {
     to {
       filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-primary) 55%, transparent));
       opacity: 1;
+    }
+  }
+
+  @keyframes star-turn {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(0.96);
+      opacity: 0.8;
+    }
+
+    50% {
+      transform: translate(-50%, -50%) scale(1.08);
+      opacity: 1;
+    }
+  }
+
+  @keyframes gradient-drift {
+    from {
+      background-position: 0% 50%;
+    }
+
+    to {
+      background-position: 100% 50%;
     }
   }
 }
