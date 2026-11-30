@@ -28,7 +28,6 @@
           <EventFeedComp
               :items="achievements"
               icon="bi-trophy"
-              key-prefix="achievement-"
               title="Achievements"
           />
         </div>
@@ -38,18 +37,15 @@
           <EventFeedComp
               :items="updates"
               icon="bi-info-circle"
-              key-prefix="update-"
               title="Updates"
           />
         </div>
 
         <div class="col-12 col-lg-7">
-          <EventFeedComp :items="majorProjectsEvents" icon="bi-briefcase" key-prefix="major-project-"
-                         title="Major Projects"/>
+          <EventFeedComp :items="majorProjectsEvents" icon="bi-briefcase" title="Major Projects"/>
         </div>
         <div class="col-12 col-lg-5">
-          <EventFeedComp :items="minorProjectsEvents" icon="bi-code-slash" key-prefix="minor-project-"
-                         title="Other Projects"/>
+          <EventFeedComp :items="minorProjectsEvents" icon="bi-code-slash" title="Other Projects"/>
         </div>
       </div>
     </div>
@@ -58,9 +54,7 @@
 
 <script lang="ts" setup>
 import EventFeedComp from "@/components/EventFeedComp.vue";
-import {ACHIEVEMENTS} from "@/data/achievements";
-import {UPDATES} from "@/data/updates";
-import {MAJOR_PROJECTS, MINOR_PROJECTS} from "@/data/projects";
+import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/data/homeFeed";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
 const profiles = [

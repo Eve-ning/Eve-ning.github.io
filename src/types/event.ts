@@ -8,10 +8,11 @@ export enum EventCategory {
 }
 
 export interface EventItem {
+    id: string;
     icon?: string; // Optional: will be derived from category if not provided
     iconColor?: string; // Optional: will be derived from category if not provided
     title: string;
-    description?: string;
+    descriptionHtml?: string;
     link?: string;
     linkText?: string;
     date?: string;
@@ -56,4 +57,3 @@ export const CATEGORY_CONFIGS: Record<EventCategory, CategoryConfig> = {
         color: '#ffc107'
     }
 };
-

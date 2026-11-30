@@ -1,42 +1,37 @@
 <template>
   <div v-if="items.length > 0" class="card-list">
-    <component
-        :is="item.link ? 'a' : 'div'"
-        v-for="(item, index) in enrichedItems"
-        :key="keyPrefix + index"
-        :class="['card-item', itemClass]"
-        :href="item.link"
-        :rel="item.link?.startsWith('http') ? 'noopener noreferrer' : undefined"
-        :target="item.link?.startsWith('http') ? '_blank' : undefined"
+    <div
+        v-for="item in enrichedItems"
+        :key="item.id"
+        :class="['card-item', itemClass, {'card-item-link': item.link}]"
     >
-      <!-- Icon -->
       <div :class="item.iconColor" class="card-icon">
         <i :class="item.icon" class="bi"></i>
       </div>
       <div class="card-content">
-        <!-- Title -->
         <div class="card-header">
-          <span class="card-title" v-html="item.title"></span>
+          <span class="card-title">{{ item.title }}</span>
         </div>
 
-        <!-- Only show the date if it's provided -->
         <div v-if="item.date" class="card-date">
           <i class="bi bi-calendar-event"></i>
-          {{ item.date }}
+          {{ formatDate(item.date) }}
         </div>
 
-        <!-- Only show the description if it's provided -->
-        <div v-if="item.description" class="card-description" v-html="item.description"></div>
+        <div v-if="item.descriptionHtml" class="card-description" v-html="item.descriptionHtml"></div>
 
-        <!-- Only show the link if it's provided -->
-        <div v-if="item.link" class="card-link">
-          <slot :index="index" :item="item" name="meta">
-            {{ item.linkText || "Learn more" }}
-          </slot>
+        <a
+            v-if="item.link"
+            :href="item.link"
+            :rel="item.link.startsWith('http') ? 'noopener noreferrer' : undefined"
+            :target="item.link.startsWith('http') ? '_blank' : undefined"
+            class="card-link"
+        >
+          {{ item.linkText || "Learn more" }}
           <i class="bi bi-arrow-right"></i>
-        </div>
+        </a>
       </div>
-    </component>
+    </div>
   </div>
 </template>
 
@@ -44,16 +39,21 @@
 import {computed} from "vue";
 import {CATEGORY_CONFIGS, type EventItem} from "@/types/event";
 
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+  year: "numeric",
+});
+
+const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:00:00Z`));
+
 interface Props {
   items: EventItem[];
-  keyPrefix?: string;
   itemClass?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  keyPrefix: "card-",
-  itemClass: "",
-});
+const props = withDefaults(defineProps<Props>(), {itemClass: ""});
 
 const enrichedItems = computed(() => {
   return props.items.map(item => ({
@@ -83,14 +83,14 @@ const enrichedItems = computed(() => {
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.card-item[href]:hover {
+.card-item-link:hover {
   background: var(--bg-card);
   border-color: var(--color-primary);
   transform: translateY(-1px);
   box-shadow: var(--shadow-card);
 }
 
-.card-item[href]:focus-visible {
+.card-link:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -109,7 +109,7 @@ const enrichedItems = computed(() => {
   transition: all 0.2s ease;
 }
 
-.card-item[href]:hover .card-icon {
+.card-item-link:hover .card-icon {
   transform: scale(1.05);
 }
 
@@ -128,6 +128,14 @@ const enrichedItems = computed(() => {
   color: var(--text-secondary);
   margin: 0.4rem 0 0;
   line-height: 1.55;
+}
+
+.card-description :deep(p) {
+  margin: 0 0 0.65rem;
+}
+
+.card-description :deep(p:last-child) {
+  margin-bottom: 0;
 }
 
 .card-link, .card-date {
@@ -150,13 +158,14 @@ const enrichedItems = computed(() => {
   margin-top: 0.55rem;
   color: var(--color-primary);
   font-weight: 500;
+  text-decoration: none;
 }
 
 .card-link i {
   transition: transform 0.2s ease;
 }
 
-.card-item[href]:hover .card-link i {
+.card-item-link:hover .card-link i {
   transform: translateX(3px);
 }
 

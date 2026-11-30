@@ -5,7 +5,7 @@
       {{ title }}
     </h2>
     <div class="event-feed">
-      <EventItemComp :items="items" :key-prefix="keyPrefix"/>
+      <EventItemComp :items="items"/>
     </div>
   </section>
 </template>
@@ -16,13 +16,11 @@ import type {EventItem} from "@/types/event";
 
 interface Props {
   items: EventItem[];
-  keyPrefix?: string;
   title?: string;
   icon?: string;
 }
 
 withDefaults(defineProps<Props>(), {
-  keyPrefix: "event-",
   title: "",
   icon: "",
 });

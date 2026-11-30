@@ -53,6 +53,30 @@ npm run content:check
 
 The content check reports missing files, unlisted images, duplicate entries, and missing descriptions. Image ordering in the JSON file is the display order.
 
+### Home feed
+
+Each Home feed entry is its own Markdown file under `src/content/home-feed/achievements`, `updates`, or `projects` (`major` and `other`). For example:
+
+```md
+---
+id: reamber
+title: re:amber
+category: project
+link: https://github.com/Eve-ning/reamber
+linkText: View Project
+---
+
+An osu! SV/BPM mapping tool that evolved from a CLI into a GUI tool.
+
+I recreated it using the more flexible Qt framework.
+```
+
+Add the file to the matching folder. Achievements and project filenames start with a two-digit number to control their display order; use the next number when adding an entry. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects.
+
+Write descriptions as ordinary Markdown after the closing frontmatter delimiter. The content check validates each file's frontmatter, IDs, categories, links, dates, folder, and filename before the site is built.
+
+Run `npm run content:check` to validate all local content. The same check runs before the build and type-check.
+
 ## IntelliJ IDEA
 
 Open the repository as a project and select one of the shared configurations in the Run menu: **Dev Server**, **Production Build**, **Lint**, or **Type Check**. These configurations use the npm scripts in `package.json`; make sure IntelliJ has a Node.js interpreter configured for the project.

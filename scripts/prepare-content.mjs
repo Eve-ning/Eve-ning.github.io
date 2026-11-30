@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const blogDirectory = path.join(root, "public", "blog");
 const galleryDirectory = path.join(root, "src", "assets", "gallery");
 const galleryManifestPath = path.join(root, "src", "content", "gallery.json");
+const homeFeedDirectory = path.join(root, "src", "content", "home-feed");
 const blogIndexPath = path.join(blogDirectory, "index.json");
 const validCategories = new Set([
     "general",
@@ -148,16 +149,145 @@ const validateGallery = async () => {
     }
 };
 
+const validateHomeFeed = async () => {
+    const files = [];
+    const visitDirectory = async directory => {
+        let entries;
+        try {
+            entries = await readdir(directory, {withFileTypes: true});
+        } catch (error) {
+            errors.push(`Home feed directory could not be read: ${error.message}.`);
+            return;
+        }
+
+        for (const entry of entries) {
+            const filename = path.join(directory, entry.name);
+            if (entry.isDirectory()) {
+                await visitDirectory(filename);
+            } else if (entry.isFile()) {
+                if (path.extname(entry.name).toLowerCase() !== ".md") {
+                    errors.push(`${path.relative(root, filename)}: home feed entries must be Markdown files.`);
+                } else {
+                    files.push(filename);
+                }
+            }
+        }
+    };
+    await visitDirectory(homeFeedDirectory);
+
+    const ids = new Set();
+    for (const filename of files.sort()) {
+        const relative = path.relative(homeFeedDirectory, filename).split(path.sep);
+        const relativeLabel = path.relative(root, filename);
+        let group;
+        if (relative.length === 2 && relative[0] === "achievements") {
+            group = "achievements";
+            if (!/^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(relative[1])) {
+                errors.push(`${relativeLabel}: achievement filenames must use a two-digit order prefix and kebab-case name.`);
+            }
+        } else if (relative.length === 2 && relative[0] === "updates") {
+            group = "updates";
+        } else if (relative.length === 3 && relative[0] === "projects" && ["major", "other"].includes(relative[1])) {
+            group = relative[1] === "major" ? "majorProjects" : "otherProjects";
+            if (!/^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(relative[2])) {
+                errors.push(`${relativeLabel}: project filenames must use a two-digit order prefix and kebab-case name.`);
+            }
+        } else {
+            errors.push(`${relativeLabel}: place entries in achievements, updates, projects/major, or projects/other.`);
+            continue;
+        }
+
+        const markdown = await readFile(filename, "utf8");
+        const match = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+        if (!match) {
+            errors.push(`${relativeLabel}: missing YAML frontmatter.`);
+            continue;
+        }
+
+        let metadata;
+        try {
+            metadata = yaml.load(match[1]);
+        } catch (error) {
+            errors.push(`${relativeLabel}: invalid YAML frontmatter (${error.message}).`);
+            continue;
+        }
+
+        if (!isRecord(metadata)) {
+            errors.push(`${relativeLabel}: frontmatter must be a YAML object.`);
+            continue;
+        }
+
+        const id = typeof metadata.id === "string" ? metadata.id.trim() : "";
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+            errors.push(`${relativeLabel}: add a kebab-case "id".`);
+        } else if (ids.has(id)) {
+            errors.push(`${relativeLabel}: duplicate home feed id "${id}".`);
+        } else {
+            ids.add(id);
+        }
+
+        if (typeof metadata.title !== "string" || !metadata.title.trim()) {
+            errors.push(`${relativeLabel}: add a non-empty "title".`);
+        }
+
+        if (!validCategories.has(metadata.category)) {
+            errors.push(`${relativeLabel}: unknown category "${metadata.category}".`);
+        } else if (group.startsWith("major") || group === "otherProjects") {
+            if (metadata.category !== "project") {
+                errors.push(`${relativeLabel}: project entries must use the "project" category.`);
+            }
+        }
+
+        let date = metadata.date;
+        if (date instanceof Date && !Number.isNaN(date.getTime())) {
+            date = date.toISOString().slice(0, 10);
+        }
+        if (date !== undefined) {
+            const validDate = typeof date === "string"
+                && /^\d{4}-\d{2}-\d{2}$/.test(date)
+                && !Number.isNaN(Date.parse(`${date}T00:00:00Z`))
+                && new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date;
+            if (!validDate) {
+                errors.push(`${relativeLabel}: date must be a real YYYY-MM-DD date.`);
+            }
+        } else if (group === "updates") {
+            errors.push(`${relativeLabel}: updates need a date so they can be ordered newest first.`);
+        }
+
+        for (const key of ["link", "linkText"]) {
+            if (metadata[key] !== undefined && (typeof metadata[key] !== "string" || !metadata[key].trim())) {
+                errors.push(`${relativeLabel}: "${key}" must be a non-empty string.`);
+            }
+        }
+
+        if (metadata.link !== undefined && typeof metadata.link === "string") {
+            const validLocalLink = metadata.link.startsWith("/") && !metadata.link.startsWith("//");
+            let validExternalLink = false;
+            try {
+                validExternalLink = ["http:", "https:"].includes(new URL(metadata.link).protocol);
+            } catch {
+                validExternalLink = false;
+            }
+            if (!validLocalLink && !validExternalLink) {
+                errors.push(`${relativeLabel}: link must be a local path or an HTTP(S) URL.`);
+            }
+        }
+    }
+
+    return files.length;
+};
+
 const posts = await readBlogPosts();
 await validateGallery();
+const homeFeedEntries = await validateHomeFeed();
 
 if (errors.length) {
     console.error("Content validation failed:");
     errors.forEach(error => console.error(`- ${error}`));
     process.exitCode = 1;
 } else if (process.argv.includes("--check")) {
-    console.log(`Content is valid: ${posts.length} blog posts and gallery entries are ready.`);
+    console.log(`Content is valid: ${posts.length} blog posts, gallery entries, and ${homeFeedEntries} home feed entries are ready.`);
 } else {
     await writeFile(blogIndexPath, `${JSON.stringify(posts, null, 2)}\n`, "utf8");
-    console.log(`Prepared metadata for ${posts.length} blog posts.`);
+    console.log(`Prepared metadata for ${posts.length} blog posts and validated ${homeFeedEntries} home feed entries.`);
 }
