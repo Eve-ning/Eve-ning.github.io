@@ -4,11 +4,11 @@ import 'highlight.js/styles/github.css';
 import 'katex/dist/katex.min.css';
 import markdownItKatex from '@vscode/markdown-it-katex';
 import markdownItFootnote from 'markdown-it-footnote';
-const initializeMermaid = (mermaid: typeof import("mermaid").default): void => {
+const initializeMermaid = (mermaid: typeof import("mermaid").default, isDark: boolean): void => {
     mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
-        theme: 'default',
+        theme: isDark ? 'dark' : 'default',
         gantt: {useWidth: 900},
         sequence: {useWidth: 900},
         flowchart: {useWidth: 900, layout: 'dagre'},
@@ -21,34 +21,56 @@ const initializeMermaid = (mermaid: typeof import("mermaid").default): void => {
         themeVariables: {
             fontSize: '16px',
             fontFamily: '"Segoe UI", serif',
-            primaryColor: '#ffffff',
-            primaryBorderColor: '#d6d6d6',
-            lineColor: '#d6d6d6',
-            secondBkgColor: '#f5f5f7',
-            tertiaryColor: '#fafafa',
-            notebkgColor: '#f5f5f7',
-            noteBorderColor: '#d6d6d6',
-            textColor: '#2c3e50',
         },
     });
 };
 
-const renderMermaid = async (id: string, source: string): Promise<void> => {
+const mermaidSources = new WeakMap<HTMLElement, string>();
+let mermaidRenderQueue = Promise.resolve();
+let mermaidThemeObserver: MutationObserver | undefined;
+
+const queueMermaidRender = (element: HTMLElement, source: string): void => {
+    mermaidRenderQueue = mermaidRenderQueue.then(async () => {
+        if (!element.isConnected) return;
+
+        try {
+            const {default: mermaid} = await import("mermaid");
+            const isDark = document.documentElement.classList.contains("dark");
+            initializeMermaid(mermaid, isDark);
+            const result = await mermaid.render(`svg-${element.id}`, source);
+            if (element.isConnected) element.innerHTML = result.svg;
+        } catch (error) {
+            console.error("Mermaid error:", error);
+            const message = document.createElement("pre");
+            message.className = "mermaid-error";
+            message.textContent = `Mermaid error: ${error instanceof Error ? error.message : String(error)}`;
+            if (element.isConnected) element.replaceChildren(message);
+        }
+    });
+};
+
+const observeMermaidTheme = (): void => {
+    if (mermaidThemeObserver) return;
+
+    mermaidThemeObserver = new MutationObserver(() => {
+        document.querySelectorAll<HTMLElement>(".mermaid").forEach(element => {
+            const source = mermaidSources.get(element);
+            if (source) queueMermaidRender(element, source);
+        });
+    });
+    mermaidThemeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+    });
+};
+
+const renderMermaid = (id: string, source: string): void => {
     const element = document.getElementById(id);
     if (!element) return;
 
-    try {
-        const {default: mermaid} = await import("mermaid");
-        initializeMermaid(mermaid);
-        const result = await mermaid.render(`svg-${id}`, source);
-        element.innerHTML = result.svg;
-    } catch (error) {
-        console.error("Mermaid error:", error);
-        const message = document.createElement("pre");
-        message.className = "mermaid-error";
-        message.textContent = `Mermaid error: ${error instanceof Error ? error.message : String(error)}`;
-        element.replaceChildren(message);
-    }
+    mermaidSources.set(element, source);
+    observeMermaidTheme();
+    queueMermaidRender(element, source);
 };
 
 const renderChart = async (id: string, source: string): Promise<void> => {
