@@ -72,7 +72,7 @@ watch(() => [props.width, props.pattern] as const, draw, {flush: "post"});
 
 .pattern-number {
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
@@ -91,12 +91,12 @@ watch(() => [props.width, props.pattern] as const, draw, {flush: "post"});
 }
 
 .pattern-tag {
-  padding: 0.2rem 0.55rem;
+  padding: 0.25rem 0.65rem;
   border: 1px solid var(--border-color);
   border-radius: 999px;
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   line-height: 1.2;
 }
 
