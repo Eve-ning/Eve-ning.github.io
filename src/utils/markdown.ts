@@ -5,6 +5,10 @@ import 'katex/dist/katex.min.css';
 import markdownItKatex from '@vscode/markdown-it-katex';
 import markdownItFootnote from 'markdown-it-footnote';
 const initializeMermaid = (mermaid: typeof import("mermaid").default, isDark: boolean): void => {
+    const rootStyles = getComputedStyle(document.documentElement);
+    const textColor = rootStyles.getPropertyValue("--text-primary").trim();
+    const accentColor = rootStyles.getPropertyValue("--color-primary").trim();
+
     mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
@@ -21,6 +25,9 @@ const initializeMermaid = (mermaid: typeof import("mermaid").default, isDark: bo
         themeVariables: {
             fontSize: '16px',
             fontFamily: '"Segoe UI", serif',
+            taskTextDarkColor: textColor,
+            taskTextOutsideColor: textColor,
+            taskTextClickableColor: accentColor,
         },
     });
 };
