@@ -12,11 +12,13 @@
       </div>
       <div v-else>
         <p class="post-count">{{ posts.length }} articles</p>
-        <BlogPostCard
-            v-for="post in posts"
-            :key="post.id"
-            :post="post"
-        />
+        <div class="post-list">
+          <BlogPostCard
+              v-for="post in posts"
+              :key="post.id"
+              :post="post"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -57,12 +59,17 @@ onMounted(async () => {
 }
 
 .post-count {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
   color: var(--text-secondary);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-align: right;
+}
+
+.post-list {
+  display: grid;
+  gap: 1.25rem;
 }
 
 .blog-state {
