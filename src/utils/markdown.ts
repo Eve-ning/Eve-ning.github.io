@@ -51,6 +51,30 @@ const renderMermaid = async (id: string, source: string): Promise<void> => {
     }
 };
 
+const renderChart = async (id: string, source: string): Promise<void> => {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    try {
+        const {Chart} = await import("chart.js/auto");
+        const canvas = document.createElement("canvas");
+        const config: unknown = JSON.parse(source);
+
+        if (!config || typeof config !== "object" || !("type" in config) || !("data" in config)) {
+            throw new Error("Chart config must include a type and data.");
+        }
+
+        element.replaceChildren(canvas);
+        new Chart(canvas, config as ConstructorParameters<typeof Chart>[1]);
+    } catch (error) {
+        console.error("Chart rendering error:", error);
+        const message = document.createElement("pre");
+        message.className = "chart-error";
+        message.textContent = `Chart error: ${error instanceof Error ? error.message : String(error)}`;
+        element.replaceChildren(message);
+    }
+};
+
 /**
  * Creates a configured MarkdownIt instance with:
  * - Syntax highlighting via highlight.js
@@ -70,6 +94,12 @@ export const createMarkdownRenderer = (): ReturnType<typeof MarkdownIt> => {
                 const id = `mermaid-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
                 setTimeout(() => void renderMermaid(id, str), 0);
                 return `<div class="mermaid" id="${id}"></div>`;
+            }
+
+            if (lang === 'chart') {
+                const id = `chart-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+                setTimeout(() => void renderChart(id, str), 0);
+                return `<div class="markdown-chart" id="${id}"></div>`;
             }
 
             // Handle syntax highlighting
