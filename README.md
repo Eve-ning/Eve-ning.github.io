@@ -28,6 +28,31 @@ The production build is written to `docs/`. The GitHub Actions workflow publishe
 
 Pull requests and pushes to `main` run lint, type-check, and production-build checks in GitHub Actions.
 
+## Authoring content
+
+### Blog posts
+
+Create a dated Markdown post with a starter template:
+
+```sh
+npm run new:post -- "A title for the post"
+```
+
+This creates `public/blog/YYYY-MM-DD-a-title-for-the-post.md` with YAML frontmatter and a short outline. Edit the file in IntelliJ; `title` is required, while `excerpt`, `tags`, `type`, and `link` are optional. Use one of `general`, `vsrg`, `game`, `programming`, `project`, or `achievement` for `type`.
+
+The blog index is generated from every Markdown file in `public/blog`; there is no separate post-ID registry to update. The index is prepared automatically by the dev server and production build. To check content without building, run:
+
+```sh
+npm run content:check
+```
+
+### Gallery images
+
+1. Add a `.jpg`, `.jpeg`, `.png`, or `.webp` image to `src/assets/gallery`.
+2. Add its filename and accessible description to `src/content/gallery.json`.
+
+The content check reports missing files, unlisted images, duplicate entries, and missing descriptions. Image ordering in the JSON file is the display order.
+
 ## IntelliJ IDEA
 
 Open the repository as a project and select one of the shared configurations in the Run menu: **Dev Server**, **Production Build**, **Lint**, or **Type Check**. These configurations use the npm scripts in `package.json`; make sure IntelliJ has a Node.js interpreter configured for the project.

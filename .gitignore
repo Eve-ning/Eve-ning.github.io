@@ -2,6 +2,7 @@
 node_modules
 /dist
 /docs
+public/blog/index.json
 
 
 # local env files

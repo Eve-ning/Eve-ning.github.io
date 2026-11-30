@@ -6,6 +6,10 @@
         <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
         <span>Loading posts</span>
       </div>
+      <div v-else-if="loadError" class="blog-state">
+        <i aria-hidden="true" class="bi bi-exclamation-circle"></i>
+        <p>{{ loadError }}</p>
+      </div>
       <div v-else-if="posts.length === 0" class="blog-state">
         <i aria-hidden="true" class="bi bi-journal-text"></i>
         <p>No blog posts yet. Check back soon!</p>
@@ -62,6 +66,7 @@ import {EventCategory} from "@/types/event";
 
 const posts = ref<BlogPost[]>([]);
 const loading = ref(true);
+const loadError = ref("");
 const searchQuery = ref("");
 const selectedCategory = ref("all");
 
@@ -130,8 +135,13 @@ const resetFilters = () => {
 };
 
 onMounted(async () => {
-  posts.value = await getBlogPosts();
-  loading.value = false;
+  try {
+    posts.value = await getBlogPosts();
+  } catch {
+    loadError.value = "Blog posts could not be loaded. Please try again later.";
+  } finally {
+    loading.value = false;
+  }
 });
 </script>
 

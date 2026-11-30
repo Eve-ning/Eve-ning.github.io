@@ -12,8 +12,8 @@ export interface BlogPost {
     date: string;
     /** Short description for blog listing */
     excerpt: string;
-    /** Markdown content (loaded dynamically) */
-    content: string;
+    /** Markdown content, loaded only when opening a post */
+    content?: string;
     /** Categorization tags */
     tags: string[];
     /** Blog post type/category (optional) */

@@ -6,12 +6,19 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "predev": "npm run content:prepare",
     "dev": "vite",
+    "preserve": "npm run content:prepare",
     "serve": "vite",
+    "prebuild": "npm run content:prepare",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint src --ext .ts,.vue",
-    "type-check": "vue-tsc --noEmit"
+    "pretype-check": "npm run content:check",
+    "type-check": "vue-tsc --noEmit",
+    "content:prepare": "node scripts/prepare-content.mjs",
+    "content:check": "node scripts/prepare-content.mjs --check",
+    "new:post": "node scripts/new-post.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
