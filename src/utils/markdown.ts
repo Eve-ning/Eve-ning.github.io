@@ -4,12 +4,7 @@ import 'highlight.js/styles/github.css';
 import 'katex/dist/katex.min.css';
 import markdownItKatex from '@vscode/markdown-it-katex';
 import markdownItFootnote from 'markdown-it-footnote';
-import mermaid from 'mermaid';
-
-/**
- * Updates Mermaid theme based on dark mode state
- */
-export const setMermaidTheme = (): void => {
+const initializeMermaid = (mermaid: typeof import("mermaid").default): void => {
     mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
@@ -38,6 +33,24 @@ export const setMermaidTheme = (): void => {
     });
 };
 
+const renderMermaid = async (id: string, source: string): Promise<void> => {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    try {
+        const {default: mermaid} = await import("mermaid");
+        initializeMermaid(mermaid);
+        const result = await mermaid.render(`svg-${id}`, source);
+        element.innerHTML = result.svg;
+    } catch (error) {
+        console.error("Mermaid error:", error);
+        const message = document.createElement("pre");
+        message.className = "mermaid-error";
+        message.textContent = `Mermaid error: ${error instanceof Error ? error.message : String(error)}`;
+        element.replaceChildren(message);
+    }
+};
+
 /**
  * Creates a configured MarkdownIt instance with:
  * - Syntax highlighting via highlight.js
@@ -46,10 +59,7 @@ export const setMermaidTheme = (): void => {
  * - Mermaid diagrams
  * - HTML support, linkify, and typographer
  */
-export const createMarkdownRenderer = (): MarkdownIt => {
-    // Initialize with default theme (light mode)
-    setMermaidTheme();
-
+export const createMarkdownRenderer = (): ReturnType<typeof MarkdownIt> => {
     const md = new MarkdownIt({
         html: true,
         linkify: true,
@@ -58,19 +68,7 @@ export const createMarkdownRenderer = (): MarkdownIt => {
             // Handle Mermaid diagrams
             if (lang === 'mermaid') {
                 const id = `mermaid-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-                setTimeout(() => {
-                    const element = document.getElementById(id);
-                    if (element) {
-                        mermaid.render(`svg-${id}`, str)
-                            .then(result => {
-                                element.innerHTML = result.svg;
-                            })
-                            .catch(error => {
-                                console.error('Mermaid error:', error);
-                                element.innerHTML = `<pre class="mermaid-error">Mermaid error: ${error.message}</pre>`;
-                            });
-                    }
-                }, 0);
+                setTimeout(() => void renderMermaid(id, str), 0);
                 return `<div class="mermaid" id="${id}"></div>`;
             }
 

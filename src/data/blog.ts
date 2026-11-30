@@ -83,7 +83,7 @@ export const loadBlogPostsMetadata = async (): Promise<BlogPost[]> => {
     // Fetch all posts in parallel for speed
     const fetchPromises = BLOG_POST_IDS.map(async (id) => {
         try {
-            const response = await fetch(`${process.env.BASE_URL}blog/${id}.md`);
+            const response = await fetch(`${import.meta.env.BASE_URL}blog/${id}.md`);
             if (!response.ok) return null;
 
             const markdown = await response.text();
@@ -129,7 +129,7 @@ export const loadAllBlogPosts = async (): Promise<BlogPost[]> => {
     // Fetch all posts in parallel for speed
     const fetchPromises = BLOG_POST_IDS.map(async (id) => {
         try {
-            const response = await fetch(`${process.env.BASE_URL}blog/${id}.md`);
+            const response = await fetch(`${import.meta.env.BASE_URL}blog/${id}.md`);
             if (!response.ok) return null;
 
             const markdown = await response.text();
@@ -179,7 +179,7 @@ export const getBlogPost = async (id: string): Promise<BlogPost | null> => {
 
     // Fetch individual post
     try {
-        const response = await fetch(`${process.env.BASE_URL}blog/${id}.md`);
+        const response = await fetch(`${import.meta.env.BASE_URL}blog/${id}.md`);
         if (!response.ok) return null;
 
         const markdown = await response.text();
@@ -211,4 +211,3 @@ export const getBlogPost = async (id: string): Promise<BlogPost | null> => {
  * Gets all blog posts metadata (fast, for listing - no full content)
  */
 export const getBlogPosts = loadBlogPostsMetadata;
-

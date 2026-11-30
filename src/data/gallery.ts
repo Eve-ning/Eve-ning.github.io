@@ -3,66 +3,66 @@ import {HeroImage} from "@/types/heroImage";
 export const GALLERY_IMAGES: (HeroImage & { src: string })[] = [
     {
         description: "Singapore, Wheelock Place",
-        src: require("@/assets/backgrounds/wheelock.jpg"),
+        src: new URL("../assets/backgrounds/wheelock.jpg", import.meta.url).href,
     },
     {
         description: "Sailor's 110th Anniversary Pen, Kurogane",
-        src: require("@/assets/backgrounds/kurogane.jpg"),
+        src: new URL("../assets/backgrounds/kurogane.jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Hafary Gallery",
-        src: require("@/assets/backgrounds/hafary (1).jpg"),
+        src: new URL("../assets/backgrounds/hafary (1).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Hafary Gallery",
-        src: require("@/assets/backgrounds/hafary (2).jpg"),
+        src: new URL("../assets/backgrounds/hafary (2).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Hafary Gallery",
-        src: require("@/assets/backgrounds/hafary (3).jpg"),
+        src: new URL("../assets/backgrounds/hafary (3).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Hafary Gallery",
-        src: require("@/assets/backgrounds/hafary (4).jpg"),
+        src: new URL("../assets/backgrounds/hafary (4).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Hafary Gallery",
-        src: require("@/assets/backgrounds/hafary (5).jpg"),
+        src: new URL("../assets/backgrounds/hafary (5).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Near Kallang Wave",
-        src: require("@/assets/backgrounds/kallang (1).jpg"),
+        src: new URL("../assets/backgrounds/kallang (1).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Near Kallang Wave",
-        src: require("@/assets/backgrounds/kallang (2).jpg"),
+        src: new URL("../assets/backgrounds/kallang (2).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Near Kallang Wave",
-        src: require("@/assets/backgrounds/kallang (3).jpg"),
+        src: new URL("../assets/backgrounds/kallang (3).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Near Kallang Wave",
-        src: require("@/assets/backgrounds/kallang (4).jpg"),
+        src: new URL("../assets/backgrounds/kallang (4).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, Near Kallang Wave",
-        src: require("@/assets/backgrounds/kallang (5).jpg"),
+        src: new URL("../assets/backgrounds/kallang (5).jpg", import.meta.url).href,
     },
     {
         description: "Singapore, NTU",
-        src: require("@/assets/backgrounds/ntu.jpg"),
+        src: new URL("../assets/backgrounds/ntu.jpg", import.meta.url).href,
     },
     {
         description: "Singapore, The Star Vista",
-        src: require("@/assets/backgrounds/star vista.jpg"),
+        src: new URL("../assets/backgrounds/star vista.jpg", import.meta.url).href,
     },
     {
         description: "My Cat, Mao Mao",
-        src: require("@/assets/backgrounds/cat (1).jpg"),
+        src: new URL("../assets/backgrounds/cat (1).jpg", import.meta.url).href,
     },
     {
         description: "My Cat, Mao Mao",
-        src: require("@/assets/backgrounds/cat (2).jpg"),
+        src: new URL("../assets/backgrounds/cat (2).jpg", import.meta.url).href,
     },
 ];
