@@ -16,18 +16,12 @@
   </div>
 </template>
 
-<script>
+<script setup lang="ts">
 import NavComp from "@/components/NavComp.vue";
 import FooterComp from "@/components/FooterComp.vue";
 import {useTheme} from "@/composables/useTheme";
 
-export default {
-  components: {FooterComp, NavComp},
-  setup() {
-    const {isDark} = useTheme();
-    return {isDark};
-  }
-};
+const {isDark} = useTheme();
 </script>
 
 <style>
