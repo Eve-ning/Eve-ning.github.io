@@ -2,10 +2,11 @@
   <div>
     <a
         :id="`dropdown-${index}`"
+        :class="{ active }"
         aria-expanded="false"
         class="nav-link dropdown-toggle fw-bold"
         data-bs-toggle="dropdown"
-        href="#"
+        type="button"
         role="button"
     >
       {{ link.name }}
@@ -29,6 +30,7 @@ import type {NavItem as NavItemType} from "@/data/navItems";
 interface Props {
   link: NavItemType;
   index: number;
+  active: boolean;
 }
 
 defineProps<Props>();

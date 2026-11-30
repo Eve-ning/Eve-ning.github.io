@@ -1,13 +1,20 @@
 <template>
-  <footer
-      :data-bs-theme="isDark ? 'dark' : 'light'"
-      class="py-2 container-fluid border-top text-center d-flex justify-content-center">
-    <div v-for="link in links" :key="link.href">
+  <footer :data-bs-theme="isDark ? 'dark' : 'light'" class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-note">Find me elsewhere</span>
+      <div class="footer-links">
       <a
+          v-for="link in links"
+          :key="link.href"
           :href="link.href"
-          aria-current="page"
-          class="btn btn-primary fw-bolder mx-1 font-monospace "
-      ><i :class="link.logo" class="bi"></i> </a>
+          :aria-label="link.name"
+          class="footer-link"
+          rel="noopener noreferrer"
+          target="_blank"
+      >
+        <i :class="link.logo" aria-hidden="true" class="bi"></i>
+      </a>
+      </div>
     </div>
   </footer>
 </template>
@@ -31,4 +38,65 @@ const links: FooterLink[] = [
 ];
 </script>
 
-<style scoped></style>
+<style scoped>
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.footer-inner {
+  display: flex;
+  min-height: 5rem;
+  max-width: 1240px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+}
+
+.footer-note {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer-link {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  background: var(--bg-secondary);
+  color: var(--color-primary);
+}
+
+.footer-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+</style>

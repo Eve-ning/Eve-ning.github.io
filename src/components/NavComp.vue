@@ -1,19 +1,18 @@
 <template>
-  <div class="container-fluid">
-    <nav class="navbar navbar-expand-lg navbar-light pb-2">
-      <!-- Logo -->
+  <header class="site-header">
+    <nav aria-label="Main navigation" class="navbar navbar-expand-lg">
+      <div class="container-fluid nav-container">
       <router-link class="navbar-brand" to="/">
         <img
             id="logo"
             :class="{ 'logo-dark': isDark }"
-            alt="logo"
+            alt="Evening home"
             class="rounded"
-            height="30"
+            height="34"
             src="@/assets/logo.svg"
         />
       </router-link>
 
-      <!-- Hamburger Toggle -->
       <button
           aria-controls="navbarText"
           aria-expanded="false"
@@ -26,7 +25,6 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Navigation Items & Theme Toggle -->
       <div id="navbarText" class="collapse navbar-collapse">
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
           <NavItemComponent
@@ -36,10 +34,13 @@
               :link="link"
           />
         </ul>
-        <ThemeToggle :is-dark="isDark" @toggle="toggleDark()"/>
+        <div class="theme-toggle-wrap">
+          <ThemeToggle :is-dark="isDark" @toggle="toggleDark()"/>
+        </div>
+      </div>
       </div>
     </nav>
-  </div>
+  </header>
 </template>
 
 <script lang="ts" setup>
@@ -56,12 +57,27 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 </script>
 
 <style scoped>
+.site-header {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.nav-container {
+  max-width: 1240px;
+  min-height: 4.5rem;
+  padding-right: clamp(1rem, 3vw, 2rem);
+  padding-left: clamp(1rem, 3vw, 2rem);
+}
+
 #logo {
-  transition: opacity 0.4s ease-in-out, padding 1s, filter 0.4s ease-in-out;
+  display: block;
+  transition: opacity 0.2s ease, filter 0.3s ease;
 }
 
 #logo:hover {
-  opacity: 0.1;
+  opacity: 0.75;
 }
 
 #logo.logo-dark {
@@ -84,28 +100,56 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   transform: translateX(2px) translateY(-2px);
 }
 
-.dropdown-menu {
-  border-radius: 0;
-  box-shadow: none;
-  padding: 0;
+.navbar :deep(.nav-link) {
+  position: relative;
+  padding: 0.65rem 0.8rem;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
 }
 
-.dropdown-item {
-  padding: 0.5rem 1rem;
+.navbar :deep(.nav-link:hover),
+.navbar :deep(.nav-link.active) {
+  color: var(--color-primary);
 }
 
-.dropdown-item:hover {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-}
-
-.theme-toggle {
-  margin-left: 0.5rem;
+.navbar :deep(.dropdown-menu) {
+  min-width: 11rem;
+  margin-top: 0.4rem;
+  padding: 0.45rem;
   border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card-elevated);
+}
+
+.navbar :deep(.dropdown-item) {
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
   color: var(--text-primary);
 }
 
-.theme-toggle:hover {
+.navbar :deep(.dropdown-item:hover),
+.navbar :deep(.dropdown-item:focus) {
   background: var(--bg-secondary);
+  color: var(--color-primary);
+}
+
+.theme-toggle-wrap {
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .nav-container {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .navbar-collapse {
+    padding: 0.75rem 0 0.25rem;
+  }
+
+  .theme-toggle-wrap {
+    margin: 0.25rem 0 0.5rem;
+  }
 }
 </style>

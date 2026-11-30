@@ -1,14 +1,13 @@
 <template>
   <li :class="itemClasses">
     <!-- Dropdown Menu -->
-    <DropdownItem v-if="link.dropdown" :index="index" :link="link"/>
+    <DropdownItem v-if="link.dropdown" :active="isActive" :index="index" :link="link"/>
 
     <!-- Internal Link -->
     <router-link
         v-else-if="!link.external && link.href"
-        :class="{ active: index === 0 }"
         :to="link.href"
-        aria-current="page"
+        :aria-current="isActive ? 'page' : undefined"
         class="nav-link fw-bold"
     >
       {{ link.name }}
@@ -21,6 +20,7 @@
 
 <script lang="ts" setup>
 import {computed} from "vue";
+import {useRoute} from "vue-router";
 import type {NavItem as NavItemType} from "@/data/navItems";
 import DropdownItem from "./DropdownItem.vue";
 import ExternalLink from "./ExternalLink.vue";
@@ -31,6 +31,17 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+const route = useRoute();
+
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+const isActive = computed(() => {
+  const currentPath = normalizePath(route.path);
+  const paths = props.link.dropdown
+      ? props.link.items?.map(item => item.href) ?? []
+      : props.link.href ? [props.link.href] : [];
+
+  return paths.some(path => normalizePath(path) === currentPath);
+});
 
 const itemClasses = computed(() => ({
   "nav-item": true,
