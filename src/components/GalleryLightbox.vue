@@ -1,12 +1,20 @@
 <template>
   <dialog
       ref="dialog"
-      aria-label="Image preview"
+      :aria-label="`Image preview: ${image.description}`"
       aria-modal="true"
       class="lightbox"
       @cancel.prevent="emit('close')"
       @click="closeOnBackdrop"
   >
+    <button
+        aria-label="Close image preview"
+        class="lightbox-close"
+        type="button"
+        @click="emit('close')"
+    >
+      <i aria-hidden="true" class="bi bi-x-lg"></i>
+    </button>
     <img :alt="image.description" :src="image.src" class="lightbox-image"/>
   </dialog>
 </template>
@@ -54,6 +62,33 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
+.lightbox-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 45%);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: rgb(0 0 0 / 70%);
+  transform: scale(1.05);
+}
+
+.lightbox-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
 .lightbox::backdrop {
   background: transparent;
 }
@@ -69,6 +104,11 @@ onBeforeUnmount(() => {
 @media (max-width: 768px) {
   .lightbox {
     padding: 1rem;
+  }
+
+  .lightbox-close {
+    top: 0.75rem;
+    right: 0.75rem;
   }
 
   .lightbox-image {

@@ -10,7 +10,13 @@
           @click="openModal(image)"
       >
         <div class="gallery-image-wrapper">
-          <img :alt="image.description" :src="image.src" class="gallery-image"/>
+          <img
+              :alt="image.description"
+              :src="image.src"
+              class="gallery-image"
+              decoding="async"
+              loading="lazy"
+          />
           <div class="gallery-overlay">
             <i aria-hidden="true" class="bi bi-zoom-in"></i>
           </div>
@@ -18,6 +24,7 @@
         <div class="gallery-description">
           <i aria-hidden="true" class="bi bi-camera"></i>
           <span>{{ image.description }}</span>
+          <i aria-hidden="true" class="bi bi-arrow-up-right gallery-open-icon"></i>
         </div>
       </button>
     </div>
@@ -54,8 +61,8 @@ const openModal = (image: HeroImage & { src: string }) => {
 <style scoped>
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 .gallery-item {
@@ -65,18 +72,17 @@ const openModal = (image: HeroImage & { src: string }) => {
   color: inherit;
   font: inherit;
   text-align: left;
-  background: var(--bg-secondary);
-  border-radius: 12px;
+  background: var(--bg-card);
+  border-radius: 1rem;
   overflow: hidden;
-  transition: all 0.3s ease;
-  border: 1px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  border: 1px solid var(--border-color);
   cursor: pointer;
 }
 
 .gallery-item:hover {
-  background: var(--bg-card);
-  border-color: var(--border-color);
-  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card-elevated);
 }
 
@@ -87,17 +93,18 @@ const openModal = (image: HeroImage & { src: string }) => {
 
 .gallery-image-wrapper {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--bg-secondary);
   position: relative;
 }
 
 .gallery-image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.45s ease;
 }
 
 .gallery-overlay {
@@ -128,13 +135,18 @@ const openModal = (image: HeroImage & { src: string }) => {
 }
 
 .gallery-description {
-  padding: 1rem;
+  min-height: 3.75rem;
+  padding: 0.9rem 1rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
   color: var(--text-primary);
   font-size: 0.9rem;
   font-weight: 500;
+}
+
+.gallery-description span {
+  flex: 1;
 }
 
 .gallery-description i {
@@ -142,22 +154,35 @@ const openModal = (image: HeroImage & { src: string }) => {
   font-size: 1rem;
 }
 
-/* Responsive Design */
+.gallery-description .gallery-open-icon {
+  color: var(--color-primary);
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-item:hover .gallery-open-icon,
+.gallery-item:focus-visible .gallery-open-icon {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
 @media (max-width: 768px) {
   .gallery-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   }
 
   .gallery-description {
+    min-height: 3.5rem;
     padding: 0.75rem;
     font-size: 0.85rem;
   }
 }
 
 @media (max-width: 480px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
+  .gallery-description .gallery-open-icon {
+    opacity: 1;
+    transform: none;
   }
 }
 
