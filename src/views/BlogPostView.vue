@@ -8,21 +8,27 @@
       <p>{{ error }}</p>
       <router-link class="btn btn-primary" to="/blog">Back to Blog</router-link>
     </div>
-    <div v-else-if="post" class="post-container">
+    <article v-else-if="post" class="post-container">
       <router-link class="back-link" to="/blog">
         <i class="bi bi-arrow-left"></i> Back to Blog
       </router-link>
-      <h1 class="post-title">{{ post.title }}</h1>
-      <div class="post-meta">
-        <span class="post-date">{{ formattedDate }}</span>
-        <div class="post-tags">
-          <span v-for="tag in post.tags" :key="tag" class="tag">
-            #{{ tag }}
-          </span>
+      <header class="post-header">
+        <h1 class="post-title">{{ post.title }}</h1>
+        <div class="post-meta">
+          <time :datetime="post.date" class="post-date">
+            <i aria-hidden="true" class="bi bi-calendar3"></i>
+            {{ formattedDate }}
+          </time>
+          <div class="post-tags">
+            <span v-for="tag in post.tags" :key="tag" class="tag">
+              {{ tag }}
+            </span>
+          </div>
         </div>
-      </div>
+        <p v-if="post.excerpt" class="post-excerpt">{{ post.excerpt }}</p>
+      </header>
       <div class="markdown-content" v-html="renderedContent"></div>
-    </div>
+    </article>
   </div>
 </template>
 
@@ -100,54 +106,94 @@ watch(
 }
 
 .post-container {
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 4rem 0;
+  padding: 2rem clamp(1rem, 3vw, 2rem) 5rem;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-secondary);
+  color: var(--color-primary);
   text-decoration: none;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   transition: color 0.2s;
 }
 
 .back-link:hover {
-  color: var(--text-primary);
+  color: var(--color-primary-hover);
+}
+
+.post-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .post-title {
+  max-width: 800px;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.12;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 1rem;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.25rem;
 }
 
 .post-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-  margin-bottom: 3rem;
+  gap: 0.75rem 1rem;
+  align-items: flex-start;
 }
 
 .post-date {
   color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
 }
 
 .post-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .tag {
   background: var(--bg-secondary);
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  font-size: 0.875rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.75rem;
   color: var(--text-secondary);
+}
+
+.post-excerpt {
+  max-width: 760px;
+  margin: 1.5rem 0 0;
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 575px) {
+  .post-container {
+    padding-bottom: 3rem;
+  }
+
+  .post-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .post-excerpt {
+    font-size: 1.05rem;
+  }
 }
 </style>
