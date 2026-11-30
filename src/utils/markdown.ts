@@ -8,11 +8,10 @@ const initializeMermaid = (mermaid: typeof import("mermaid").default): void => {
     mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
-        layout: 'dagre',
         theme: 'default',
         gantt: {useWidth: 900},
         sequence: {useWidth: 900},
-        flowchart: {useWidth: 900},
+        flowchart: {useWidth: 900, layout: 'dagre'},
         journey: {useWidth: 900},
         timeline: {useWidth: 900},
         class: {useWidth: 900},
