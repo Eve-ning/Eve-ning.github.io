@@ -1,43 +1,38 @@
 <template>
   <div>
     <div class="gallery-grid">
-      <div
+      <button
           v-for="(image, index) in images"
           :key="keyPrefix + index"
+          :aria-label="`View ${image.description}`"
           class="gallery-item"
+          type="button"
           @click="openModal(image)"
       >
         <div class="gallery-image-wrapper">
           <img :alt="image.description" :src="image.src" class="gallery-image"/>
           <div class="gallery-overlay">
-            <i class="bi bi-zoom-in"></i>
+            <i aria-hidden="true" class="bi bi-zoom-in"></i>
           </div>
         </div>
         <div class="gallery-description">
-          <i class="bi bi-camera"></i>
+          <i aria-hidden="true" class="bi bi-camera"></i>
           <span>{{ image.description }}</span>
         </div>
-      </div>
+      </button>
     </div>
 
-    <!-- Modal -->
-    <div
-        v-if="showModal && selectedImage"
-        class="modal-overlay"
-        @click="closeModal"
-    >
-      <img
-          :alt="selectedImage.description"
-          :src="selectedImage.src"
-          class="modal-image"
-          @click.stop
-      />
-    </div>
+    <GalleryLightbox
+        v-if="selectedImage"
+        :image="selectedImage"
+        @close="selectedImage = null"
+    />
   </div>
 </template>
 
 <script lang="ts" setup>
 import {ref} from "vue";
+import GalleryLightbox from "@/components/GalleryLightbox.vue";
 import type {HeroImage} from "@/types/heroImage";
 
 interface Props {
@@ -50,20 +45,9 @@ withDefaults(defineProps<Props>(), {
 });
 
 const selectedImage = ref<(HeroImage & { src: string }) | null>(null);
-const showModal = ref(false);
 
 const openModal = (image: HeroImage & { src: string }) => {
   selectedImage.value = image;
-  showModal.value = true;
-  document.body.classList.add("modal-open");
-};
-
-const closeModal = () => {
-  showModal.value = false;
-  document.body.classList.remove("modal-open");
-  setTimeout(() => {
-    selectedImage.value = null;
-  }, 300);
 };
 </script>
 
@@ -75,6 +59,12 @@ const closeModal = () => {
 }
 
 .gallery-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   background: var(--bg-secondary);
   border-radius: 12px;
   overflow: hidden;
@@ -88,6 +78,11 @@ const closeModal = () => {
   border-color: var(--border-color);
   transform: translateY(-4px);
   box-shadow: var(--shadow-card-elevated);
+}
+
+.gallery-item:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .gallery-image-wrapper {
@@ -166,37 +161,4 @@ const closeModal = () => {
   }
 }
 
-/* Modal Styles */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--bg-overlay-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1050;
-  padding: 2rem;
-  cursor: pointer;
-}
-
-.modal-image {
-  max-width: 100%;
-  max-height: 90vh;
-  object-fit: contain;
-  cursor: default;
-  border-radius: 8px;
-}
-
-@media (max-width: 768px) {
-  .modal-overlay {
-    padding: 1rem;
-  }
-
-  .modal-image {
-    max-height: 85vh;
-  }
-}
 </style>
