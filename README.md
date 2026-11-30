@@ -26,6 +26,8 @@ npm run build
 
 The production build is written to `docs/`. The GitHub Actions workflow publishes that directory to the `gh-pages` branch. The root base path and `public/404.html` support this user-site deployment and client-side routes.
 
+Pull requests and pushes to `main` run lint, type-check, and production-build checks in GitHub Actions.
+
 ## IntelliJ IDEA
 
 Open the repository as a project and select one of the shared configurations in the Run menu: **Dev Server**, **Production Build**, **Lint**, or **Type Check**. These configurations use the npm scripts in `package.json`; make sure IntelliJ has a Node.js interpreter configured for the project.

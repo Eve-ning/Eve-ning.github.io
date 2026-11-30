@@ -8,6 +8,7 @@ const initializeMermaid = (mermaid: typeof import("mermaid").default): void => {
     mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
+        layout: 'dagre',
         theme: 'default',
         gantt: {useWidth: 900},
         sequence: {useWidth: 900},
