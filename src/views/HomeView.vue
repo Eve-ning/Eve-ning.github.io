@@ -108,11 +108,7 @@ const minorProjectsEvents = MINOR_PROJECTS;
 .home-intro {
   margin: 0 auto 3.5rem;
   max-width: 820px;
-  padding: 1.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: 1rem;
-  background: var(--bg-card);
-  box-shadow: var(--shadow-card);
+  padding: 0 1rem;
   text-align: center;
 }
 
@@ -139,22 +135,17 @@ const minorProjectsEvents = MINOR_PROJECTS;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: var(--bg-secondary);
+  min-height: 2.5rem;
+  padding: 0.4rem 0.25rem;
   color: var(--text-primary);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .profile-link:hover {
   transform: translateY(-2px);
-  border-color: var(--color-primary);
-  background: var(--bg-card);
   color: var(--color-primary);
 }
 
@@ -179,7 +170,7 @@ const minorProjectsEvents = MINOR_PROJECTS;
 
   .home-intro {
     margin-bottom: 2.5rem;
-    padding: 1.25rem 1rem;
+    padding: 0 0.5rem;
   }
 
   .profile-list {

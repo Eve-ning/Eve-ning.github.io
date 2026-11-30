@@ -2,14 +2,16 @@
   --text-primary: #2c3e50;
   --text-secondary: #6e6e73;
 
-  --bg-page: #fafafa;
+  --bg-page: #f7fafb;
   --bg-card: #ffffff;
-  --bg-secondary: #f5f5f7;
+  --bg-secondary: #eef5f6;
 
-  --color-primary: #0366d6;
-  --color-primary-hover: #0256c7;
+  --color-primary: #087f8c;
+  --color-primary-hover: #066875;
+  --color-signature-deep: #243b67;
+  --color-signature-soft: #dff2f2;
 
-  --border-color: #d6d6d6;
+  --border-color: #d2e0e2;
 
   --bg-overlay: rgba(0, 0, 0, 0.5);
   --bg-overlay-strong: rgba(0, 0, 0, 0.9);
@@ -19,21 +21,23 @@
 }
 
 html.dark {
-  --text-primary: #e2e8f0;
-  --text-secondary: #a0aec0;
+  --text-primary: #e3edf5;
+  --text-secondary: #9eb4c6;
 
-  --bg-page: #121212;
-  --bg-card: #1f1f1f;
-  --bg-secondary: #171717;
+  --bg-page: #0c1422;
+  --bg-card: #121f31;
+  --bg-secondary: #17283b;
 
-  --color-primary: #60a5fa;
-  --color-primary-hover: #93c5fd;
+  --color-primary: #5bd6c8;
+  --color-primary-hover: #8ce7dc;
+  --color-signature-deep: #819dff;
+  --color-signature-soft: #183740;
 
-  --border-color: #3a3a3a;
+  --border-color: #294054;
 
   --bg-overlay: rgba(0, 0, 0, 0.55);
   --bg-overlay-strong: rgba(0, 0, 0, 0.92);
 
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --shadow-card-elevated: 0 8px 16px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-card-elevated: 0 8px 20px rgba(0, 0, 0, 0.32);
 }
