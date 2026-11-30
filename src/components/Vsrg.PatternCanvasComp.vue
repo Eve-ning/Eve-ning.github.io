@@ -1,17 +1,21 @@
 <template>
-  <div :style="{ width: `${width}px` }">
-    <div class="d-flex justify-content-between">
-      <div class="small fst-italic text-end">{{ ix }}</div>
-      <div class="fw-bold fst-italic text-end text-primary">{{ keys }}K</div>
+  <div class="pattern-preview" :style="{ width: `min(100%, ${width}px)` }">
+    <div class="pattern-meta">
+      <span class="pattern-number">Pattern {{ ix }}</span>
+      <span class="pattern-keys">{{ keys }}K</span>
     </div>
-    <p v-for="tag in tagTitles" :key="tag" class="tag btn btn-secondary">{{ tag }}</p>
+    <div class="pattern-tags">
+      <span v-for="tag in tagTitles" :key="tag" class="pattern-tag">{{ tag }}</span>
+    </div>
     <canvas
         ref="canvasElement"
         :data-keys="keys"
         :data-lines="lines"
         :height="canvasHeight"
         :width="width"
-        class="p-3 rounded-3 border bg-light mt-auto"
+        aria-label="VSRG note pattern preview"
+        class="pattern-canvas"
+        role="img"
     ></canvas>
   </div>
 </template>
@@ -59,14 +63,49 @@ watch(() => [props.width, props.pattern] as const, draw, {flush: "post"});
 </script>
 
 <style scoped>
-canvas {
-  width: 100%;
-  height: auto;
+.pattern-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
 }
 
-.tag {
-  font-family: "Arial", serif;
-  padding: 0 4px 0 4px;
-  margin: 0 1px 3px 1px
+.pattern-number {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pattern-keys {
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.pattern-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 1.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.pattern-tag {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+
+.pattern-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 0.65rem;
+  background: var(--bg-secondary);
 }
 </style>
