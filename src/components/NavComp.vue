@@ -61,7 +61,7 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   position: relative;
   z-index: 10;
   border-bottom: 1px solid var(--border-color);
-  background: var(--bg-card);
+  background: color-mix(in srgb, var(--bg-card) 94%, transparent);
 }
 
 .nav-container {
