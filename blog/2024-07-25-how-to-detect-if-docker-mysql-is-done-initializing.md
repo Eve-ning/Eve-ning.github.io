@@ -1,6 +1,6 @@
 ---
 title: "How to detect if Docker's MySQL is done initializing"
-tags: [ MySQL, Docker, Shell ]
+tags: [ MySQL, Docker, Shell Scripting, Tutorial ]
 type: programming
 excerpt: "If you use docker-entrypoint-initdb.d, you can check if it's done through the port availability"
 ---

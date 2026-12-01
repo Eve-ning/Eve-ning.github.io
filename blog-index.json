@@ -4,7 +4,12 @@
     "title": "(Path of Exile 1) Evening's Poison Summon Raging Spirit End-Game Build",
     "date": "2025-12-21",
     "excerpt": "Extending Balormage's & Ghazzy's PSRS build guide for T17/Uber end-game content",
-    "tags": [],
+    "tags": [
+      "Path of Exile",
+      "Build Guide",
+      "Summon Raging Spirit",
+      "Minion Build"
+    ],
     "type": "game"
   },
   {
@@ -13,7 +18,9 @@
     "date": "2025-01-05",
     "excerpt": "SDKs should be no more than the sum of the Domain Knowledge and of the chosen Programming Language",
     "tags": [
-      "Python"
+      "Python",
+      "SDK Design",
+      "API Design"
     ],
     "type": "project"
   },
@@ -23,7 +30,10 @@
     "date": "2024-10-04",
     "excerpt": "Hit Sounds, Keyboard Sounds are useful sources of feedback in Rhythm Games, though how do you sync them to songs to maximize accuracy with less effort? Furthermore, is just Music Offset sufficient for a Rhythm Game? We introduce the concept of an independent KB Latency Offset.",
     "tags": [
-      "VSRG"
+      "Rhythm Games",
+      "osu!mania",
+      "Audio Synchronization",
+      "Input Latency"
     ],
     "type": "vsrg"
   },
@@ -33,10 +43,11 @@
     "date": "2024-07-26",
     "excerpt": "How we created opal v2, improved explainability through Positive Weight constraints and measured reliability through PageRank",
     "tags": [
-      "VSRG",
+      "osu!mania",
+      "Player Rating",
       "Machine Learning",
-      "PyTorch",
-      "osu!mania"
+      "Explainable AI",
+      "PyTorch"
     ],
     "type": "project",
     "link": "https://github.com/Eve-ning/opal-v2"
@@ -49,7 +60,8 @@
     "tags": [
       "MySQL",
       "Docker",
-      "Shell"
+      "Shell Scripting",
+      "Tutorial"
     ],
     "type": "programming"
   },
@@ -59,14 +71,11 @@
     "date": "2024-07-25",
     "excerpt": "Auto exporting osu!mania datasets to GitHub Actions using osu-data",
     "tags": [
-      "Project",
-      "GitHub",
-      "Python",
       "osu!mania",
-      "PyPI",
+      "Dataset",
+      "Data Engineering",
       "Docker",
-      "GitHub Actions",
-      "Shell"
+      "GitHub Actions"
     ],
     "type": "vsrg"
   },
@@ -76,15 +85,11 @@
     "date": "2024-07-10",
     "excerpt": "Computer-Vision Tree Classification from Drone Multispectral Imagery",
     "tags": [
-      "Project",
+      "Computer Vision",
+      "Forestry",
+      "Machine Learning",
       "PyTorch",
-      "PyTorch Lightning",
-      "Python",
-      "GitHub",
-      "Docker",
-      "GCP",
-      "Terraform",
-      "Label Studio"
+      "Google Cloud"
     ],
     "type": "programming",
     "link": "https://github.com/FR-DC/FRDC-ML/"
@@ -95,8 +100,10 @@
     "date": "2024-07-07",
     "excerpt": "We'll illustrate how we sculpted this piece",
     "tags": [
+      "osu!mania",
       "VSRG",
-      "osu!mania"
+      "Beatmap Design",
+      "Difficulty Design"
     ],
     "type": "vsrg",
     "link": "https://osu.ppy.sh/beatmapsets/2210134"
@@ -108,8 +115,10 @@
     "excerpt": "A framework leveraging SSL & AL, to perform Classification via drone yield images.",
     "tags": [
       "Machine Learning",
-      "PyTorch",
-      "PyTorch Lightning"
+      "Semi-Supervised Learning",
+      "Active Learning",
+      "Computer Vision",
+      "PyTorch"
     ],
     "type": "project"
   },
@@ -119,8 +128,10 @@
     "date": "2024-06-17",
     "excerpt": "My quick 2-cents on difficulty curation for tournament map pooling",
     "tags": [
-      "Tournaments",
-      "VSRG"
+      "VSRG",
+      "Tournament Mapping",
+      "Difficulty Estimation",
+      "Map Pooling"
     ],
     "type": "vsrg"
   },
@@ -130,11 +141,10 @@
     "date": "2024-05-22",
     "excerpt": "Using Streamlit, with re:amberPy, I attempt to recreate re:amber's GUI on the cloud for better accessibility.",
     "tags": [
-      "Project",
-      "GitHub",
+      "osu!mania",
+      "Mapping Tools",
       "Python",
-      "Streamlit",
-      "osu!mania"
+      "Streamlit"
     ],
     "type": "vsrg"
   },
@@ -144,11 +154,10 @@
     "date": "2024-03-23",
     "excerpt": "VSRG game-file editing toolkit on Python",
     "tags": [
-      "Project",
-      "GitHub",
-      "Python",
       "osu!mania",
-      "PyPI"
+      "VSRG",
+      "Mapping Tools",
+      "Python"
     ],
     "type": "vsrg"
   },
@@ -158,13 +167,10 @@
     "date": "2024-01-01",
     "excerpt": "Load osu! database data into Docker through pip",
     "tags": [
-      "Project",
-      "GitHub",
-      "Python",
       "osu!mania",
-      "PyPI",
-      "Docker",
-      "Shell"
+      "Dataset",
+      "Data Engineering",
+      "Python"
     ],
     "type": "vsrg",
     "link": "https://github.com/Eve-ning/osu-data"
@@ -175,14 +181,10 @@
     "date": "2023-12-03",
     "excerpt": "Svelte? I had to choose the most niche language for the fun of it.",
     "tags": [
-      "Website",
-      "GitHub",
-      "Bootstrap",
+      "Web Development",
+      "Website Design",
       "Svelte",
-      "DaisyUI",
-      "SCSS",
-      "Sanity",
-      "JavaScript"
+      "Sanity CMS"
     ],
     "type": "programming",
     "link": "https://eve-ning.github.io/website-svelte/"
@@ -193,10 +195,10 @@
     "date": "2023-10-13",
     "excerpt": "GLCM features implemented on CUDA using CuPy for Python.",
     "tags": [
-      "Project",
+      "Computer Vision",
+      "Image Processing",
       "CUDA",
-      "Python",
-      "PyPI"
+      "Python"
     ],
     "link": "https://github.com/Eve-ning/glcm-cupy"
   },
@@ -206,17 +208,10 @@
     "date": "2023-10-01",
     "excerpt": "Opal is an osu!mania player accuracy-prediction model.",
     "tags": [
-      "Project",
-      "Python",
       "osu!mania",
-      "PyTorch",
-      "PyTorch Lightning",
-      "MySQL",
-      "Docker",
-      "Bash",
-      "NGINX",
-      "PyPI",
-      "Machine Learning"
+      "Accuracy Prediction",
+      "Machine Learning",
+      "PyTorch"
     ],
     "type": "vsrg",
     "link": "https://github.com/Eve-ning/opal"
@@ -227,8 +222,10 @@
     "date": "2023-06-16",
     "excerpt": "After years studying difficulty estimation for VSRG, I lay out common problems with it, and why it really isn't that trivial",
     "tags": [
+      "osu!mania",
       "VSRG",
-      "osu!mania"
+      "Difficulty Estimation",
+      "Game Design"
     ],
     "type": "vsrg"
   },
@@ -238,11 +235,10 @@
     "date": "2021-12-20",
     "excerpt": "I tried VueJS again!",
     "tags": [
-      "Website",
-      "GitHub",
-      "Bootstrap",
-      "VueJS",
-      "JavaScript"
+      "Web Development",
+      "Website Design",
+      "Vue.js",
+      "GitHub Pages"
     ],
     "type": "programming",
     "link": "https://eve-ning.github.io/website-vue-2/"
@@ -253,7 +249,8 @@
     "date": "2021-11-16",
     "excerpt": "JIO is an app for both for social and productivity purposes. JIO allow users to meet up virtually with their friends, in a game-like setting.",
     "tags": [
-      "Project",
+      "Game Development",
+      "Social Applications",
       "Unity",
       "C#"
     ],
@@ -266,7 +263,8 @@
     "date": "2021-11-06",
     "excerpt": "A small Unity Game made in 24 Hours, test how fast can you press arrow keys correctly!",
     "tags": [
-      "Project",
+      "Game Development",
+      "Game Jam",
       "Unity",
       "C#"
     ],
@@ -279,11 +277,10 @@
     "date": "2021-08-02",
     "excerpt": "The first website I built using a JavaScript framework, VueJS!",
     "tags": [
-      "Website",
-      "GitHub",
-      "Bootstrap",
-      "VueJS",
-      "JavaScript"
+      "Web Development",
+      "Website Design",
+      "Vue.js",
+      "GitHub Pages"
     ],
     "type": "programming",
     "link": "https://eve-ning.github.io/website-vue-1/"
@@ -294,12 +291,10 @@
     "date": "2021-07-25",
     "excerpt": "My second website, built with Bootstrap, SCSS, JS and good ol' HTML5 (I'm not sure why either)",
     "tags": [
-      "Website",
-      "GitHub",
+      "Web Development",
+      "Website Design",
       "Bootstrap",
-      "SCSS",
-      "JavaScript",
-      "HTML5"
+      "VSRG Rendering"
     ],
     "type": "programming",
     "link": "https://eve-ning.github.io/website-html/"
@@ -310,11 +305,10 @@
     "date": "2021-06-15",
     "excerpt": "ARXScore is an XGBoost estimator for VSRG map difficulty estimation.",
     "tags": [
-      "Project",
-      "Python",
       "osu!mania",
-      "XGBoost",
-      "Machine Learning"
+      "Difficulty Estimation",
+      "Machine Learning",
+      "XGBoost"
     ],
     "type": "vsrg",
     "link": "https://github.com/Eve-ning/ARXScore"
@@ -325,13 +319,10 @@
     "date": "2021-03-01",
     "excerpt": "Using Django, with re:amberPy, I attempt to recreate re:amber GUI on the cloud for better accessibility.",
     "tags": [
-      "Project",
-      "GitHub",
+      "osu!mania",
+      "Mapping Tools",
       "Python",
-      "Bootstrap",
-      "HTML5",
-      "Django",
-      "osu!mania"
+      "Django"
     ],
     "type": "vsrg"
   },
@@ -341,9 +332,10 @@
     "date": "2020-12-21",
     "excerpt": "A LaTeX tutorial on how NumPy as_strided operates.",
     "tags": [
-      "Project",
-      "LaTeX",
-      "Python"
+      "Python",
+      "NumPy",
+      "Array Programming",
+      "Tutorial"
     ],
     "type": "programming",
     "link": "https://github.com/Eve-ning/numpy_as_strided_guide"
@@ -354,9 +346,10 @@
     "date": "2020-07-29",
     "excerpt": "Python code used to generate the visual Beatmap Aleph-0 Extended By LeaF.",
     "tags": [
-      "Project",
-      "Python",
-      "osu!mania"
+      "osu!mania",
+      "VSRG",
+      "Beatmap Generation",
+      "Python"
     ],
     "type": "vsrg",
     "link": "https://www.youtube.com/watch?v=V5OMJpN00Js"
@@ -367,11 +360,10 @@
     "date": "2020-06-16",
     "excerpt": "Re:amber is a GUI tool for SV Mapping in osu!mania, built with C++ and Qt.",
     "tags": [
-      "Project",
-      "GitHub",
-      "C++",
-      "Qt",
-      "osu!mania"
+      "osu!mania",
+      "Mapping Tools",
+      "Slider Velocity",
+      "C++"
     ],
     "type": "vsrg",
     "link": "https://github.com/Eve-ning/reamber"
@@ -382,11 +374,10 @@
     "date": "2020-02-23",
     "excerpt": "My very first website, built with Jekyll, Bootstrap, SCSS and JavaScript, hosted on GitHub Pages.",
     "tags": [
-      "Website",
-      "GitHub",
-      "Bootstrap",
-      "SCSS",
-      "JavaScript"
+      "Web Development",
+      "Website Design",
+      "Jekyll",
+      "GitHub Pages"
     ],
     "type": "programming",
     "link": "https://eve-ning.github.io/website-jekyll/"
@@ -397,9 +388,10 @@
     "date": "2019-08-04",
     "excerpt": "vsrgtools is the spin-off version of the amber tool suite, which are tools for osu!mania level-designers.",
     "tags": [
-      "Project",
-      "RLang",
-      "osu!mania"
+      "osu!mania",
+      "VSRG",
+      "Mapping Tools",
+      "R"
     ],
     "type": "vsrg",
     "link": "https://evening.shinyapps.io/estear/"
@@ -410,9 +402,10 @@
     "date": "2019-05-26",
     "excerpt": "A beginner-friendly visual-oriented LaTeX tutorial on how SVs in osu! work.",
     "tags": [
-      "Project",
-      "LaTeX",
-      "osu!mania"
+      "osu!mania",
+      "Slider Velocity",
+      "Tutorial",
+      "LaTeX"
     ],
     "type": "vsrg",
     "link": "https://github.com/Eve-ning/SV-Crash-Course-LaTeX"
@@ -423,10 +416,10 @@
     "date": "2019-03-31",
     "excerpt": "ppshift_ml is an early approach on map difficulty estimation using Deep Neural Networks.",
     "tags": [
-      "Project",
-      "PyTorch",
       "osu!mania",
-      "Machine Learning"
+      "Difficulty Estimation",
+      "Machine Learning",
+      "PyTorch"
     ],
     "type": "vsrg",
     "link": "https://github.com/Eve-ning/ppshift_ml"
@@ -437,9 +430,10 @@
     "date": "2018-03-23",
     "excerpt": "The very first SV tool I've made, written in C++. This is a relic of what I used to write in C++.",
     "tags": [
-      "Project",
-      "C++",
-      "osu!mania"
+      "osu!mania",
+      "VSRG",
+      "Mapping Tools",
+      "C++"
     ],
     "type": "vsrg",
     "link": "https://github.com/Eve-ning/sv-tool"
@@ -450,16 +444,11 @@
     "date": "2000-01-01",
     "excerpt": "A trip around web dev technologies, to end up to the simplest one.",
     "tags": [
-      "Website",
-      "GitHub",
-      "Bootstrap",
-      "HTML5",
-      "VueJS",
-      "Svelte",
-      "DaisyUI",
-      "SCSS",
-      "Sanity",
-      "JavaScript"
+      "Web Development",
+      "Website Design",
+      "JavaScript",
+      "Vue.js",
+      "Svelte"
     ],
     "type": "programming"
   }

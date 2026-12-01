@@ -1,6 +1,6 @@
 ---
 title: 2-cents on Visually Understanding Tournament Difficulty Progression
-tags: [ Tournaments, VSRG ]
+tags: [ VSRG, Tournament Mapping, Difficulty Estimation, Map Pooling ]
 type: vsrg
 excerpt: "My quick 2-cents on difficulty curation for tournament map pooling"
 ---

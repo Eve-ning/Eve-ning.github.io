@@ -1,5 +1,6 @@
 ---
 title: "(Path of Exile 1) Evening's Poison Summon Raging Spirit End-Game Build "
+tags: [ Path of Exile, Build Guide, Summon Raging Spirit, Minion Build ]
 excerpt: "Extending Balormage's & Ghazzy's PSRS build guide for T17/Uber end-game content"
 type: game
 ---
@@ -1081,4 +1082,3 @@ lower than 0%.
 [^void-beacon]: [Void Beacon](https://www.poewiki.net/wiki/Void_Beacon)
 [^wicked-ward]: [Wicked Ward](https://www.poewiki.net/wiki/Wicked_Ward)
 [^windscream]: [Windscream](https://www.poewiki.net/wiki/Windscream)
-

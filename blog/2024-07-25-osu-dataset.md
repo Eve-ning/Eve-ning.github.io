@@ -1,7 +1,7 @@
 ---
 title: "osu! Dataset: data.ppy.sh osu!mania datasets"
 excerpt: "Auto exporting osu!mania datasets to GitHub Actions using osu-data"
-tags: [ Project, GitHub, Python, osu!mania, PyPI, Docker, GitHub Actions, Shell ]
+tags: [ osu!mania, Dataset, Data Engineering, Docker, GitHub Actions ]
 type: vsrg
 ---
 

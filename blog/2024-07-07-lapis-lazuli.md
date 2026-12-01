@@ -1,6 +1,6 @@
 ---
 title: bohemianvoodoo - Lapis Lazuli [sculpteur d'émotion]
-tags: [ VSRG, osu!mania ]
+tags: [ osu!mania, VSRG, Beatmap Design, Difficulty Design ]
 type: vsrg
 excerpt: "We'll illustrate how we sculpted this piece"
 link: "https://osu.ppy.sh/beatmapsets/2210134"
@@ -243,4 +243,3 @@ canvas{
 
 
 <script>{%- include scripts/lib/pattern-render.js -%}</script>
-

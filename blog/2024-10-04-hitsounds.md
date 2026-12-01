@@ -1,7 +1,7 @@
 ---
 title: "Hit Sounds and Audio Offset impact on Syncing in Rhythm Games"
 excerpt: "Hit Sounds, Keyboard Sounds are useful sources of feedback in Rhythm Games, though how do you sync them to songs to maximize accuracy with less effort? Furthermore, is just Music Offset sufficient for a Rhythm Game? We introduce the concept of an independent KB Latency Offset."
-tags: [ VSRG ]
+tags: [ Rhythm Games, osu!mania, Audio Synchronization, Input Latency ]
 type: vsrg
 ---
 

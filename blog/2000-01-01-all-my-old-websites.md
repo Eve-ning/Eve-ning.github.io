@@ -1,6 +1,6 @@
 ---
 title: All my old websites
-tags: [ Website, GitHub, Bootstrap, HTML5, VueJS, Svelte, DaisyUI, SCSS, Sanity, JavaScript ]
+tags: [ Web Development, Website Design, JavaScript, Vue.js, Svelte ]
 type: programming
 excerpt: "A trip around web dev technologies, to end up to the simplest one."
 ---
@@ -104,4 +104,3 @@ Mermaid are included, Chart.JS is a cool addition.
 The lesson learnt? Just do the thing that works, wear fancy clothes later.
 
 Check out this theme on the footer, I've left their link in :)
-

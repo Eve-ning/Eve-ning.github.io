@@ -1,6 +1,6 @@
 ---
 title: Website Jekyll
-tags: [ Website, GitHub, Bootstrap, SCSS, JavaScript ]
+tags: [ Web Development, Website Design, Jekyll, GitHub Pages ]
 link: https://eve-ning.github.io/website-jekyll/
 type: programming
 excerpt: "My very first website, built with Jekyll, Bootstrap, SCSS and JavaScript, hosted on GitHub Pages."

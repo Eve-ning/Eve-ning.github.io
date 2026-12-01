@@ -1,6 +1,6 @@
 ---
 title: "SV Crash Course: A LaTeX tutorial on how SVs in osu!mania work"
-tags: [ Project, LaTeX, osu!mania ]
+tags: [ osu!mania, Slider Velocity, Tutorial, LaTeX ]
 link: https://github.com/Eve-ning/SV-Crash-Course-LaTeX
 type: vsrg
 excerpt: "A beginner-friendly visual-oriented LaTeX tutorial on how SVs in osu! work."
@@ -19,5 +19,3 @@ increasing or decreasing scroll speed. However, we can
 <iframe src="https://docs.google.com/gview?url=https://raw.githubusercontent.com/Eve-ning/SV-Crash-Course-LaTeX/master/builds/11082018.pdf&embedded=true"
 style="width:100%;
 height:700px;"></iframe>
-
-
