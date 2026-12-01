@@ -8,12 +8,6 @@
       >
         <circle class="orbit-track orbit-track-outer" cx="600" cy="750" r="510"/>
         <circle class="orbit-track orbit-track-inner" cx="600" cy="750" r="385"/>
-        <g class="orbit-satellites">
-          <path class="orbit-sweep" d="M600 240 A510 510 0 0 1 1018 458"/>
-          <path class="orbit-sweep orbit-sweep-secondary" d="M600 365 A385 385 0 0 0 285 586"/>
-          <circle class="orbit-satellite" cx="1090" cy="750" r="7"/>
-          <circle class="orbit-satellite orbit-satellite-secondary" cx="600" cy="365" r="5"/>
-        </g>
         <path class="orbit-line orbit-line-main" d="M-170 310 C 135 18 510 40 704 254 S 1110 501 1380 178"/>
         <path class="orbit-line orbit-line-secondary" d="M-180 410 C 180 65 525 110 724 325 S 1120 600 1400 275"/>
         <path class="orbit-line orbit-line-main" d="M-200 970 C 90 730 440 760 635 960 S 1070 1250 1400 900"/>
@@ -159,12 +153,6 @@ const minorProjectsEvents = MINOR_PROJECTS;
   animation: orbit-drift 32s ease-in-out infinite alternate;
 }
 
-.orbit-satellites {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: satellite-turn 48s linear infinite;
-}
-
 .home-visual-constellation {
   animation: constellation-float 22s ease-in-out infinite alternate;
 }
@@ -189,32 +177,6 @@ const minorProjectsEvents = MINOR_PROJECTS;
   stroke: var(--color-signature-deep);
   stroke-opacity: 0.09;
   stroke-dasharray: 2 12;
-}
-
-.orbit-sweep {
-  fill: none;
-  stroke: var(--color-primary);
-  stroke-opacity: 0.55;
-  stroke-width: 2;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 5px var(--color-primary));
-  vector-effect: non-scaling-stroke;
-}
-
-.orbit-sweep-secondary {
-  stroke: var(--color-signature-deep);
-  stroke-opacity: 0.4;
-  stroke-width: 1.5;
-}
-
-.orbit-satellite {
-  fill: var(--color-primary);
-  filter: drop-shadow(0 0 6px var(--color-primary));
-}
-
-.orbit-satellite-secondary {
-  fill: var(--color-signature-deep);
-  filter: drop-shadow(0 0 5px var(--color-signature-deep));
 }
 
 .orbit-line-main {
@@ -290,12 +252,6 @@ const minorProjectsEvents = MINOR_PROJECTS;
 @keyframes orbit-drift {
   to {
     transform: translateX(-50%) translateY(-18px) scale(1.015);
-  }
-}
-
-@keyframes satellite-turn {
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -517,7 +473,6 @@ const minorProjectsEvents = MINOR_PROJECTS;
 
 @media (prefers-reduced-motion: reduce) {
   .home-visual-orbits,
-  .orbit-satellites,
   .home-visual-constellation,
   .orbit-line-main,
   .orbit-line-secondary,
