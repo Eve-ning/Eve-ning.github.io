@@ -1,6 +1,8 @@
 import type {PatternContent} from "@/types/vsrg.pattern";
 
 const DISPLAY_HEIGHT_RATIO = 0.9;
+const REPEAT_GAP_RATIO = 0.18;
+const RECEPTOR_COLOR = "#0b8d92";
 const COLUMN_THICKNESS = 0.92;
 const ROW_THICKNESS = 0.6;
 const LONG_NOTE_THICKNESS = 0.7;
@@ -24,7 +26,12 @@ type NoteType = " " | "o" | "R" | "G" | "B" | "X" | "^" | "|";
 
 const NOTE_HEADS = new Set<NoteType>(["o", "R", "G", "B", "X", "^"]);
 
-export const drawPattern = (canvas: HTMLCanvasElement, pattern: PatternContent): void => {
+export const drawPattern = (
+    canvas: HTMLCanvasElement,
+    pattern: PatternContent,
+    scrollOffset = 0,
+    scrolling = false,
+): void => {
     const context = canvas.getContext("2d");
     if (!context) return;
 
@@ -32,10 +39,35 @@ export const drawPattern = (canvas: HTMLCanvasElement, pattern: PatternContent):
     if (pattern.keys <= 0 || pattern.data.length === 0) return;
 
     const canvasWidth = canvas.width;
-    const canvasHeight = canvas.height * DISPLAY_HEIGHT_RATIO;
+    const viewportHeight = canvas.height * DISPLAY_HEIGHT_RATIO;
+    const repeatHeight = scrolling ? viewportHeight * (1 + REPEAT_GAP_RATIO) : viewportHeight;
+    context.save();
+    context.beginPath();
+    context.rect(0, 0, canvasWidth, viewportHeight);
+    context.clip();
+    if (scrolling) {
+        const tileOffset = scrollOffset % repeatHeight;
+        drawPatternTile(context, pattern, canvasWidth, viewportHeight, tileOffset - repeatHeight);
+        drawPatternTile(context, pattern, canvasWidth, viewportHeight, tileOffset);
+    } else {
+        drawPatternTile(context, pattern, canvasWidth, viewportHeight, 0);
+    }
+    drawReceptor(context, canvasWidth, viewportHeight);
+    context.restore();
+};
+
+const drawPatternTile = (
+    context: CanvasRenderingContext2D,
+    pattern: PatternContent,
+    canvasWidth: number,
+    canvasHeight: number,
+    tileOffset: number,
+): void => {
     const columnWidth = canvasWidth / pattern.keys;
     const rowHeight = canvasHeight / pattern.data.length;
 
+    context.save();
+    context.translate(0, tileOffset);
     context.fillStyle = "#BBB";
     context.strokeStyle = COLORS.NOTE_STROKE;
     drawColumnSeparators(context, canvasHeight, columnWidth, pattern.keys);
@@ -53,6 +85,27 @@ export const drawPattern = (canvas: HTMLCanvasElement, pattern: PatternContent):
             }
         });
     });
+    context.restore();
+};
+
+const drawReceptor = (
+    context: CanvasRenderingContext2D,
+    canvasWidth: number,
+    viewportHeight: number,
+): void => {
+    const y = viewportHeight - 2;
+    const accent = getComputedStyle(context.canvas).getPropertyValue("--color-primary").trim() || RECEPTOR_COLOR;
+    context.save();
+    context.strokeStyle = accent;
+    context.lineWidth = 4;
+    context.lineCap = "round";
+    context.shadowColor = accent;
+    context.shadowBlur = 7;
+    context.beginPath();
+    context.moveTo(2, y);
+    context.lineTo(canvasWidth - 2, y);
+    context.stroke();
+    context.restore();
 };
 
 const drawColumnSeparators = (

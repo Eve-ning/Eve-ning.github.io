@@ -16,12 +16,17 @@
         aria-label="VSRG note pattern preview"
         class="pattern-canvas"
         role="img"
+        tabindex="0"
+        @blur="onBlur"
+        @focus="onFocus"
+        @mouseenter="onMouseEnter"
+        @mouseleave="onMouseLeave"
     ></canvas>
   </div>
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, ref, watch} from "vue";
+import {computed, onMounted, onUnmounted, ref, watch} from "vue";
 import type {PropType} from "vue";
 import {PATTERN_META} from "@/data/vsrg.pattern";
 import type {PatternContent} from "@/types/vsrg.pattern";
@@ -47,6 +52,11 @@ const canvasHeight = computed(() => props.width * 1.5);
 const keys = computed(() => props.pattern.keys);
 const lines = computed(() => props.pattern.lines);
 const tagTitles = computed(() => props.pattern.tags.map(tag => PATTERN_META[tag].title));
+let animationFrame = 0;
+let lastFrameTime = 0;
+let scrollOffset = 0;
+let hovered = false;
+let focused = false;
 
 const draw = () => {
   const canvas = canvasElement.value;
@@ -55,11 +65,65 @@ const draw = () => {
   renderPattern(canvas, props.pattern);
 };
 
+const animate = (time: number) => {
+  const canvas = canvasElement.value;
+  if (!canvas || (!hovered && !focused)) {
+    animationFrame = 0;
+    return;
+  }
+
+  if (lastFrameTime) {
+    const repeatHeight = canvas.height * 0.9 * 1.18;
+    scrollOffset = (scrollOffset + (time - lastFrameTime) * 0.12) % repeatHeight;
+  }
+  lastFrameTime = time;
+  renderPattern(canvas, props.pattern, scrollOffset, true);
+  animationFrame = window.requestAnimationFrame(animate);
+};
+
+const startAnimation = () => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || animationFrame) return;
+  lastFrameTime = 0;
+  animationFrame = window.requestAnimationFrame(animate);
+};
+
+const stopAnimation = () => {
+  if (hovered || focused) return;
+  if (animationFrame) window.cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+  lastFrameTime = 0;
+  scrollOffset = 0;
+  draw();
+};
+
+const onMouseEnter = () => {
+  hovered = true;
+  startAnimation();
+};
+
+const onMouseLeave = () => {
+  hovered = false;
+  stopAnimation();
+};
+
+const onFocus = () => {
+  focused = true;
+  startAnimation();
+};
+
+const onBlur = () => {
+  focused = false;
+  stopAnimation();
+};
+
 onMounted(() => {
   draw();
 });
 
 watch(() => [props.width, props.pattern] as const, draw, {flush: "post"});
+onUnmounted(() => {
+  if (animationFrame) window.cancelAnimationFrame(animationFrame);
+});
 </script>
 
 <style scoped>
@@ -107,5 +171,11 @@ watch(() => [props.width, props.pattern] as const, draw, {flush: "post"});
   border: 1px solid var(--border-color);
   border-radius: 0.65rem;
   background: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.pattern-canvas:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
 }
 </style>
