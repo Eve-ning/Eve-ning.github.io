@@ -1,6 +1,6 @@
 ---
 title: Website Vue 1
-tags: [ Website, GitHub, Bootstrap, VueJS, JavaScript ]
+tags: [ Web Development, Website Design, Vue.js, GitHub Pages ]
 link: https://eve-ning.github.io/website-vue-1/
 type: programming
 excerpt: "The first website I built using a JavaScript framework, VueJS!"
@@ -117,7 +117,5 @@ think this is a good definition of back-compatibility.
 Regardless, I had spent good time on this website design and I wanted to make
 something fresh, so I tried again on a blank slate, with Vue 3 on
 [a new website](./2021-12-20-website-vue-2)
-
-
 
 

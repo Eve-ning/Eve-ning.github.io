@@ -21,19 +21,12 @@
             <span class="visually-hidden">Search articles</span>
             <input v-model="searchQuery" placeholder="Search titles, topics, and tags" type="search"/>
           </label>
-          <div aria-label="Filter articles by category" class="category-filters" role="group">
-            <button
-                v-for="category in categories"
-                :key="category.key"
-                :aria-pressed="selectedCategory === category.key"
-                class="category-filter"
-                type="button"
-                @click="selectedCategory = category.key"
-            >
-              {{ category.label }}
-              <span>{{ category.count }}</span>
-            </button>
-          </div>
+          <FilterTabs
+              v-model:selected="selectedType"
+              :options="filterOptions"
+              :total="posts.length"
+              label="Filter articles by type"
+          />
           <p aria-live="polite" class="post-count">
             {{ resultCountLabel }}
           </p>
@@ -60,6 +53,7 @@
 import {computed, onMounted, ref} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/components/BlogPostCard.vue";
+import FilterTabs, {type TagFilterOption} from "@/components/FilterTabs.vue";
 import {getBlogPosts} from "@/data/blog";
 import type {BlogPost} from "@/types/blog";
 import {EventCategory} from "@/types/event";
@@ -68,7 +62,7 @@ const posts = ref<BlogPost[]>([]);
 const loading = ref(true);
 const loadError = ref("");
 const searchQuery = ref("");
-const selectedCategory = ref("all");
+const selectedType = ref("all");
 
 const categoryLabels: Record<EventCategory | "writing", string> = {
   [EventCategory.GENERAL]: "General",
@@ -80,7 +74,7 @@ const categoryLabels: Record<EventCategory | "writing", string> = {
   writing: "Writing",
 };
 
-const categories = computed(() => {
+const filterOptions = computed<TagFilterOption[]>(() => {
   const counts = new Map<string, number>();
   posts.value.forEach(post => {
     const category = post.type ?? "writing";
@@ -88,42 +82,34 @@ const categories = computed(() => {
   });
 
   const order = [
-    EventCategory.VSRG,
     EventCategory.PROGRAMMING,
-    EventCategory.PROJECT,
     EventCategory.GAME,
+    EventCategory.PROJECT,
+    EventCategory.VSRG,
     EventCategory.GENERAL,
     EventCategory.ACHIEVEMENT,
     "writing",
   ];
 
-  return [
-    {key: "all", label: "All articles", count: posts.value.length},
-    ...Array.from(counts.entries())
+  return Array.from(counts.entries())
       .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b))
-      .map(([key, count]) => ({
-        key,
-        label: categoryLabels[key as EventCategory | "writing"],
-        count,
-      })),
-  ];
+      .map(([key, count]) => ({key, label: categoryLabels[key as EventCategory | "writing"], count}));
 });
 
 const filteredPosts = computed(() => {
   const query = searchQuery.value.trim().toLocaleLowerCase();
   return posts.value.filter(post => {
-    const matchesCategory = selectedCategory.value === "all"
-      || (post.type ?? "writing") === selectedCategory.value;
+    const matchesType = selectedType.value === "all" || (post.type ?? "writing") === selectedType.value;
     const searchableText = [post.title, post.excerpt, ...post.tags]
       .join(" ")
       .toLocaleLowerCase();
 
-    return matchesCategory && (!query || searchableText.includes(query));
+    return matchesType && (!query || searchableText.includes(query));
   });
 });
 
 const resultCountLabel = computed(() => {
-  if (searchQuery.value.trim() || selectedCategory.value !== "all") {
+  if (searchQuery.value.trim() || selectedType.value !== "all") {
     return `Showing ${filteredPosts.value.length} of ${posts.value.length} articles`;
   }
   return `${posts.value.length} articles`;
@@ -131,7 +117,7 @@ const resultCountLabel = computed(() => {
 
 const resetFilters = () => {
   searchQuery.value = "";
-  selectedCategory.value = "all";
+  selectedType.value = "all";
 };
 
 onMounted(async () => {
@@ -205,48 +191,6 @@ onMounted(async () => {
   opacity: 0.8;
 }
 
-.category-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.15rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.category-filter {
-  position: relative;
-  padding: 0.55rem 0 0.7rem;
-  border: 0;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.category-filter span {
-  margin-left: 0.2rem;
-  font-size: 0.72rem;
-  opacity: 0.75;
-}
-
-.category-filter:hover,
-.category-filter[aria-pressed="true"] {
-  color: var(--color-primary);
-}
-
-.category-filter[aria-pressed="true"]::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-signature-deep));
-  content: "";
-}
-
-.category-filter:focus-visible,
 .reset-filters:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;

@@ -1,6 +1,6 @@
 ---
 title: Website Vue 2
-tags: [ Website, GitHub, Bootstrap, VueJS, JavaScript ]
+tags: [ Web Development, Website Design, Vue.js, GitHub Pages ]
 link: https://eve-ning.github.io/website-vue-2/
 type: programming
 excerpt: "I tried VueJS again!"

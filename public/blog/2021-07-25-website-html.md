@@ -1,6 +1,6 @@
 ---
 title: Website HTML
-tags: [ Website, GitHub, Bootstrap, SCSS, JavaScript, HTML5  ]
+tags: [ Web Development, Website Design, Bootstrap, VSRG Rendering ]
 link: https://eve-ning.github.io/website-html/
 type: programming
 excerpt: "My second website, built with Bootstrap, SCSS, JS and good ol' HTML5 (I'm not sure why either)"

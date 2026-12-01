@@ -1,6 +1,6 @@
 ---
 title: Website Svelte
-tags: [ Website, GitHub, Bootstrap, Svelte, DaisyUI, SCSS, Sanity, JavaScript ]
+tags: [ Web Development, Website Design, Svelte, Sanity CMS ]
 type: programming
 link: https://eve-ning.github.io/website-svelte/
 excerpt: "Svelte? I had to choose the most niche language for the fun of it."

@@ -1,6 +1,6 @@
 ---
 title: "Streamlit - re:amberPy"
-tags: [ Project, GitHub, Python, Streamlit, osu!mania ]
+tags: [ osu!mania, Mapping Tools, Python, Streamlit ]
 type: vsrg
 excerpt: "Using Streamlit, with re:amberPy, I attempt to recreate re:amber's GUI on the cloud for better accessibility."
 ---

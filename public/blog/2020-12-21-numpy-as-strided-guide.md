@@ -1,6 +1,6 @@
 ---
 title: "numpy_as_strided_guide: A LaTeX tutorial on how NumPy as_strided operates."
-tags: [ Project, LaTeX, Python ]
+tags: [ Python, NumPy, Array Programming, Tutorial ]
 link: https://github.com/Eve-ning/numpy_as_strided_guide
 type: programming
 excerpt: "A LaTeX tutorial on how NumPy as_strided operates."
@@ -15,4 +15,3 @@ how `as_strided` works was confusing, therefore I created this write-up for it.
 <iframe src="https://docs.google.com/gview?url=https://raw.githubusercontent.com/Eve-ning/numpy_as_strided_guide/main/journal.pdf&embedded=true"
 style="width:100%;
 height:700px;"></iframe>
-
