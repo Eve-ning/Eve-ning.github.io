@@ -33,7 +33,7 @@ withDefaults(defineProps<Props>(), {
 .hero-sky {
   position: absolute;
   z-index: -1;
-  inset: 0 -8vw;
+  inset: 0;
   opacity: 0.55;
   background:
     radial-gradient(circle at 16% 28%, var(--color-primary) 0 1px, transparent 1.7px),
