@@ -8,21 +8,7 @@
       <p>{{ error }}</p>
       <router-link class="btn btn-primary" to="/blog">Back to Blog</router-link>
     </div>
-    <div v-else-if="post" class="post-layout">
-      <aside v-if="headings.length" class="toc-sidebar">
-        <p class="toc-title">On this page</p>
-        <nav aria-label="Table of contents" class="toc-links">
-          <a
-              v-for="heading in headings"
-              :key="heading.id"
-              :href="`#${heading.id}`"
-              :style="{ '--heading-level': heading.level }"
-              class="toc-link"
-          >
-            {{ heading.text }}
-          </a>
-        </nav>
-      </aside>
+    <div v-else-if="post" class="post-layout" :class="{ 'post-layout--no-toc': !headings.length }">
       <div class="post-main">
         <details v-if="headings.length" class="toc-mobile">
           <summary>On this page <span>({{ headings.length }} sections)</span></summary>
@@ -60,6 +46,20 @@
           <div class="markdown-content" v-html="renderedDocument.html"></div>
         </article>
       </div>
+      <aside v-if="headings.length" class="toc-sidebar">
+        <p class="toc-title">On this page</p>
+        <nav aria-label="Table of contents" class="toc-links">
+          <a
+              v-for="heading in headings"
+              :key="heading.id"
+              :href="`#${heading.id}`"
+              :style="{ '--heading-level': heading.level }"
+              class="toc-link"
+          >
+            {{ heading.text }}
+          </a>
+        </nav>
+      </aside>
     </div>
   </div>
 </template>
@@ -140,12 +140,17 @@ watch(
 
 .post-layout {
   display: grid;
-  grid-template-columns: minmax(180px, 220px) minmax(0, 920px);
+  grid-template-columns: minmax(0, 920px) minmax(180px, 220px);
   align-items: start;
   gap: clamp(2rem, 4vw, 4rem);
   max-width: 1320px;
   margin: 0 auto;
   padding: 1.5rem clamp(1rem, 3vw, 2rem) 5rem;
+}
+
+.post-layout--no-toc {
+  grid-template-columns: minmax(0, 920px);
+  max-width: 960px;
 }
 
 .post-main {

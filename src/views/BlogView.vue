@@ -14,36 +14,48 @@
         <i aria-hidden="true" class="bi bi-journal-text"></i>
         <p>No blog posts yet. Check back soon!</p>
       </div>
-      <div v-else>
-        <div class="blog-controls">
-          <label class="blog-search">
-            <i aria-hidden="true" class="bi bi-search"></i>
-            <span class="visually-hidden">Search articles</span>
-            <input v-model="searchQuery" placeholder="Search titles, topics, and tags" type="search"/>
-          </label>
-          <FilterTabs
-              v-model:selected="selectedType"
-              :options="filterOptions"
-              :total="posts.length"
-              label="Filter articles by type"
-          />
-          <p aria-live="polite" class="post-count">
-            {{ resultCountLabel }}
-          </p>
-        </div>
-        <div v-if="filteredPosts.length" class="post-list">
-          <BlogPostCard
-              v-for="post in filteredPosts"
-              :key="post.id"
-              :post="post"
-          />
-        </div>
-        <div v-else class="no-results">
-          <p>No articles match those filters.</p>
-          <button class="reset-filters" type="button" @click="resetFilters">
-            Clear search and filters
-          </button>
-        </div>
+      <div v-else class="blog-browser">
+        <aside aria-label="Blog categories" class="category-sidebar">
+          <p class="category-title">Browse by type</p>
+          <nav class="category-links">
+            <button
+                v-for="option in filterOptions"
+                :key="option.key"
+                :aria-pressed="selectedType === option.key"
+                class="category-link"
+                type="button"
+                @click="selectedType = option.key"
+            >
+              <span>{{ option.label }}</span>
+              <span class="category-count">{{ option.count }}</span>
+            </button>
+          </nav>
+        </aside>
+        <section aria-label="Blog articles" class="blog-results">
+          <div class="blog-controls">
+            <label class="blog-search">
+              <i aria-hidden="true" class="bi bi-search"></i>
+              <span class="visually-hidden">Search articles</span>
+              <input v-model="searchQuery" placeholder="Search titles, topics, and tags" type="search"/>
+            </label>
+            <p aria-live="polite" class="post-count">
+              {{ resultCountLabel }}
+            </p>
+          </div>
+          <div v-if="filteredPosts.length" class="post-list">
+            <BlogPostCard
+                v-for="post in filteredPosts"
+                :key="post.id"
+                :post="post"
+            />
+          </div>
+          <div v-else class="no-results">
+            <p>No articles match those filters.</p>
+            <button class="reset-filters" type="button" @click="resetFilters">
+              Clear search and filters
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -53,7 +65,7 @@
 import {computed, onMounted, ref} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/components/BlogPostCard.vue";
-import FilterTabs, {type TagFilterOption} from "@/components/FilterTabs.vue";
+import type {TagFilterOption} from "@/components/FilterTabs.vue";
 import {getBlogPosts} from "@/data/blog";
 import type {BlogPost} from "@/types/blog";
 import {EventCategory} from "@/types/event";
@@ -91,9 +103,9 @@ const filterOptions = computed<TagFilterOption[]>(() => {
     "writing",
   ];
 
-  return Array.from(counts.entries())
+  return [{key: "all", label: "All articles", count: posts.value.length}, ...Array.from(counts.entries())
       .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b))
-      .map(([key, count]) => ({key, label: categoryLabels[key as EventCategory | "writing"], count}));
+      .map(([key, count]) => ({key, label: categoryLabels[key as EventCategory | "writing"], count}))];
 });
 
 const filteredPosts = computed(() => {
@@ -133,7 +145,7 @@ onMounted(async () => {
 
 <style scoped>
 .blog-container {
-  max-width: 920px;
+  max-width: 1200px;
   padding-bottom: 4rem;
 }
 
@@ -155,10 +167,72 @@ onMounted(async () => {
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-align: right;
+}
+
+.blog-browser {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.category-sidebar {
+  position: sticky;
+  top: 1.5rem;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-right: 1px solid var(--border-color);
+}
+
+.category-title {
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.category-links {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.category-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.category-link:hover,
+.category-link[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  color: var(--color-primary);
+}
+
+.category-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.category-count {
+  opacity: 0.72;
+}
+
+.blog-results {
+  min-width: 0;
 }
 
 .blog-controls {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
   margin-bottom: 1.25rem;
 }
 
@@ -166,8 +240,9 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  flex: 1;
   max-width: 32rem;
-  margin-bottom: 1rem;
+  margin: 0;
   padding: 0.65rem 0.25rem;
   border-bottom: 1px solid var(--border-color);
   color: var(--text-secondary);
@@ -249,6 +324,34 @@ onMounted(async () => {
 @media (max-width: 575px) {
   .blog-container {
     padding-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .blog-browser {
+    display: block;
+  }
+
+  .category-sidebar {
+    position: static;
+    margin-bottom: 1.25rem;
+    padding: 0 0 0.75rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .category-links {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.35rem;
+  }
+
+  .category-link {
+    flex: 0 0 auto;
+  }
+
+  .blog-controls {
+    align-items: center;
   }
 }
 </style>
