@@ -2,7 +2,7 @@
 title: "SV Crash Course: A LaTeX tutorial on how SVs in osu!mania work"
 tags: [ osu!mania, Slider Velocity, Tutorial, LaTeX ]
 link: https://github.com/Eve-ning/SV-Crash-Course-LaTeX
-type: vsrg
+type: game
 excerpt: "A beginner-friendly visual-oriented LaTeX tutorial on how SVs in osu! work."
 ---
 

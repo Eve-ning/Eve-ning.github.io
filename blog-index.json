@@ -35,7 +35,7 @@
       "Audio Synchronization",
       "Input Latency"
     ],
-    "type": "vsrg"
+    "type": "game"
   },
   {
     "id": "2024-07-26-opal-v2",
@@ -77,7 +77,7 @@
       "Docker",
       "GitHub Actions"
     ],
-    "type": "vsrg"
+    "type": "game"
   },
   {
     "id": "2024-07-10-frdc",
@@ -105,7 +105,7 @@
       "Beatmap Design",
       "Difficulty Design"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://osu.ppy.sh/beatmapsets/2210134"
   },
   {
@@ -133,7 +133,7 @@
       "Difficulty Estimation",
       "Map Pooling"
     ],
-    "type": "vsrg"
+    "type": "game"
   },
   {
     "id": "2024-05-22-streamlit-reamberpy",
@@ -146,7 +146,7 @@
       "Python",
       "Streamlit"
     ],
-    "type": "vsrg"
+    "type": "game"
   },
   {
     "id": "2024-03-23-reamberpy",
@@ -159,7 +159,7 @@
       "Mapping Tools",
       "Python"
     ],
-    "type": "vsrg"
+    "type": "game"
   },
   {
     "id": "2024-01-01-osu-data",
@@ -172,7 +172,7 @@
       "Data Engineering",
       "Python"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://github.com/Eve-ning/osu-data"
   },
   {
@@ -200,6 +200,7 @@
       "CUDA",
       "Python"
     ],
+    "type": "project",
     "link": "https://github.com/Eve-ning/glcm-cupy"
   },
   {
@@ -213,7 +214,7 @@
       "Machine Learning",
       "PyTorch"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://github.com/Eve-ning/opal"
   },
   {
@@ -227,7 +228,7 @@
       "Difficulty Estimation",
       "Game Design"
     ],
-    "type": "vsrg"
+    "type": "game"
   },
   {
     "id": "2021-12-20-website-vue-2",
@@ -310,7 +311,7 @@
       "Machine Learning",
       "XGBoost"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://github.com/Eve-ning/ARXScore"
   },
   {
@@ -324,7 +325,7 @@
       "Python",
       "Django"
     ],
-    "type": "vsrg"
+    "type": "game"
   },
   {
     "id": "2020-12-21-numpy-as-strided-guide",
@@ -351,7 +352,7 @@
       "Beatmap Generation",
       "Python"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://www.youtube.com/watch?v=V5OMJpN00Js"
   },
   {
@@ -365,7 +366,7 @@
       "Slider Velocity",
       "C++"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://github.com/Eve-ning/reamber"
   },
   {
@@ -393,7 +394,7 @@
       "Mapping Tools",
       "R"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://evening.shinyapps.io/estear/"
   },
   {
@@ -407,7 +408,7 @@
       "Tutorial",
       "LaTeX"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://github.com/Eve-ning/SV-Crash-Course-LaTeX"
   },
   {
@@ -421,7 +422,7 @@
       "Machine Learning",
       "PyTorch"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://github.com/Eve-ning/ppshift_ml"
   },
   {
@@ -435,7 +436,7 @@
       "Mapping Tools",
       "C++"
     ],
-    "type": "vsrg",
+    "type": "game",
     "link": "https://github.com/Eve-ning/sv-tool"
   },
   {
