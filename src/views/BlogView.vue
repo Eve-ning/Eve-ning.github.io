@@ -64,14 +64,12 @@ const loadError = ref("");
 const searchQuery = ref("");
 const selectedType = ref("all");
 
-const categoryLabels: Record<EventCategory | "writing", string> = {
+const categoryLabels: Record<EventCategory, string> = {
   [EventCategory.GENERAL]: "General",
-  [EventCategory.VSRG]: "VSRG",
-  [EventCategory.GAME]: "Gaming",
+  [EventCategory.GAME]: "Games",
   [EventCategory.PROGRAMMING]: "Programming",
   [EventCategory.PROJECT]: "Projects",
   [EventCategory.ACHIEVEMENT]: "Achievements",
-  writing: "Writing",
 };
 
 const filterOptions = computed<TagFilterOption[]>(() => {

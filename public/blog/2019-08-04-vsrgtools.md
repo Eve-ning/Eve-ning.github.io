@@ -1,7 +1,7 @@
 ---
 title: "vsrgtools: R-Variant of re:amberPy"
 tags: [ osu!mania, VSRG, Mapping Tools, R ]
-type: vsrg
+type: game
 excerpt: "vsrgtools is the spin-off version of the amber tool suite, which are tools for osu!mania level-designers."
 link: https://evening.shinyapps.io/estear/
 ---

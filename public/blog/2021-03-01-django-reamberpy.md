@@ -1,7 +1,7 @@
 ---
 title: "Django - re:amberPy"
 tags: [ osu!mania, Mapping Tools, Python, Django ]
-type: vsrg
+type: game
 excerpt: "Using Django, with re:amberPy, I attempt to recreate re:amber GUI on the cloud for better accessibility."
 ---
 

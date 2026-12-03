@@ -1,7 +1,7 @@
 ---
 title: "Re:amberPy: VSRG Toolbox in Python"
 tags: [ osu!mania, VSRG, Mapping Tools, Python ]
-type: vsrg
+type: game
 excerpt: "VSRG game-file editing toolkit on Python"
 ---
 
