@@ -14,14 +14,12 @@
 
     <g v-else-if="section === 'gallery'">
       <path class="emblem-line" d="M27 63c11-15 23-21 37-21s26 6 37 21"/>
-      <path class="emblem-line" d="M27 65c11 15 23 21 37 21s26-6 37-21"/>
       <circle class="emblem-line" cx="64" cy="64" r="14"/>
     </g>
 
     <g v-else-if="section === 'blog'">
       <path class="emblem-line" d="m39 34 29-6 22 16v51l-27-8-24 8V34Z"/>
       <path class="emblem-line" d="M68 28v59m0-59v16h22"/>
-      <path class="emblem-line" d="m46 48 15-3m-15 16 15-3m-15 16 12-2m16-21 9-2m-9 16 9-2"/>
     </g>
 
     <g v-else>
@@ -29,7 +27,6 @@
       <circle class="emblem-fill" cx="36" cy="76" r="3.5"/>
       <circle class="emblem-fill" cx="64" cy="54" r="3.5"/>
       <circle class="emblem-fill" cx="92" cy="62" r="3.5"/>
-      <path class="emblem-line" d="M39 71V58m28-4V35m28 27V42"/>
     </g>
   </svg>
 </template>
