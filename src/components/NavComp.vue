@@ -72,6 +72,10 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   padding-left: clamp(1rem, 3vw, 2rem);
 }
 
+.navbar :deep(.navbar-nav) {
+  column-gap: clamp(0.65rem, 1.4vw, 1.1rem);
+}
+
 #logo {
   display: block;
   transition: opacity 0.2s ease, filter 0.3s ease;
@@ -103,7 +107,7 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 
 .navbar :deep(.nav-link) {
   position: relative;
-  padding: 0.65rem 0.8rem;
+  padding: 0.65rem 0.55rem;
   color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: var(--type-caption);
@@ -120,9 +124,9 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 
 .navbar :deep(.nav-link.active:not(.dropdown-toggle)::after) {
   position: absolute;
-  right: 0.8rem;
+  right: 0.55rem;
   bottom: 0.4rem;
-  left: 0.8rem;
+  left: 0.55rem;
   height: 1px;
   background: var(--color-primary);
   content: "";
@@ -168,6 +172,14 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 
   .navbar-collapse {
     padding: 0.75rem 0 0.25rem;
+  }
+
+  .navbar :deep(.navbar-nav) {
+    row-gap: 0.2rem;
+  }
+
+  .navbar :deep(.nav-link) {
+    padding: 0.7rem 0.55rem;
   }
 
   .theme-toggle-wrap {

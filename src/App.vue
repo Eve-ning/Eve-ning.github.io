@@ -14,10 +14,9 @@
       </filter>
     </svg>
     <div aria-hidden="true" class="app-grid-backdrop">
-      <svg class="app-lunar-watermark" preserveAspectRatio="xMidYMin meet" viewBox="0 0 800 640">
-        <circle class="lunar-orbit" cx="494" cy="320" r="245"/>
-        <path class="lunar-crescent" d="M565 167a78 78 0 1 1-50 138 64 64 0 1 0 50-138Z"/>
-      </svg>
+      <Transition name="emblem-fade">
+        <SiteEmblem :key="activeSection" :section="activeSection" class="app-route-watermark"/>
+      </Transition>
     </div>
     <div aria-hidden="true" class="app-grain"></div>
     <NavComp/>
@@ -35,11 +34,24 @@
 </template>
 
 <script setup lang="ts">
+import {computed} from "vue";
+import {useRoute} from "vue-router";
 import NavComp from "@/components/NavComp.vue";
 import FooterComp from "@/components/FooterComp.vue";
 import {useTheme} from "@/composables/useTheme";
+import SiteEmblem from "@/components/SiteEmblem.vue";
+import type {SiteSection} from "@/types/siteSection";
 
 const {isDark} = useTheme();
+const route = useRoute();
+
+const activeSection = computed<SiteSection>(() => {
+  const path = route.path.replace(/\/+$/, "") || "/";
+  if (path.startsWith("/gallery")) return "gallery";
+  if (path.startsWith("/blog")) return "blog";
+  if (path.startsWith("/vsrg")) return "vsrg";
+  return "home";
+});
 </script>
 
 <style>
@@ -105,30 +117,25 @@ body {
   content: "";
 }
 
-.app-lunar-watermark {
+.app-route-watermark {
   position: absolute;
   top: 4vh;
   right: -2vw;
-  width: min(72vw, 840px);
+  width: min(64vw, 760px);
   height: auto;
-  opacity: 0.34;
+  opacity: 0.16;
   color: var(--color-signature-deep);
   pointer-events: none;
 }
 
-.lunar-orbit {
-  fill: none;
-  stroke: currentColor;
-  stroke-opacity: 0.58;
-  stroke-width: 1;
+.emblem-fade-enter-active,
+.emblem-fade-leave-active {
+  transition: opacity 0.7s ease;
 }
 
-.lunar-crescent {
-  fill: currentColor;
-  fill-opacity: 0.06;
-  stroke: currentColor;
-  stroke-opacity: 0.72;
-  stroke-width: 1;
+.emblem-fade-enter-from,
+.emblem-fade-leave-to {
+  opacity: 0;
 }
 
 .app-grain {
@@ -156,7 +163,7 @@ html:not(.dark) .app-grain {
   opacity: 0.55;
 }
 
-html.dark .app-lunar-watermark {
+html.dark .app-route-watermark {
   color: var(--color-accent-highlight);
 }
 
@@ -205,7 +212,9 @@ html.dark .app-lunar-watermark {
 
 @media (prefers-reduced-motion: reduce) {
   .page-enter-active,
-  .page-leave-active {
+  .page-leave-active,
+  .emblem-fade-enter-active,
+  .emblem-fade-leave-active {
     transition: none;
   }
 }

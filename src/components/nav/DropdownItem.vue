@@ -3,6 +3,7 @@
     <a
         :id="`dropdown-${index}`"
         :class="{ active }"
+        :aria-current="active ? 'page' : undefined"
         aria-expanded="false"
         class="nav-link dropdown-toggle fw-bold"
         data-bs-toggle="dropdown"

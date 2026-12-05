@@ -8,6 +8,7 @@
         v-else-if="!link.external && link.href"
         :to="link.href"
         :aria-current="isActive ? 'page' : undefined"
+        :class="{active: isActive}"
         class="nav-link"
     >
       {{ link.name }}
@@ -34,13 +35,18 @@ const props = defineProps<Props>();
 const route = useRoute();
 
 const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+const matchesPath = (path: string, currentPath: string) => {
+  const normalizedPath = normalizePath(path);
+  return currentPath === normalizedPath
+      || (normalizedPath !== "/" && currentPath.startsWith(`${normalizedPath}/`));
+};
 const isActive = computed(() => {
   const currentPath = normalizePath(route.path);
   const paths = props.link.dropdown
       ? props.link.items?.map(item => item.href) ?? []
       : props.link.href ? [props.link.href] : [];
 
-  return paths.some(path => normalizePath(path) === currentPath);
+  return paths.some(path => matchesPath(path, currentPath));
 });
 
 const itemClasses = computed(() => ({
