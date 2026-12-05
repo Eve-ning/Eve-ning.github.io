@@ -70,22 +70,22 @@ onBeforeUnmount(() => {
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 28%);
+  border: 1px solid rgb(237 241 242 / 32%);
   border-radius: 999px;
-  background: rgb(0 0 0 / 45%);
-  color: #fff;
+  background: rgb(10 25 38 / 72%);
+  color: #edf1f2;
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .lightbox-close:hover {
-  background: rgb(0 0 0 / 70%);
+  background: rgb(10 25 38 / 92%);
   transform: scale(1.05);
 }
 
 .lightbox-close:focus-visible {
-  outline: 3px solid #fff;
+  outline: 2px solid #dfc38d;
   outline-offset: 3px;
 }
 

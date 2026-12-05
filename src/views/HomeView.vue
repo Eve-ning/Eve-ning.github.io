@@ -6,36 +6,15 @@
           preserveAspectRatio="xMidYMin slice"
           viewBox="0 0 1200 1500"
       >
-        <circle class="orbit-track orbit-track-outer" cx="600" cy="750" r="510"/>
-        <circle class="orbit-track orbit-track-inner" cx="600" cy="750" r="385"/>
-        <path class="orbit-line orbit-line-main" d="M-170 310 C 135 18 510 40 704 254 S 1110 501 1380 178"/>
-        <path class="orbit-line orbit-line-secondary" d="M-180 410 C 180 65 525 110 724 325 S 1120 600 1400 275"/>
-        <path class="orbit-line orbit-line-main" d="M-200 970 C 90 730 440 760 635 960 S 1070 1250 1400 900"/>
-        <path class="orbit-line orbit-line-secondary" d="M-180 1090 C 160 800 440 865 660 1050 S 1090 1360 1400 1030"/>
-        <circle class="orbit-node orbit-node-a" cx="278" cy="157" r="6"/>
-        <circle class="orbit-node orbit-node-b" cx="1003" cy="410" r="4"/>
-        <circle class="orbit-node orbit-node-c" cx="350" cy="844" r="5"/>
-        <circle class="orbit-node orbit-node-a" cx="914" cy="1171" r="6"/>
-      </svg>
-
-      <svg
-          class="home-visual home-visual-constellation"
-          preserveAspectRatio="xMidYMin slice"
-          viewBox="0 0 1200 1500"
-      >
-        <path class="constellation-line" d="M180 550 246 494 305 539 375 454 438 476"/>
-        <path class="constellation-line" d="M800 690 865 626 930 665 1003 582 1080 607"/>
-        <path class="constellation-line" d="M135 1240 202 1180 266 1218 329 1137"/>
-        <g class="constellation-stars">
-          <circle cx="180" cy="550" r="3"/><circle cx="246" cy="494" r="2"/>
-          <circle cx="305" cy="539" r="4"/><circle cx="375" cy="454" r="2"/>
-          <circle cx="438" cy="476" r="3"/><circle cx="800" cy="690" r="2"/>
-          <circle cx="865" cy="626" r="4"/><circle cx="930" cy="665" r="2"/>
-          <circle cx="1003" cy="582" r="3"/><circle cx="1080" cy="607" r="2"/>
-          <circle cx="135" cy="1240" r="2"/><circle cx="202" cy="1180" r="4"/>
-          <circle cx="266" cy="1218" r="2"/><circle cx="329" cy="1137" r="3"/>
+        <circle class="orbit-track orbit-track-outer" cx="1050" cy="285" r="420"/>
+        <circle class="orbit-track orbit-track-inner" cx="1050" cy="285" r="310"/>
+        <path class="orbit-line orbit-line-main" d="M-180 518 C 125 218 468 206 708 382 S 1090 636 1380 356"/>
+        <path class="orbit-line orbit-line-secondary" d="M-160 1120 C 175 866 430 885 678 1055 S 1075 1310 1390 1045"/>
+        <path class="calibration-line" d="M100 746 H1100 M728 118 V1382"/>
+        <path class="calibration-ticks" d="M720 282 H736 M720 518 H736 M720 746 H736 M720 972 H736 M720 1208 H736"/>
+        <g class="quiet-spark" transform="translate(728 382)">
+          <path d="M0 -9 C0 -2 2 0 9 0 C2 0 0 2 0 9 C0 2 -2 0 -9 0 C-2 0 0 -2 0 -9 Z"/>
         </g>
-        <path class="spark" d="M946 205v22m-11-11h22M208 900v16m-8-8h16M1015 1360v18m-9-9h18"/>
       </svg>
     </div>
     <div class="container home-container">
@@ -134,7 +113,7 @@ const minorProjectsEvents = MINOR_PROJECTS;
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: 1500px;
+  height: 1400px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -145,134 +124,58 @@ const minorProjectsEvents = MINOR_PROJECTS;
   left: 50%;
   display: block;
   width: min(100%, 1440px);
-  height: 1500px;
+  height: 1400px;
   transform: translateX(-50%);
-}
-
-.home-visual-orbits {
-  animation: orbit-drift 32s ease-in-out infinite alternate;
-}
-
-.home-visual-constellation {
-  animation: constellation-float 22s ease-in-out infinite alternate;
 }
 
 .orbit-line {
   fill: none;
-  stroke: var(--color-primary);
-  stroke-width: 1.2;
+  stroke: var(--color-signature-deep);
+  stroke-width: 0.8;
   vector-effect: non-scaling-stroke;
 }
 
 .orbit-track {
   fill: none;
-  stroke: var(--color-primary);
-  stroke-opacity: 0.08;
-  stroke-width: 1;
-  stroke-dasharray: 1 8;
+  stroke: var(--color-signature-deep);
+  stroke-opacity: 0.16;
+  stroke-width: 0.8;
+  stroke-dasharray: 2 7;
   vector-effect: non-scaling-stroke;
 }
 
 .orbit-track-inner {
-  stroke: var(--color-signature-deep);
-  stroke-opacity: 0.09;
-  stroke-dasharray: 2 12;
+  stroke-opacity: 0.12;
+  stroke-dasharray: 1 8;
 }
 
 .orbit-line-main {
-  stroke-opacity: 0.2;
-  stroke-dasharray: 2 9;
-  animation: orbit-flow 34s linear infinite;
+  stroke-opacity: 0.19;
+  stroke-dasharray: 3 8;
 }
 
 .orbit-line-secondary {
   stroke: var(--color-signature-deep);
   stroke-opacity: 0.14;
-  stroke-width: 1;
-  stroke-dasharray: 1 12;
-  animation: orbit-flow 46s linear infinite reverse;
+  stroke-width: 0.7;
+  stroke-dasharray: 2 10;
 }
 
-.orbit-node {
-  fill: var(--bg-page);
-  stroke: var(--color-primary);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-
-.orbit-node-a,
-.orbit-node-c {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: node-pulse 5s ease-in-out infinite alternate;
-}
-
-.orbit-node-b {
-  stroke: var(--color-signature-deep);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: node-pulse 7s ease-in-out -2s infinite alternate;
-}
-
-.constellation-line {
+.calibration-line,
+.calibration-ticks {
   fill: none;
   stroke: var(--color-signature-deep);
-  stroke-opacity: 0.2;
-  stroke-width: 1;
-  stroke-dasharray: 1 7;
+  stroke-opacity: 0.1;
+  stroke-width: 0.7;
+  stroke-dasharray: 2 7;
   vector-effect: non-scaling-stroke;
 }
 
-.constellation-stars {
-  fill: var(--color-primary);
-  fill-opacity: 0.5;
-}
-
-.spark {
-  fill: none;
+.quiet-spark {
   stroke: var(--color-primary);
-  stroke-opacity: 0.45;
-  stroke-width: 1.5;
+  stroke-opacity: 0.55;
+  stroke-width: 0.8;
   vector-effect: non-scaling-stroke;
-}
-
-@keyframes orbit-flow {
-  to {
-    stroke-dashoffset: -220;
-  }
-}
-
-@keyframes node-pulse {
-  to {
-    opacity: 0.35;
-    transform: scale(1.35);
-  }
-}
-
-@keyframes orbit-drift {
-  to {
-    transform: translateX(-50%) translateY(-18px) scale(1.015);
-  }
-}
-
-@keyframes constellation-float {
-  to {
-    transform: translateX(-50%) translateY(22px);
-  }
-}
-
-@keyframes entrance {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.98);
-    filter: blur(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
 }
 
 .home-container {
@@ -282,8 +185,11 @@ const minorProjectsEvents = MINOR_PROJECTS;
 }
 
 .home-page :deep(.hero-text) {
+  max-width: 900px;
   margin-bottom: 1.5rem;
   padding-top: 3.25rem;
+  padding-right: 0;
+  padding-left: 0;
 }
 
 .home-page :deep(.hero-title) {
@@ -296,32 +202,16 @@ const minorProjectsEvents = MINOR_PROJECTS;
 
 .home-intro {
   margin: 0 auto 3.5rem;
-  max-width: 820px;
-  padding: 0 1rem;
-  text-align: center;
-}
-
-.profile-list li {
-  animation: entrance 750ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.profile-list li:nth-child(1) {
-  animation-delay: 450ms;
-}
-
-.profile-list li:nth-child(2) {
-  animation-delay: 600ms;
-}
-
-.profile-list li:nth-child(3) {
-  animation-delay: 750ms;
+  max-width: 900px;
+  text-align: left;
 }
 
 .intro-label {
   margin-bottom: 1rem;
   color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -329,7 +219,7 @@ const minorProjectsEvents = MINOR_PROJECTS;
 .profile-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem;
   margin: 0;
   padding: 0;
@@ -343,14 +233,13 @@ const minorProjectsEvents = MINOR_PROJECTS;
   min-height: 2.5rem;
   padding: 0.4rem 0.25rem;
   color: var(--text-primary);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--type-body);
+  font-weight: 400;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .profile-link:hover {
-  transform: translateY(-2px);
   color: var(--color-primary);
 }
 
@@ -361,33 +250,13 @@ const minorProjectsEvents = MINOR_PROJECTS;
 
 .profile-arrow {
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--type-caption);
 }
 
 .home-content {
   max-width: 900px;
   margin: 0 auto;
   padding-bottom: 5rem;
-}
-
-.home-intro {
-  animation: entrance 850ms 250ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.home-section {
-  animation: entrance 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.home-section:nth-child(1) {
-  animation-delay: 500ms;
-}
-
-.home-section:nth-child(2) {
-  animation-delay: 750ms;
-}
-
-.home-section:nth-child(3) {
-  animation-delay: 1000ms;
 }
 
 .home-section + .home-section {
@@ -404,87 +273,21 @@ const minorProjectsEvents = MINOR_PROJECTS;
   gap: 0.6rem;
   margin: 0;
   color: var(--text-primary);
-  font-size: clamp(1.65rem, 3vw, 2rem);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-}
-
-.home-section :deep(.card-item) {
-  animation: entrance 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.home-section :deep(.card-item:nth-child(2)) {
-  animation-delay: 80ms;
-}
-
-.home-section :deep(.card-item:nth-child(3)) {
-  animation-delay: 160ms;
-}
-
-.home-section :deep(.card-item:nth-child(4)) {
-  animation-delay: 240ms;
-}
-
-.home-section :deep(.card-item:nth-child(5)) {
-  animation-delay: 320ms;
-}
-
-.home-section :deep(.card-item:nth-child(6)) {
-  animation-delay: 400ms;
-}
-
-.home-section :deep(.card-item:nth-child(7)) {
-  animation-delay: 480ms;
+  font-size: var(--type-section);
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .section-heading h2::before {
   background: transparent;
   color: var(--color-primary);
-  content: "✦";
+  content: "✧";
   font-size: 0.72em;
-  transform-origin: center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .section-heading h2::before {
-    animation: heading-star-twinkle 7s ease-in-out infinite;
-  }
-
-  .home-section:nth-child(2) .section-heading h2::before {
-    animation-delay: -2.3s;
-  }
-
-  .home-section:nth-child(3) .section-heading h2::before {
-    animation-delay: -4.6s;
-  }
-
-  @keyframes heading-star-twinkle {
-    0%, 100% {
-      opacity: 0.68;
-      transform: scale(0.94);
-    }
-
-    50% {
-      opacity: 1;
-      transform: scale(1.08);
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-visual-orbits,
-  .home-visual-constellation,
-  .orbit-line-main,
-  .orbit-line-secondary,
-  .orbit-node-a,
-  .orbit-node-b,
-  .orbit-node-c,
-  .home-intro,
-  .profile-list li,
-  .home-section,
-  .home-section :deep(.card-item),
-  .section-heading h2::before {
-    animation: none;
+  .profile-link {
+    transition: none;
   }
 }
 

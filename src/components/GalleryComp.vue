@@ -73,7 +73,7 @@ const openModal = (image: HeroImage & { src: string }) => {
   font: inherit;
   text-align: left;
   background: var(--bg-card);
-  border-radius: 1rem;
+  border-radius: 0.65rem;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   border: 1px solid var(--border-color);
@@ -131,7 +131,7 @@ const openModal = (image: HeroImage & { src: string }) => {
 }
 
 .gallery-item:hover .gallery-image {
-  transform: scale(1.1);
+  transform: scale(1.035);
 }
 
 .gallery-description {
@@ -141,8 +141,9 @@ const openModal = (image: HeroImage & { src: string }) => {
   align-items: center;
   gap: 0.65rem;
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: var(--type-body);
   font-weight: 500;
+  line-height: 1.45;
 }
 
 .gallery-description span {
@@ -175,7 +176,7 @@ const openModal = (image: HeroImage & { src: string }) => {
   .gallery-description {
     min-height: 3.5rem;
     padding: 0.75rem;
-    font-size: 0.85rem;
+    font-size: var(--type-body);
   }
 }
 

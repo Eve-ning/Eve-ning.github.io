@@ -51,7 +51,7 @@ const songs = EXPRESS_SONGS;
   flex-direction: column;
   padding: clamp(1.25rem, 3vw, 1.75rem);
   background: var(--bg-card);
-  border-radius: 1rem;
+  border-radius: 0.65rem;
   border: 1px solid var(--border-color);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -72,33 +72,38 @@ const songs = EXPRESS_SONGS;
 
 .song-number {
   color: var(--color-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.14em;
 }
 
 .song-stage {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: 0.25rem;
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--type-caption);
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .song-title {
   margin-bottom: 0.35rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-weight: 500;
   color: var(--text-primary);
-  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-size: var(--type-body);
   line-height: 1.25;
 }
 
 .song-artist {
   margin-bottom: 1rem;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
@@ -106,6 +111,7 @@ const songs = EXPRESS_SONGS;
   flex: 1;
   margin-bottom: 1.25rem;
   color: var(--text-secondary);
+  font-size: var(--type-body);
   line-height: 1.65;
 }
 
@@ -117,8 +123,10 @@ const songs = EXPRESS_SONGS;
   padding-top: 1rem;
   border-top: 1px solid var(--border-color);
   color: var(--text-primary);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--type-caption);
+  font-weight: 400;
+  font-family: var(--font-body);
+  letter-spacing: 0.04em;
 }
 
 .song-version i {
@@ -128,10 +136,6 @@ const songs = EXPRESS_SONGS;
 @media (max-width: 575px) {
   .express-container {
     padding-bottom: 3rem;
-  }
-
-  .song-description {
-    font-size: 0.95rem;
   }
 }
 </style>

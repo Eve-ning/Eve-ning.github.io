@@ -91,8 +91,11 @@ const filteredPatterns = computed(() => {
 .pattern-sidebar-title {
   margin-bottom: 0.75rem;
   color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .pattern-category-links {
@@ -109,7 +112,7 @@ const filteredPatterns = computed(() => {
   border-radius: 0.35rem;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--type-body);
   text-align: left;
   cursor: pointer;
 }
@@ -150,7 +153,7 @@ const filteredPatterns = computed(() => {
   justify-content: center;
   padding: 1.1rem;
   border: 1px solid var(--border-color);
-  border-radius: 1rem;
+  border-radius: 0.65rem;
   background: var(--bg-card);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }

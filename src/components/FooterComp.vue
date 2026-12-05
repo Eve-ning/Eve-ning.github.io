@@ -57,7 +57,10 @@ const links: FooterLink[] = [
 
 .footer-note {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .footer-links {

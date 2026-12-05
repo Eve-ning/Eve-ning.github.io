@@ -94,9 +94,9 @@ const visibleItems = computed(() =>
 .card-item {
   display: flex;
   gap: 0.9rem;
-  padding: 0.95rem;
+  padding: 1rem 1.1rem;
   background: var(--bg-secondary);
-  border-radius: 0.75rem;
+  border-radius: 0.55rem;
   text-decoration: none;
   color: inherit;
   border: 1px solid var(--border-color);
@@ -129,6 +129,21 @@ const visibleItems = computed(() =>
   transition: all 0.2s ease;
 }
 
+.event-icon--general,
+.event-icon--vsrg {
+  color: var(--color-signature-deep);
+}
+
+.event-icon--game,
+.event-icon--achievement {
+  color: var(--color-primary);
+}
+
+.event-icon--programming,
+.event-icon--project {
+  color: var(--text-secondary);
+}
+
 .card-list-cards .card-item-link:hover .card-icon {
   transform: scale(1.05);
 }
@@ -138,8 +153,9 @@ const visibleItems = computed(() =>
 }
 
 .card-title {
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  font-weight: 500;
   color: var(--text-primary);
   line-height: 1.3;
 }
@@ -159,12 +175,16 @@ const visibleItems = computed(() =>
 }
 
 .card-link, .card-date {
-  font-size: 0.8125rem;
+  font-size: var(--type-caption);
 }
 
 .card-date {
   margin-top: 0.45rem;
   color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .card-date i {
@@ -177,7 +197,11 @@ const visibleItems = computed(() =>
   gap: 0.25rem;
   margin-top: 0.55rem;
   color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
   font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -192,8 +216,8 @@ const visibleItems = computed(() =>
   margin: 1rem 0 0 2.25rem;
   padding: 0.4rem 0;
   color: var(--color-primary);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--type-body);
+  font-weight: 500;
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -272,11 +296,11 @@ const visibleItems = computed(() =>
 }
 
 .card-item-feature .card-title {
-  font-size: 1.05rem;
+  font-size: var(--type-body);
 }
 
 .card-item-feature .card-description {
-  font-size: 0.9rem;
+  font-size: var(--type-body);
 }
 
 .card-list-compact {
@@ -305,7 +329,7 @@ const visibleItems = computed(() =>
 }
 
 .card-item-compact .card-title {
-  font-size: 0.95rem;
+  font-size: var(--type-body);
 }
 
 .card-item-compact .card-link {

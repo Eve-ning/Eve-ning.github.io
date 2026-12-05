@@ -31,6 +31,7 @@ import type {PropType} from "vue";
 import {PATTERN_META} from "@/data/vsrg.pattern";
 import type {PatternContent} from "@/types/vsrg.pattern";
 import {drawPattern as renderPattern} from "@/utils/patternCanvas";
+import {useTheme} from "@/composables/useTheme";
 
 // Props
 const props = defineProps({
@@ -44,6 +45,7 @@ const props = defineProps({
   },
   ix: Number,
 });
+const {isDark} = useTheme();
 
 // Template references
 const canvasElement = ref<HTMLCanvasElement>();
@@ -120,7 +122,7 @@ onMounted(() => {
   draw();
 });
 
-watch(() => [props.width, props.pattern] as const, draw, {flush: "post"});
+watch([() => props.width, () => props.pattern, isDark], draw, {flush: "post"});
 onUnmounted(() => {
   if (animationFrame) window.cancelAnimationFrame(animationFrame);
 });
@@ -136,14 +138,18 @@ onUnmounted(() => {
 
 .pattern-number {
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.06em;
 }
 
 .pattern-keys {
   color: var(--color-primary);
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 
 .pattern-tags {
@@ -157,10 +163,12 @@ onUnmounted(() => {
 .pattern-tag {
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: 0.25rem;
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  letter-spacing: 0.03em;
   line-height: 1.2;
 }
 

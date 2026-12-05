@@ -164,9 +164,11 @@ onMounted(async () => {
 .post-count {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .blog-browser {
@@ -186,8 +188,11 @@ onMounted(async () => {
 .category-title {
   margin-bottom: 0.75rem;
   color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .category-links {
@@ -204,7 +209,7 @@ onMounted(async () => {
   border-radius: 0.35rem;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--type-caption);
   text-align: left;
   cursor: pointer;
 }
@@ -291,7 +296,7 @@ onMounted(async () => {
   border: 0;
   background: transparent;
   color: var(--color-primary);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -306,7 +311,7 @@ onMounted(async () => {
   margin-bottom: 4rem;
   padding: 2rem;
   border: 1px solid var(--border-color);
-  border-radius: 1rem;
+  border-radius: 0.65rem;
   background: var(--bg-card);
   color: var(--text-secondary);
   text-align: center;

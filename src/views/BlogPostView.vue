@@ -134,7 +134,7 @@ watch(
 }
 
 .error h2 {
-  color: #dc3545;
+  color: var(--color-danger);
   margin-bottom: 1rem;
 }
 
@@ -175,8 +175,11 @@ watch(
 .toc-title {
   margin-bottom: 0.75rem;
   color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .toc-links {
@@ -190,7 +193,7 @@ watch(
   padding: 0.3rem 0.5rem 0.3rem calc((var(--heading-level) - 1) * 0.5rem);
   border-radius: 0.35rem;
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
   line-height: 1.4;
   text-decoration: none;
   text-overflow: ellipsis;
@@ -219,8 +222,8 @@ watch(
   color: var(--color-primary);
   text-decoration: none;
   margin-bottom: 2rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--type-caption);
+  font-weight: 500;
   transition: color 0.2s;
 }
 
@@ -236,11 +239,12 @@ watch(
 
 .post-title {
   max-width: 800px;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: var(--type-display);
   line-height: 1.12;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 400;
   color: var(--text-primary);
-  letter-spacing: -0.035em;
+  letter-spacing: 0.02em;
   margin-bottom: 1.25rem;
 }
 
@@ -257,7 +261,9 @@ watch(
   align-items: center;
   gap: 0.45rem;
   padding-top: 0.35rem;
-  font-size: 0.9rem;
+  font-size: var(--type-caption);
+  font-family: var(--font-body);
+  letter-spacing: 0.05em;
 }
 
 .post-tags {
@@ -270,8 +276,10 @@ watch(
   background: var(--bg-secondary);
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
-  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  letter-spacing: 0.03em;
   color: var(--text-secondary);
 }
 
@@ -279,7 +287,7 @@ watch(
   max-width: 760px;
   margin: 1.5rem 0 0;
   color: var(--text-secondary);
-  font-size: 1.15rem;
+  font-size: var(--type-body);
   line-height: 1.65;
 }
 
@@ -291,10 +299,6 @@ watch(
   .post-header {
     margin-bottom: 1.5rem;
     padding-bottom: 1.25rem;
-  }
-
-  .post-excerpt {
-    font-size: 1.05rem;
   }
 }
 
@@ -317,14 +321,14 @@ watch(
   .toc-mobile summary {
     padding: 0.75rem 0;
     color: var(--text-primary);
-    font-size: 0.9rem;
-    font-weight: 700;
+    font-size: var(--type-body);
+    font-weight: 500;
     cursor: pointer;
   }
 
   .toc-mobile summary span {
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--type-caption);
     font-weight: 400;
   }
 

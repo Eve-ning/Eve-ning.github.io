@@ -29,15 +29,16 @@ withDefaults(defineProps<Props>(), {
 <style scoped>
 .event-feed-section {
   background: var(--bg-card);
-  border-radius: 1rem;
+  border-radius: 0.65rem;
   padding: 1.5rem;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-card);
 }
 
 .section-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: var(--type-section);
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
   margin-bottom: 1rem;
   padding-bottom: 0.9rem;
@@ -48,7 +49,7 @@ withDefaults(defineProps<Props>(), {
 }
 
 .section-title i {
-  font-size: 1.125rem;
+  font-size: var(--type-body);
   color: var(--color-primary);
 }
 

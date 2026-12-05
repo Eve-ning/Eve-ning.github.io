@@ -28,6 +28,10 @@ The production build is written to `docs/`. The GitHub Actions workflow publishe
 
 Pull requests and pushes to `main` run lint, type-check, and production-build checks in GitHub Actions.
 
+## Design system
+
+The shared Observatory palette and four typography sizes are defined in `src/assets/theme.css`. Cormorant Garamond is reserved for large editorial titles; Inter is used for body text, small headings, metadata, and UI. The theme toggle keeps the dark Observatory and light archival palettes. `design.html` is a local visual reference and is not included in the production build.
+
 ## Authoring content
 
 ### Blog posts
@@ -38,7 +42,7 @@ Create a dated Markdown post with a starter template:
 npm run new:post -- "A title for the post"
 ```
 
-This creates `public/blog/YYYY-MM-DD-a-title-for-the-post.md` with YAML frontmatter and a short outline. Edit the file in IntelliJ; `title` is required, while `excerpt`, `tags`, `type`, and `link` are optional. Use one of `general`, `vsrg`, `game`, `programming`, `project`, or `achievement` for `type`.
+This creates `public/blog/YYYY-MM-DD-a-title-for-the-post.md` with YAML frontmatter and a short outline. Edit the file in your editor; `title` is required, while `excerpt`, `tags`, `type`, and `link` are optional. Use one of `general`, `vsrg`, `game`, `programming`, `project`, or `achievement` for `type`.
 
 The blog index is generated from every Markdown file in `public/blog`; there is no separate post-ID registry to update. The index is prepared automatically by the dev server and production build. To check content without building, run:
 
@@ -77,6 +81,6 @@ Write descriptions as ordinary Markdown after the closing frontmatter delimiter.
 
 Run `npm run content:check` to validate all local content. The same check runs before the build and type-check.
 
-## IntelliJ IDEA
+## Zed
 
-Open the repository as a project and select one of the shared configurations in the Run menu: **Dev Server**, **Production Build**, **Lint**, or **Type Check**. These configurations use the npm scripts in `package.json`; make sure IntelliJ has a Node.js interpreter configured for the project.
+Open the repository in Zed and run `task: spawn` to select **Dev Server**, **Production Build**, **Lint**, or **Type Check**. These project tasks are defined in `.zed/tasks.json` and use the npm scripts in `package.json`; make sure Node.js and npm are available in Zed's terminal environment.

@@ -61,7 +61,8 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   position: relative;
   z-index: 10;
   border-bottom: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+  background: color-mix(in srgb, var(--bg-page) 94%, transparent);
+  backdrop-filter: blur(12px);
 }
 
 .nav-container {
@@ -104,12 +105,33 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   position: relative;
   padding: 0.65rem 0.8rem;
   color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   transition: color 0.2s ease;
 }
 
 .navbar :deep(.nav-link:hover),
 .navbar :deep(.nav-link.active) {
   color: var(--color-primary);
+}
+
+.navbar :deep(.nav-link.active:not(.dropdown-toggle)::after) {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.4rem;
+  left: 0.8rem;
+  height: 1px;
+  background: var(--color-primary);
+  content: "";
+}
+
+.navbar :deep(.nav-link:focus-visible) {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .navbar :deep(.dropdown-menu) {

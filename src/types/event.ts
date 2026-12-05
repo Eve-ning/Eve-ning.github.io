@@ -28,32 +28,32 @@ export interface CategoryConfig {
 export const CATEGORY_CONFIGS: Record<EventCategory, CategoryConfig> = {
     [EventCategory.GENERAL]: {
         icon: 'bi-calendar-event',
-        iconColor: 'text-info',
-        color: '#0dcaf0'
+        iconColor: 'event-icon--general',
+        color: '#3d6870'
     },
     [EventCategory.VSRG]: {
         icon: 'bi-music-note-list',
-        iconColor: 'text-primary',
-        color: '#0d6efd'
+        iconColor: 'event-icon--vsrg',
+        color: '#668f99'
     },
     [EventCategory.GAME]: {
         icon: 'bi-controller',
-        iconColor: 'text-primary',
-        color: '#0d6efd'
+        iconColor: 'event-icon--game',
+        color: '#9e7b47'
     },
     [EventCategory.PROGRAMMING]: {
         icon: 'bi-code-slash',
-        iconColor: 'text-success',
-        color: '#198754'
+        iconColor: 'event-icon--programming',
+        color: '#70877a'
     },
     [EventCategory.PROJECT]: {
         icon: 'bi-code-square',
-        iconColor: 'text-secondary',
-        color: '#6c757d'
+        iconColor: 'event-icon--project',
+        color: '#758b91'
     },
     [EventCategory.ACHIEVEMENT]: {
         icon: 'bi-trophy',
-        iconColor: 'text-warning',
-        color: '#ffc107'
+        iconColor: 'event-icon--achievement',
+        color: '#c9a96e'
     }
 };

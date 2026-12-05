@@ -83,7 +83,7 @@ const categoryLabel = computed(() => {
 <style scoped>
 .blog-post-card {
   border: 1px solid var(--border-color);
-  border-radius: 1rem;
+  border-radius: 0.65rem;
   padding: clamp(1.25rem, 3vw, 1.75rem);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   background: var(--bg-card);
@@ -113,15 +113,18 @@ const categoryLabel = computed(() => {
   gap: 0.4rem;
   margin-bottom: 0.6rem;
   color: var(--color-primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--type-caption);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .post-title {
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
-  font-weight: 700;
+  font-size: var(--type-body);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
   margin: 0;
   color: var(--text-primary);
   line-height: 1.25;
@@ -145,8 +148,10 @@ const categoryLabel = computed(() => {
 }
 
 .post-date {
-  font-size: 0.875rem;
   color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  letter-spacing: 0.04em;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -177,8 +182,10 @@ const categoryLabel = computed(() => {
   background: var(--bg-secondary);
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
-  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  letter-spacing: 0.03em;
   color: var(--text-secondary);
 }
 
@@ -191,7 +198,7 @@ const categoryLabel = computed(() => {
 
 .post-link-icon {
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -209,8 +216,8 @@ const categoryLabel = computed(() => {
   align-items: center;
   gap: 0.4rem;
   color: var(--color-primary);
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 500;
   text-decoration: none;
 }
 

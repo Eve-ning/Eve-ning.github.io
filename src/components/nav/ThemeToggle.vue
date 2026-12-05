@@ -38,7 +38,7 @@ defineEmits<{ toggle: [] }>();
 }
 
 .theme-toggle:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 </style>

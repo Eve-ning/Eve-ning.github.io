@@ -75,14 +75,14 @@ const emit = defineEmits<{
   border-radius: 0.35rem 0.35rem 0 0;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: var(--type-caption);
+  font-weight: 500;
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .filter-tabs-option span {
-  font-size: 0.7rem;
+  font-size: var(--type-caption);
   opacity: 0.72;
 }
 

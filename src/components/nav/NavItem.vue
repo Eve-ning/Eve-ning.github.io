@@ -8,7 +8,7 @@
         v-else-if="!link.external && link.href"
         :to="link.href"
         :aria-current="isActive ? 'page' : undefined"
-        class="nav-link fw-bold"
+        class="nav-link"
     >
       {{ link.name }}
     </router-link>

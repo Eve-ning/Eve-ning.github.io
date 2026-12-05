@@ -148,7 +148,7 @@ export const createMarkdownRenderer = (): ReturnType<typeof MarkdownIt> => {
     // Add KaTeX for math rendering
     md.use(markdownItKatex, {
         throwOnError: false,
-        errorColor: '#cc0000'
+        errorColor: 'var(--color-danger)'
     });
 
     // Add footnote support

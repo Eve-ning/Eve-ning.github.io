@@ -2,7 +2,6 @@ import type {PatternContent} from "@/types/vsrg.pattern";
 
 const DISPLAY_HEIGHT_RATIO = 0.9;
 const REPEAT_GAP_RATIO = 0.18;
-const RECEPTOR_COLOR = "#0b8d92";
 const COLUMN_THICKNESS = 0.92;
 const ROW_THICKNESS = 0.6;
 const LONG_NOTE_THICKNESS = 0.7;
@@ -10,17 +9,34 @@ const MIN_NOTE_HEIGHT = 20;
 const COLUMN_SEPARATOR_LINE_WIDTH = 0.5;
 const COLUMN_SEPARATOR_OPACITY = 0.8;
 
-const COLORS = {
-    GRID_BACKGROUND_EVEN: "#7f7f7f",
-    GRID_BACKGROUND_ODD: "#a7a7a7",
-    GRID_LINE: "#828282",
-    COLUMN_SEPARATOR: "#9a9a9a",
-    NOTE_STROKE: "#222",
-    NOTE_RED: "#ff4444",
-    NOTE_GREEN: "#5eff5e",
-    NOTE_BLUE: "#5fa9ff",
-    NOTE_EMPTY: "rgba(255,255,255,0)",
-} as const;
+interface PatternColors {
+    gridBackgroundEven: string;
+    gridBackgroundOdd: string;
+    gridLine: string;
+    columnSeparator: string;
+    noteStroke: string;
+    noteRed: string;
+    noteGreen: string;
+    noteBlue: string;
+    primary: string;
+}
+
+const readPatternColors = (canvas: HTMLCanvasElement): PatternColors => {
+    const styles = getComputedStyle(canvas);
+    const read = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback;
+
+    return {
+        gridBackgroundEven: read("--pattern-grid-even", "#e4e9e9"),
+        gridBackgroundOdd: read("--pattern-grid-odd", "#d7dede"),
+        gridLine: read("--pattern-grid-line", "#b6c4c6"),
+        columnSeparator: read("--pattern-column-line", "#a4b5b8"),
+        noteStroke: read("--pattern-note-stroke", "#263d44"),
+        noteRed: read("--pattern-note-red", "#b8645d"),
+        noteGreen: read("--pattern-note-green", "#668d73"),
+        noteBlue: read("--pattern-note-blue", "#5d82a4"),
+        primary: read("--color-primary", "#75572d"),
+    };
+};
 
 type NoteType = " " | "o" | "R" | "G" | "B" | "X" | "^" | "|";
 
@@ -41,18 +57,19 @@ export const drawPattern = (
     const canvasWidth = canvas.width;
     const viewportHeight = canvas.height * DISPLAY_HEIGHT_RATIO;
     const repeatHeight = scrolling ? viewportHeight * (1 + REPEAT_GAP_RATIO) : viewportHeight;
+    const colors = readPatternColors(canvas);
     context.save();
     context.beginPath();
     context.rect(0, 0, canvasWidth, viewportHeight);
     context.clip();
     if (scrolling) {
         const tileOffset = scrollOffset % repeatHeight;
-        drawPatternTile(context, pattern, canvasWidth, viewportHeight, tileOffset - repeatHeight);
-        drawPatternTile(context, pattern, canvasWidth, viewportHeight, tileOffset);
+        drawPatternTile(context, pattern, canvasWidth, viewportHeight, tileOffset - repeatHeight, colors);
+        drawPatternTile(context, pattern, canvasWidth, viewportHeight, tileOffset, colors);
     } else {
-        drawPatternTile(context, pattern, canvasWidth, viewportHeight, 0);
+        drawPatternTile(context, pattern, canvasWidth, viewportHeight, 0, colors);
     }
-    drawReceptor(context, canvasWidth, viewportHeight);
+    drawReceptor(context, canvasWidth, viewportHeight, colors);
     context.restore();
 };
 
@@ -62,26 +79,26 @@ const drawPatternTile = (
     canvasWidth: number,
     canvasHeight: number,
     tileOffset: number,
+    colors: PatternColors,
 ): void => {
     const columnWidth = canvasWidth / pattern.keys;
     const rowHeight = canvasHeight / pattern.data.length;
 
     context.save();
     context.translate(0, tileOffset);
-    context.fillStyle = "#BBB";
-    context.strokeStyle = COLORS.NOTE_STROKE;
-    drawColumnSeparators(context, canvasHeight, columnWidth, pattern.keys);
+    context.strokeStyle = colors.noteStroke;
+    drawColumnSeparators(context, canvasHeight, columnWidth, pattern.keys, colors);
 
     pattern.data.forEach((row, rowIndex) => {
-        drawGridLine(context, canvasWidth, rowHeight, rowIndex, pattern.data.length, pattern.lines);
+        drawGridLine(context, canvasWidth, rowHeight, rowIndex, pattern.data.length, pattern.lines, colors);
         Array.from(row).forEach((note, columnIndex) => {
             context.lineWidth = 1;
             context.fillStyle = columnIndex % 2 === 0
-                ? COLORS.GRID_BACKGROUND_EVEN
-                : COLORS.GRID_BACKGROUND_ODD;
+                ? colors.gridBackgroundEven
+                : colors.gridBackgroundOdd;
 
             if (note !== " ") {
-                drawNote(context, note as NoteType, rowIndex, columnIndex, columnWidth, rowHeight);
+                drawNote(context, note as NoteType, rowIndex, columnIndex, columnWidth, rowHeight, colors);
             }
         });
     });
@@ -92,15 +109,13 @@ const drawReceptor = (
     context: CanvasRenderingContext2D,
     canvasWidth: number,
     viewportHeight: number,
+    colors: PatternColors,
 ): void => {
     const y = viewportHeight - 2;
-    const accent = getComputedStyle(context.canvas).getPropertyValue("--color-primary").trim() || RECEPTOR_COLOR;
     context.save();
-    context.strokeStyle = accent;
-    context.lineWidth = 4;
+    context.strokeStyle = colors.primary;
+    context.lineWidth = 1.5;
     context.lineCap = "round";
-    context.shadowColor = accent;
-    context.shadowBlur = 7;
     context.beginPath();
     context.moveTo(2, y);
     context.lineTo(canvasWidth - 2, y);
@@ -113,9 +128,10 @@ const drawColumnSeparators = (
     canvasHeight: number,
     columnWidth: number,
     columnCount: number,
+    colors: PatternColors,
 ): void => {
     context.lineWidth = COLUMN_SEPARATOR_LINE_WIDTH;
-    context.strokeStyle = COLORS.COLUMN_SEPARATOR;
+    context.strokeStyle = colors.columnSeparator;
     context.globalAlpha = COLUMN_SEPARATOR_OPACITY;
 
     for (let column = 1; column < columnCount; column++) {
@@ -136,11 +152,12 @@ const drawGridLine = (
     rowIndex: number,
     totalRows: number,
     lineInterval: number,
+    colors: PatternColors,
 ): void => {
     if (!lineInterval || (totalRows - rowIndex - 1) % lineInterval === 0) {
         context.lineWidth = 1;
         context.beginPath();
-        context.strokeStyle = COLORS.GRID_LINE;
+        context.strokeStyle = colors.gridLine;
         const y = (rowIndex + 1) * rowHeight;
         context.moveTo(0, y);
         context.lineTo(canvasWidth, y);
@@ -155,16 +172,17 @@ const drawNote = (
     columnIndex: number,
     columnWidth: number,
     rowHeight: number,
+    colors: PatternColors,
 ): void => {
     context.beginPath();
-    context.strokeStyle = COLORS.NOTE_STROKE;
+    context.strokeStyle = colors.noteStroke;
 
     if (noteType === "|" || noteType === "^") {
-        drawLongNoteBody(context, rowIndex, columnIndex, columnWidth, rowHeight);
+        drawLongNoteBody(context, rowIndex, columnIndex, columnWidth, rowHeight, colors);
     }
 
     if (NOTE_HEADS.has(noteType)) {
-        drawNoteHead(context, noteType, rowIndex, columnIndex, columnWidth, rowHeight);
+        drawNoteHead(context, noteType, rowIndex, columnIndex, columnWidth, rowHeight, colors);
     }
 };
 
@@ -174,6 +192,7 @@ const drawLongNoteBody = (
     columnIndex: number,
     columnWidth: number,
     rowHeight: number,
+    colors: PatternColors,
 ): void => {
     const xOffset = columnWidth * (1 - COLUMN_THICKNESS) / 2
         + columnWidth * (1 - LONG_NOTE_THICKNESS) / 2;
@@ -182,6 +201,7 @@ const drawLongNoteBody = (
     const width = columnWidth * COLUMN_THICKNESS * LONG_NOTE_THICKNESS;
 
     context.fillRect(x, y, width, rowHeight);
+    context.strokeStyle = colors.noteStroke;
     context.moveTo(x, y);
     context.lineTo(x, y + rowHeight);
     context.moveTo(x + width, y);
@@ -196,30 +216,31 @@ const drawNoteHead = (
     columnIndex: number,
     columnWidth: number,
     rowHeight: number,
+    colors: PatternColors,
 ): void => {
     const x = columnIndex * columnWidth + columnWidth * (1 - COLUMN_THICKNESS) / 2;
     const y = (rowIndex + 1) * rowHeight;
     const width = columnWidth * COLUMN_THICKNESS;
     const height = Math.min(-rowHeight * ROW_THICKNESS, -MIN_NOTE_HEIGHT);
-    const colors = getNoteColors(noteType);
+    const noteColors = getNoteColors(noteType, colors);
 
-    context.fillStyle = colors.fillStyle;
-    context.strokeStyle = colors.strokeStyle;
+    context.fillStyle = noteColors.fillStyle;
+    context.strokeStyle = noteColors.strokeStyle;
     context.fillRect(x, y, width, height);
     context.strokeRect(x, y, width, height);
 };
 
-const getNoteColors = (noteType: NoteType): { fillStyle: string; strokeStyle: string } => {
+const getNoteColors = (noteType: NoteType, colors: PatternColors): { fillStyle: string; strokeStyle: string } => {
     switch (noteType) {
         case "R":
-            return {fillStyle: COLORS.NOTE_RED, strokeStyle: COLORS.NOTE_STROKE};
+            return {fillStyle: colors.noteRed, strokeStyle: colors.noteStroke};
         case "G":
-            return {fillStyle: COLORS.NOTE_GREEN, strokeStyle: COLORS.NOTE_STROKE};
+            return {fillStyle: colors.noteGreen, strokeStyle: colors.noteStroke};
         case "B":
-            return {fillStyle: COLORS.NOTE_BLUE, strokeStyle: COLORS.NOTE_STROKE};
+            return {fillStyle: colors.noteBlue, strokeStyle: colors.noteStroke};
         case "X":
-            return {fillStyle: COLORS.NOTE_EMPTY, strokeStyle: COLORS.GRID_LINE};
+            return {fillStyle: "rgba(255,255,255,0)", strokeStyle: colors.gridLine};
         default:
-            return {fillStyle: COLORS.GRID_BACKGROUND_ODD, strokeStyle: COLORS.NOTE_STROKE};
+            return {fillStyle: colors.gridBackgroundOdd, strokeStyle: colors.noteStroke};
     }
 };

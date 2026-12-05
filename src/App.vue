@@ -2,7 +2,14 @@
   <div id="app" :data-bs-theme="isDark ? 'dark' : 'light'"
        class="d-flex flex-column min-vh-100 m-0 p-0"
   >
+    <svg aria-hidden="true" class="texture-filter">
+      <filter id="mineral-grain">
+        <feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/>
+        <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0"/>
+      </filter>
+    </svg>
     <div aria-hidden="true" class="app-grid-backdrop"></div>
+    <div aria-hidden="true" class="app-grain"></div>
     <NavComp/>
     <main class="flex-grow-1">
       <router-view v-slot="{ Component }">
@@ -30,7 +37,7 @@ const {isDark} = useTheme();
 #app {
   position: relative;
   isolation: isolate;
-  font-family: "Segoe UI", serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: var(--text-primary);
@@ -38,16 +45,62 @@ const {isDark} = useTheme();
   min-height: 100vh;
 }
 
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+#app h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+#app h2,
+#app h3,
+#app h4,
+#app h5,
+#app h6 {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.texture-filter {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 .app-grid-backdrop {
   position: fixed;
   z-index: 0;
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    color-mix(in srgb, var(--color-primary) 8%, transparent),
-    transparent 58%
-  );
+  background:
+    radial-gradient(ellipse at 50% 12%, color-mix(in srgb, var(--color-signature-deep) 10%, transparent), transparent 58%),
+    radial-gradient(ellipse at center, transparent 56%, color-mix(in srgb, var(--text-primary) 8%, transparent) 100%);
+  pointer-events: none;
+}
+
+.app-grid-backdrop::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-signature-deep) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-signature-deep) 12%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  content: "";
+}
+
+.app-grain {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  filter: url("#mineral-grain");
+  opacity: 0.8;
+  mix-blend-mode: soft-light;
   pointer-events: none;
 }
 
@@ -57,25 +110,7 @@ const {isDark} = useTheme();
   z-index: 1;
 }
 
-.app-grid-backdrop::before {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-primary) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-primary) 5%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-  animation: app-grid-drift 30s ease-in-out infinite alternate;
-  content: "";
-}
-
-@keyframes app-grid-drift {
-  to {
-    background-position: 24px 24px, 24px 24px;
-  }
-}
-
 #nav a {
-  font-weight: bold;
   color: var(--text-primary);
 }
 
@@ -119,9 +154,21 @@ const {isDark} = useTheme();
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .app-grid-backdrop::before {
-    animation: none;
-  }
+#app .btn-primary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-bg: var(--bg-secondary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-primary-hover);
+  --bs-btn-hover-bg: var(--color-signature-soft);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-signature-soft);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+  --bs-btn-focus-shadow-rgb: 201, 169, 110;
+}
+
+::selection {
+  color: var(--bg-page);
+  background: var(--color-primary);
 }
 </style>
