@@ -82,7 +82,7 @@ withDefaults(defineProps<Props>(), {
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: var(--type-display);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.025em;
   line-height: 1.08;
 }

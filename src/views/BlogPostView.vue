@@ -254,7 +254,7 @@ watch(
   font-size: var(--type-display);
   line-height: 1.12;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-primary);
   letter-spacing: 0.02em;
   margin-bottom: 1rem;

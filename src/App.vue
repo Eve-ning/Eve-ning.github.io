@@ -64,7 +64,7 @@ body {
 
 #app h1 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 #app h2,

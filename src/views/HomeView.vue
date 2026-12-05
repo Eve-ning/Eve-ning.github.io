@@ -55,6 +55,7 @@
           </li>
         </ul>
       </section>
+
     </main>
   </div>
 </template>
@@ -246,5 +247,6 @@ const timelineEvents = computed(() => [...ACHIEVEMENTS, ...UPDATES]
   .other-project-list {
     grid-template-columns: minmax(0, 1fr);
   }
+
 }
 </style>
