@@ -6,10 +6,4 @@ link: /
 linkText: View Project
 ---
 
-Using Bootstrap 5, I made this website from scratch.
-
-I'm not a fan of web development, but I'm proud of what I have done here.
-
-Special thanks to [IceDynamix](https://twitter.com/IceDynamix) for introducing me to Vue!
-
-Languages: HTML, CSS, and JavaScript. Frameworks: Bootstrap 5 and Vue.js.
+Built this portfolio with HTML, CSS, JavaScript, Bootstrap 5, and Vue.js to showcase my projects and creative work. Implemented the JavaScript for the interactive VSRG pattern tools—one of my most challenging features—and learned Vue with guidance from [IceDynamix](https://twitter.com/IceDynamix).

@@ -6,6 +6,4 @@ link: https://share.streamlit.io/eve-ning/streamlit-example/analysis.py
 linkText: View Project
 ---
 
-Using Streamlit with re:amberPy, I created another online tool hosted by Streamlit Cloud.
-
-Language: Python. Web framework: Streamlit. Host: Streamlit Cloud.
+Built a second online re:amberPy tool with Python and Streamlit, exploring another way to turn an idea into an interactive web app. Deployed on Streamlit Cloud.

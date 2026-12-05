@@ -6,10 +6,4 @@ link: https://github.com/Eve-ning/reamber
 linkText: View Project
 ---
 
-An osu! SV/BPM mapping tool that evolved from CLI to a GUI tool.
-
-I recreated re:amber using the more flexible Qt framework. It has a long history and is one of the main reasons why I program.
-
-re:amberPy is currently being developed.
-
-Languages: C and C++. Framework: Qt.
+A Windows GUI built with C++ and Qt for osu! SV/BPM mapping, re:amber lets mappers quickly create velocity-change effects with interactive waypoint placement and Lagrangian interpolation instead of writing every waypoint by hand. Evolved from a CLI, it reached thousands of downloads and received appreciative feedback from mappers for saving them time.

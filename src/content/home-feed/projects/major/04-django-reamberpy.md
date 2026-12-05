@@ -6,6 +6,4 @@ link: https://evening-osu.herokuapp.com/analytics/render/
 linkText: View Project
 ---
 
-Using Django, I pivoted from re:amberPy to create an online tool hosted by Heroku.
-
-Language: Python. Web framework: Django. HTML framework: Bootstrap 5. Host: Heroku / Microsoft Azure.
+Experimented with taking re:amberPy online by building a Python web tool with Django and Bootstrap 5, deployed on Heroku and Microsoft Azure. A hands-on exploration of web frameworks and cloud hosting.

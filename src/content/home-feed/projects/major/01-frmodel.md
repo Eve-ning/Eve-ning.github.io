@@ -6,10 +6,4 @@ link: https://github.com/Eve-ning/FRModel
 linkText: View Project
 ---
 
-My current research project. Using unmanned drone data to classify trees. The data consists of 2D multi-spectral and 3D point cloud data; we estimate tree health as much as possible.
-
-My main contribution is to create a unifying package for team researchers and contribute to experiments.
-
-The first phase of the project ended in June 2021.
-
-Languages: Python. Wiki framework: Sphinx.
+As Lead Machine Learning Engineer on a PhD project, I led two PhD researchers and an intern, partnering with a professor and ecologists. I architected a Python SDK for managed, key-based access to 10,000 x 10,000-pixel 2D multi-spectral unmanned-drone imagery in Google Cloud (GCP), with GLCM features and mesh interpolation to derive height and color from 3D point clouds. The reusable toolkit supported experiments in tree classification and health assessment, canopy growth, and species diversity; I documented it with Sphinx.
