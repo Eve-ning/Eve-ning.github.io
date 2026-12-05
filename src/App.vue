@@ -5,10 +5,20 @@
     <svg aria-hidden="true" class="texture-filter">
       <filter id="mineral-grain">
         <feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/>
-        <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0"/>
+        <feColorMatrix
+            values="0.2126 0.7152 0.0722 0 0
+                    0.2126 0.7152 0.0722 0 0
+                    0.2126 0.7152 0.0722 0 0
+                    0 0 0 0 0.06"
+        />
       </filter>
     </svg>
-    <div aria-hidden="true" class="app-grid-backdrop"></div>
+    <div aria-hidden="true" class="app-grid-backdrop">
+      <svg class="app-lunar-watermark" preserveAspectRatio="xMidYMin meet" viewBox="0 0 800 640">
+        <circle class="lunar-orbit" cx="494" cy="320" r="245"/>
+        <path class="lunar-crescent" d="M565 167a78 78 0 1 1-50 138 64 64 0 1 0 50-138Z"/>
+      </svg>
+    </div>
     <div aria-hidden="true" class="app-grain"></div>
     <NavComp/>
     <main class="flex-grow-1">
@@ -90,8 +100,35 @@ body {
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--color-signature-deep) 12%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--color-signature-deep) 12%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
+  background-size: 144px 144px;
+  opacity: 0.24;
   content: "";
+}
+
+.app-lunar-watermark {
+  position: absolute;
+  top: 4vh;
+  right: -2vw;
+  width: min(72vw, 840px);
+  height: auto;
+  opacity: 0.34;
+  color: var(--color-signature-deep);
+  pointer-events: none;
+}
+
+.lunar-orbit {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.58;
+  stroke-width: 1;
+}
+
+.lunar-crescent {
+  fill: currentColor;
+  fill-opacity: 0.06;
+  stroke: currentColor;
+  stroke-opacity: 0.72;
+  stroke-width: 1;
 }
 
 .app-grain {
@@ -102,6 +139,25 @@ body {
   opacity: 0.8;
   mix-blend-mode: soft-light;
   pointer-events: none;
+}
+
+html:not(.dark) .app-grid-backdrop {
+  background:
+    radial-gradient(ellipse at 72% 18%, color-mix(in srgb, var(--color-secondary-accent) 5%, transparent), transparent 42%),
+    radial-gradient(ellipse at 18% 84%, color-mix(in srgb, var(--color-signature-deep) 4%, transparent), transparent 44%),
+    var(--bg-page);
+}
+
+html:not(.dark) .app-grid-backdrop::before {
+  opacity: 0.18;
+}
+
+html:not(.dark) .app-grain {
+  opacity: 0.55;
+}
+
+html.dark .app-lunar-watermark {
+  color: var(--color-accent-highlight);
 }
 
 #app > main,
@@ -165,6 +221,36 @@ body {
   --bs-btn-active-bg: var(--color-signature-soft);
   --bs-btn-active-border-color: var(--color-primary-hover);
   --bs-btn-focus-shadow-rgb: 201, 169, 110;
+}
+
+#app .collection-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--border-color));
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#app .collection-toggle:hover {
+  border-color: var(--color-primary);
+  background: var(--bg-secondary);
+  color: var(--color-primary-hover);
+}
+
+#app .collection-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 ::selection {

@@ -23,18 +23,22 @@ interface PatternColors {
 
 const readPatternColors = (canvas: HTMLCanvasElement): PatternColors => {
     const styles = getComputedStyle(canvas);
-    const read = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback;
+    const read = (name: string) => {
+        const color = styles.getPropertyValue(name).trim();
+        if (!color) throw new Error(`Missing required CSS color token: ${name}`);
+        return color;
+    };
 
     return {
-        gridBackgroundEven: read("--pattern-grid-even", "#e4e9e9"),
-        gridBackgroundOdd: read("--pattern-grid-odd", "#d7dede"),
-        gridLine: read("--pattern-grid-line", "#b6c4c6"),
-        columnSeparator: read("--pattern-column-line", "#a4b5b8"),
-        noteStroke: read("--pattern-note-stroke", "#263d44"),
-        noteRed: read("--pattern-note-red", "#b8645d"),
-        noteGreen: read("--pattern-note-green", "#668d73"),
-        noteBlue: read("--pattern-note-blue", "#5d82a4"),
-        primary: read("--color-primary", "#75572d"),
+        gridBackgroundEven: read("--pattern-grid-even"),
+        gridBackgroundOdd: read("--pattern-grid-odd"),
+        gridLine: read("--pattern-grid-line"),
+        columnSeparator: read("--pattern-column-line"),
+        noteStroke: read("--pattern-note-stroke"),
+        noteRed: read("--pattern-note-red"),
+        noteGreen: read("--pattern-note-green"),
+        noteBlue: read("--pattern-note-blue"),
+        primary: read("--color-primary"),
     };
 };
 

@@ -18,6 +18,7 @@ const validCategories = new Set([
     "project",
     "achievement",
 ]);
+const validProjectStackLayers = new Set(["interface", "application", "data-ml", "cloud"]);
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 const errors = [];
 
@@ -237,6 +238,18 @@ const validateHomeFeed = async () => {
             if (metadata.category !== "project") {
                 errors.push(`${relativeLabel}: project entries must use the "project" category.`);
             }
+        }
+
+        if (group.startsWith("major") || group === "otherProjects") {
+            const stackLayers = metadata.stackLayers;
+            if (!Array.isArray(stackLayers) || !stackLayers.every(layer =>
+                typeof layer === "string" && validProjectStackLayers.has(layer))) {
+                errors.push(`${relativeLabel}: projects need a "stackLayers" list using supported layer names.`);
+            } else if (new Set(stackLayers).size !== stackLayers.length) {
+                errors.push(`${relativeLabel}: "stackLayers" must not contain duplicates.`);
+            }
+        } else if (metadata.stackLayers !== undefined) {
+            errors.push(`${relativeLabel}: "stackLayers" is only valid for project entries.`);
         }
 
         let date = metadata.date;

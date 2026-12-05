@@ -1,7 +1,7 @@
 import MarkdownIt from "markdown-it";
 import * as yaml from "js-yaml";
-import type {EventItem} from "@/types/event";
-import {EventCategory} from "@/types/event";
+import type {EventItem, ProjectStackLayer} from "@/types/event";
+import {EventCategory, PROJECT_STACK_LAYERS} from "@/types/event";
 
 type RawFile = Record<string, string>;
 type Metadata = Record<string, unknown>;
@@ -35,6 +35,9 @@ const isMetadata = (value: unknown): value is Metadata =>
 const isEventCategory = (value: unknown): value is EventCategory =>
     Object.values(EventCategory).some(category => category === value);
 
+const isProjectStackLayer = (value: unknown): value is ProjectStackLayer =>
+    PROJECT_STACK_LAYERS.some(layer => layer === value);
+
 const parseEvent = (filename: string, source: string): EventItem => {
     const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
     if (!match) throw new Error(`${filename}: missing YAML frontmatter.`);
@@ -47,6 +50,20 @@ const parseEvent = (filename: string, source: string): EventItem => {
     }
     if (!isEventCategory(metadata.category)) {
         throw new Error(`${filename}: unknown event category "${String(metadata.category)}".`);
+    }
+
+    const rawStackLayers = metadata.stackLayers;
+    let stackLayers: ProjectStackLayer[] | undefined;
+    if (metadata.category === EventCategory.PROJECT) {
+        if (!Array.isArray(rawStackLayers) || !rawStackLayers.every(isProjectStackLayer)) {
+            throw new Error(`${filename}: project entries must include valid "stackLayers".`);
+        }
+        stackLayers = rawStackLayers;
+        if (new Set(stackLayers).size !== stackLayers.length) {
+            throw new Error(`${filename}: "stackLayers" must not contain duplicates.`);
+        }
+    } else if (rawStackLayers !== undefined) {
+        throw new Error(`${filename}: "stackLayers" is only valid for project entries.`);
     }
 
     const optionalString = (key: string): string | undefined => {
@@ -74,6 +91,7 @@ const parseEvent = (filename: string, source: string): EventItem => {
         ...(date ? {date} : {}),
         ...(link ? {link} : {}),
         ...(linkText ? {linkText} : {}),
+        ...(stackLayers ? {stackLayers} : {}),
         ...(body ? {descriptionHtml: markdown.render(body)} : {}),
     };
 };

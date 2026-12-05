@@ -1,6 +1,10 @@
 <template>
   <div>
-    <HeroTextComp :taglines="['A collection of my photography, digital art, and 3D renders.']" title="Gallery"/>
+    <HeroTextComp
+        eyebrow="VISUAL ARCHIVE / SELECTED WORK"
+        :taglines="['A collection of my photography, digital art, and 3D renders.']"
+        title="Gallery"
+    />
     <div class="container gallery-container">
       <GalleryComp :images="galleryImages"/>
     </div>

@@ -163,7 +163,7 @@ onUnmounted(() => {
 .pattern-tag {
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--border-color);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   background: var(--bg-secondary);
   color: var(--text-secondary);
   font-family: var(--font-body);
@@ -177,7 +177,7 @@ onUnmounted(() => {
   width: 100%;
   height: auto;
   border: 1px solid var(--border-color);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   background: var(--bg-secondary);
   cursor: pointer;
 }

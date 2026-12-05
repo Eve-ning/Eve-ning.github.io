@@ -37,7 +37,7 @@
     <button
         v-if="initialLimit && items.length > initialLimit"
         :aria-expanded="expanded"
-        class="show-more-button"
+        class="collection-toggle show-more-button"
         type="button"
         @click="expanded = !expanded"
     >
@@ -88,7 +88,7 @@ const visibleItems = computed(() =>
 .card-list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.75rem;
 }
 
 .card-item {
@@ -96,7 +96,7 @@ const visibleItems = computed(() =>
   gap: 0.9rem;
   padding: 1rem 1.1rem;
   background: var(--bg-secondary);
-  border-radius: 0.55rem;
+  border-radius: var(--radius-surface);
   text-decoration: none;
   color: inherit;
   border: 1px solid var(--border-color);
@@ -123,7 +123,7 @@ const visibleItems = computed(() =>
   align-items: center;
   justify-content: center;
   background: var(--bg-card);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   font-size: 1.25rem;
   border: 1px solid var(--border-color);
   transition: all 0.2s ease;
@@ -210,26 +210,7 @@ const visibleItems = computed(() =>
 }
 
 .show-more-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 1rem 0 0 2.25rem;
-  padding: 0.4rem 0;
-  color: var(--color-primary);
-  font-size: var(--type-body);
-  font-weight: 500;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-
-.show-more-button:hover {
-  color: var(--color-primary-hover);
-}
-
-.show-more-button:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
+  margin-left: 2.25rem;
 }
 
 .card-list-feature + .show-more-button,
@@ -242,29 +223,45 @@ const visibleItems = computed(() =>
 }
 
 .card-list-timeline {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2rem;
-  row-gap: 0;
+  gap: 0;
+}
+
+.card-list-timeline::before {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.72rem;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-accent) 48%, var(--border-color));
+  content: "";
 }
 
 .card-item-timeline {
+  position: relative;
   gap: 0.75rem;
-  padding: 0.8rem 0;
+  padding: 0.3rem 0 1.2rem 2rem;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 68%, transparent);
   border-radius: 0;
 }
 
+.card-item-timeline:last-child {
+  padding-bottom: 0;
+}
+
 .card-item-timeline .card-icon {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  z-index: 1;
   width: 1.5rem;
   height: 1.5rem;
-  margin-top: 0.05rem;
-  background: transparent;
-  border: 0;
+  background: var(--bg-page);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 70%, var(--border-color));
   border-radius: 50%;
-  font-size: 0.95rem;
+  font-size: 0.75rem;
 }
 
 .card-item-timeline .card-content {
@@ -353,7 +350,6 @@ const visibleItems = computed(() =>
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .card-list-timeline,
   .card-list-feature {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -28,7 +28,7 @@
       </aside>
       <section aria-label="VSRG patterns" class="pattern-results">
         <div v-if="filteredPatterns.length" class="pattern-grid">
-          <article v-for="entry in filteredPatterns" :key="entry.index" class="pattern-card">
+          <article v-for="entry in visiblePatterns" :key="entry.index" class="pattern-card">
             <VsrgPatternCanvasComp
                 :ix="entry.index + 1"
                 :pattern="entry.pattern"
@@ -37,19 +37,30 @@
           </article>
         </div>
         <p v-else class="pattern-empty">No patterns match those tags.</p>
+        <button
+            v-if="filteredPatterns.length > 9"
+            :aria-expanded="expanded"
+            class="collection-toggle"
+            type="button"
+            @click="expanded = !expanded"
+        >
+          {{ expanded ? "Show fewer patterns" : `Show all ${filteredPatterns.length} patterns` }}
+          <i :class="expanded ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true" class="bi"></i>
+        </button>
       </section>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import {computed, ref} from "vue";
+import {computed, ref, watch} from "vue";
 import type {TagFilterOption} from "@/components/FilterTabs.vue";
 import VsrgPatternCanvasComp from "@/components/Vsrg.PatternCanvasComp.vue";
 import {PATTERN_CONTENT, PATTERN_META} from "@/data/vsrg.pattern";
 
 const patterns = PATTERN_CONTENT;
 const selectedTag = ref("all");
+const expanded = ref(false);
 
 const filterOptions = computed<TagFilterOption[]>(() => {
   const counts = new Map<string, number>();
@@ -66,26 +77,36 @@ const filteredPatterns = computed(() => {
   if (selectedTag.value === "all") return entries;
   return entries.filter(({pattern}) => pattern.tags.includes(selectedTag.value));
 });
+
+const visiblePatterns = computed(() =>
+    expanded.value ? filteredPatterns.value : filteredPatterns.value.slice(0, 9));
+
+watch(selectedTag, () => {
+  expanded.value = false;
+});
 </script>
 
 <style scoped>
 .pattern-container {
   max-width: 1200px;
+  padding-top: 2rem;
   padding-bottom: 5rem;
 }
 
 .pattern-browser {
   display: grid;
-  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
   align-items: start;
   gap: clamp(2rem, 4vw, 4rem);
 }
 
 .pattern-sidebar {
+  grid-column: 2;
+  grid-row: 1;
   position: sticky;
   top: 1.5rem;
-  padding: 0.75rem 1rem 0.75rem 0;
-  border-right: 1px solid var(--border-color);
+  padding: 0.75rem 0 0.75rem 1rem;
+  border-left: 1px solid color-mix(in srgb, var(--color-accent) 38%, var(--border-color));
 }
 
 .pattern-sidebar-title {
@@ -98,9 +119,18 @@ const filteredPatterns = computed(() => {
   text-transform: uppercase;
 }
 
+.pattern-sidebar-title::before {
+  display: inline-block;
+  width: 1rem;
+  height: 1px;
+  margin: 0 0.6rem 0.2rem 0;
+  background: var(--color-accent);
+  content: "";
+}
+
 .pattern-category-links {
   display: grid;
-  gap: 0.2rem;
+  gap: 0.45rem;
 }
 
 .pattern-category-link {
@@ -109,7 +139,7 @@ const filteredPatterns = computed(() => {
   gap: 0.75rem;
   padding: 0.55rem 0.65rem;
   border: 0;
-  border-radius: 0.35rem;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-secondary);
   font-size: var(--type-body);
@@ -133,6 +163,8 @@ const filteredPatterns = computed(() => {
 }
 
 .pattern-results {
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
 }
 
@@ -145,7 +177,7 @@ const filteredPatterns = computed(() => {
 .pattern-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: clamp(1rem, 2.5vw, 1.5rem);
+  gap: clamp(1.5rem, 3vw, 2rem);
 }
 
 .pattern-card {
@@ -153,7 +185,7 @@ const filteredPatterns = computed(() => {
   justify-content: center;
   padding: 1.1rem;
   border: 1px solid var(--border-color);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   background: var(--bg-card);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -179,7 +211,7 @@ const filteredPatterns = computed(() => {
     position: static;
     margin-bottom: 1.25rem;
     padding: 0 0 0.75rem;
-    border-right: 0;
+    border-left: 0;
     border-bottom: 1px solid var(--border-color);
   }
 

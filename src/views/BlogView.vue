@@ -1,6 +1,10 @@
 <template>
   <div class="blog-page">
-    <HeroTextComp :taglines="['Technical writings, tutorials, and thoughts']" title="Blog"/>
+    <HeroTextComp
+        eyebrow="FIELD NOTES / WRITING"
+        :taglines="['Technical writings, tutorials, and thoughts']"
+        title="Blog"
+    />
     <div class="container blog-container">
       <div v-if="loading" aria-live="polite" class="blog-state">
         <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
@@ -44,10 +48,20 @@
           </div>
           <div v-if="filteredPosts.length" class="post-list">
             <BlogPostCard
-                v-for="post in filteredPosts"
+                v-for="post in visiblePosts"
                 :key="post.id"
                 :post="post"
             />
+            <button
+                v-if="filteredPosts.length > 4"
+                :aria-expanded="postsExpanded"
+                class="collection-toggle"
+                type="button"
+                @click="postsExpanded = !postsExpanded"
+            >
+              {{ postsExpanded ? "Show fewer articles" : `Show all ${filteredPosts.length} articles` }}
+              <i :class="postsExpanded ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true" class="bi"></i>
+            </button>
           </div>
           <div v-else class="no-results">
             <p>No articles match those filters.</p>
@@ -62,7 +76,7 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, onMounted, ref} from "vue";
+import {computed, onMounted, ref, watch} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/components/BlogPostCard.vue";
 import type {TagFilterOption} from "@/components/FilterTabs.vue";
@@ -75,6 +89,7 @@ const loading = ref(true);
 const loadError = ref("");
 const searchQuery = ref("");
 const selectedType = ref("all");
+const postsExpanded = ref(false);
 
 const categoryLabels: Record<EventCategory | "writing", string> = {
   [EventCategory.GENERAL]: "General",
@@ -120,16 +135,27 @@ const filteredPosts = computed(() => {
   });
 });
 
+const visiblePosts = computed(() =>
+    postsExpanded.value ? filteredPosts.value : filteredPosts.value.slice(0, 4));
+
 const resultCountLabel = computed(() => {
+  if (filteredPosts.value.length > visiblePosts.value.length) {
+    return `Showing ${visiblePosts.value.length} of ${filteredPosts.value.length} articles`;
+  }
   if (searchQuery.value.trim() || selectedType.value !== "all") {
     return `Showing ${filteredPosts.value.length} of ${posts.value.length} articles`;
   }
   return `${posts.value.length} articles`;
 });
 
+watch([searchQuery, selectedType], () => {
+  postsExpanded.value = false;
+});
+
 const resetFilters = () => {
   searchQuery.value = "";
   selectedType.value = "all";
+  postsExpanded.value = false;
 };
 
 onMounted(async () => {
@@ -146,19 +172,8 @@ onMounted(async () => {
 <style scoped>
 .blog-container {
   max-width: 1200px;
+  padding-top: 2rem;
   padding-bottom: 4rem;
-}
-
-.blog-page :deep(.hero-text) {
-  margin-bottom: 1.5rem;
-}
-
-.blog-page :deep(.hero-title) {
-  margin-bottom: 0.75rem;
-}
-
-.blog-page :deep(.hero-tagline) {
-  font-style: normal;
 }
 
 .post-count {
@@ -173,16 +188,18 @@ onMounted(async () => {
 
 .blog-browser {
   display: grid;
-  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
   align-items: start;
   gap: clamp(2rem, 4vw, 4rem);
 }
 
 .category-sidebar {
+  grid-column: 2;
+  grid-row: 1;
   position: sticky;
   top: 1.5rem;
-  padding: 0.75rem 1rem 0.75rem 0;
-  border-right: 1px solid var(--border-color);
+  padding: 0.75rem 0 0.75rem 1rem;
+  border-left: 1px solid color-mix(in srgb, var(--color-accent) 38%, var(--border-color));
 }
 
 .category-title {
@@ -195,9 +212,18 @@ onMounted(async () => {
   text-transform: uppercase;
 }
 
+.category-title::before {
+  display: inline-block;
+  width: 1rem;
+  height: 1px;
+  margin: 0 0.6rem 0.2rem 0;
+  background: var(--color-accent);
+  content: "";
+}
+
 .category-links {
   display: grid;
-  gap: 0.2rem;
+  gap: 0.45rem;
 }
 
 .category-link {
@@ -206,7 +232,7 @@ onMounted(async () => {
   gap: 0.75rem;
   padding: 0.55rem 0.65rem;
   border: 0;
-  border-radius: 0.35rem;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-secondary);
   font-size: var(--type-caption);
@@ -230,6 +256,8 @@ onMounted(async () => {
 }
 
 .blog-results {
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
 }
 
@@ -278,7 +306,7 @@ onMounted(async () => {
 
 .post-list {
   display: grid;
-  gap: 1.25rem;
+  gap: clamp(1.5rem, 3vw, 2rem);
 }
 
 .no-results {
@@ -311,7 +339,7 @@ onMounted(async () => {
   margin-bottom: 4rem;
   padding: 2rem;
   border: 1px solid var(--border-color);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   background: var(--bg-card);
   color: var(--text-secondary);
   text-align: center;
@@ -341,7 +369,7 @@ onMounted(async () => {
     position: static;
     margin-bottom: 1.25rem;
     padding: 0 0 0.75rem;
-    border-right: 0;
+    border-left: 0;
     border-bottom: 1px solid var(--border-color);
   }
 

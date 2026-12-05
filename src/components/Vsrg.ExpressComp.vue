@@ -1,6 +1,7 @@
 <template>
   <div>
     <HeroTextComp
+        eyebrow="VSRG / TRACK NOTES"
         :taglines="[
         'Music will define Movement.',
         'We are the artists, performers & the performance.'
@@ -36,7 +37,8 @@ const songs = EXPRESS_SONGS;
 
 <style scoped>
 .express-container {
-  max-width: 1100px;
+  max-width: 1200px;
+  padding-top: 2rem;
   padding-bottom: 5rem;
 }
 
@@ -51,7 +53,7 @@ const songs = EXPRESS_SONGS;
   flex-direction: column;
   padding: clamp(1.25rem, 3vw, 1.75rem);
   background: var(--bg-card);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   border: 1px solid var(--border-color);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -81,7 +83,7 @@ const songs = EXPRESS_SONGS;
 .song-stage {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--border-color);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   background: var(--bg-secondary);
   color: var(--text-secondary);
   font-size: var(--type-caption);

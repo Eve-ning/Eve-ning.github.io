@@ -19,6 +19,9 @@
 
   --border-color: #bfced0;
   --focus-ring: #75572d;
+  --radius-control: 0.25rem;
+  --radius-surface: 0.65rem;
+  --radius-round: 999px;
   --pattern-grid-even: #e4e9e9;
   --pattern-grid-odd: #d7dede;
   --pattern-grid-line: #b6c4c6;

@@ -2,7 +2,7 @@
   <div>
     <div class="gallery-grid">
       <button
-          v-for="(image, index) in images"
+          v-for="(image, index) in visibleImages"
           :key="keyPrefix + index"
           :aria-label="`View ${image.description}`"
           class="gallery-item"
@@ -28,6 +28,16 @@
         </div>
       </button>
     </div>
+    <button
+        v-if="images.length > 9"
+        :aria-expanded="expanded"
+        class="collection-toggle"
+        type="button"
+        @click="expanded = !expanded"
+    >
+      {{ expanded ? "Show fewer images" : `Show all ${images.length} images` }}
+      <i :class="expanded ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true" class="bi"></i>
+    </button>
 
     <GalleryLightbox
         v-if="selectedImage"
@@ -38,7 +48,7 @@
 </template>
 
 <script lang="ts" setup>
-import {ref} from "vue";
+import {computed, ref} from "vue";
 import GalleryLightbox from "@/components/GalleryLightbox.vue";
 import type {HeroImage} from "@/types/heroImage";
 
@@ -47,10 +57,14 @@ interface Props {
   keyPrefix?: string;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   keyPrefix: "gallery-",
 });
 
+const INITIAL_IMAGE_LIMIT = 9;
+const expanded = ref(false);
+const visibleImages = computed(() =>
+    expanded.value ? props.images : props.images.slice(0, INITIAL_IMAGE_LIMIT));
 const selectedImage = ref<(HeroImage & { src: string }) | null>(null);
 
 const openModal = (image: HeroImage & { src: string }) => {
@@ -62,7 +76,7 @@ const openModal = (image: HeroImage & { src: string }) => {
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: clamp(1rem, 2.5vw, 1.5rem);
+  gap: clamp(1.5rem, 3vw, 2rem);
 }
 
 .gallery-item {
@@ -73,7 +87,7 @@ const openModal = (image: HeroImage & { src: string }) => {
   font: inherit;
   text-align: left;
   background: var(--bg-card);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   border: 1px solid var(--border-color);

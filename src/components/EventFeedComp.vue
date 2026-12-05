@@ -29,7 +29,7 @@ withDefaults(defineProps<Props>(), {
 <style scoped>
 .event-feed-section {
   background: var(--bg-card);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   padding: 1.5rem;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-card);
@@ -71,7 +71,7 @@ withDefaults(defineProps<Props>(), {
 
 .event-feed::-webkit-scrollbar-thumb {
   background: var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--radius-surface);
 }
 
 @media (max-width: 768px) {

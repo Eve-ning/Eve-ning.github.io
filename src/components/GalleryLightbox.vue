@@ -70,22 +70,22 @@ onBeforeUnmount(() => {
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  border: 1px solid rgb(237 241 242 / 32%);
-  border-radius: 999px;
-  background: rgb(10 25 38 / 72%);
-  color: #edf1f2;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-round);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .lightbox-close:hover {
-  background: rgb(10 25 38 / 92%);
+  background: var(--bg-card);
   transform: scale(1.05);
 }
 
 .lightbox-close:focus-visible {
-  outline: 2px solid #dfc38d;
+  outline: 2px solid var(--color-accent-highlight);
   outline-offset: 3px;
 }
 
@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
   max-width: 100%;
   max-height: 90vh;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--radius-surface);
   cursor: default;
 }
 

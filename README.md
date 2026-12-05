@@ -30,7 +30,7 @@ Pull requests and pushes to `main` run lint, type-check, and production-build ch
 
 ## Design system
 
-The shared Observatory palette and four typography sizes are defined in `src/assets/theme.css`. Cormorant Garamond is reserved for large editorial titles; Inter is used for body text, small headings, metadata, and UI. The theme toggle keeps the dark Observatory and light archival palettes. `design.html` is a local visual reference and is not included in the production build.
+The shared Observatory palette, four typography sizes, and three corner-radius roles are defined in `src/assets/theme.css`. Cormorant Garamond is reserved for large editorial titles; Inter is used for body text, small headings, metadata, and UI. Both the light archival and dark Observatory themes share a sparse blueprint grid and lunar watermark; grain is softened in light mode and more atmospheric in dark mode. Page headers and discovery layouts use a left editorial/content rail with contextual profile or filter indexes to the right, stacking vertically on narrow screens. `design.html` is a local visual reference and is not included in the production build.
 
 ## Authoring content
 
@@ -68,6 +68,9 @@ title: re:amber
 category: project
 link: https://github.com/Eve-ning/reamber
 linkText: View Project
+stackLayers:
+  - interface
+  - application
 ---
 
 An osu! SV/BPM mapping tool that evolved from a CLI into a GUI tool.
@@ -75,7 +78,7 @@ An osu! SV/BPM mapping tool that evolved from a CLI into a GUI tool.
 I recreated it using the more flexible Qt framework.
 ```
 
-Add the file to the matching folder. Achievements and project filenames start with a two-digit number to control their display order; use the next number when adding an entry. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects.
+Add the file to the matching folder. Achievements and project filenames start with a two-digit number to control their display order; use the next number when adding an entry. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects. Project entries also require a `stackLayers` list using `interface`, `application`, `data-ml`, and/or `cloud`; use an empty list when no stack layer applies. On Home, four featured project stories come first, followed by Highlights and a compact two-column list of other projects.
 
 Write descriptions as ordinary Markdown after the closing frontmatter delimiter. The content check validates each file's frontmatter, IDs, categories, links, dates, folder, and filename before the site is built.
 

@@ -72,7 +72,7 @@ const emit = defineEmits<{
   padding: 0.55rem 0.8rem;
   border: 0;
   border-bottom: 2px solid transparent;
-  border-radius: 0.35rem 0.35rem 0 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
   background: transparent;
   color: var(--text-secondary);
   font-size: var(--type-caption);

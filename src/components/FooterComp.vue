@@ -47,7 +47,7 @@ const links: FooterLink[] = [
 .footer-inner {
   display: flex;
   min-height: 5rem;
-  max-width: 1240px;
+  max-width: 1200px;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -75,7 +75,7 @@ const links: FooterLink[] = [
   height: 2.5rem;
   place-items: center;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   color: var(--text-secondary);
   font-size: 1rem;
   text-decoration: none;

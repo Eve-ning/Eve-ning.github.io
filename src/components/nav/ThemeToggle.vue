@@ -25,7 +25,7 @@ defineEmits<{ toggle: [] }>();
   height: 2.5rem;
   place-items: center;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--radius-round);
   background: var(--bg-card);
   color: var(--text-primary);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;

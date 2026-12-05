@@ -83,7 +83,7 @@ const categoryLabel = computed(() => {
 <style scoped>
 .blog-post-card {
   border: 1px solid var(--border-color);
-  border-radius: 0.65rem;
+  border-radius: var(--radius-surface);
   padding: clamp(1.25rem, 3vw, 1.75rem);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   background: var(--bg-card);
@@ -142,7 +142,7 @@ const categoryLabel = computed(() => {
 .post-title a:focus-visible,
 .read-link:focus-visible,
 .post-link-icon:focus-visible {
-  border-radius: 0.2rem;
+  border-radius: var(--radius-control);
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -182,7 +182,7 @@ const categoryLabel = computed(() => {
   background: var(--bg-secondary);
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--border-color);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-size: var(--type-caption);
   letter-spacing: 0.03em;

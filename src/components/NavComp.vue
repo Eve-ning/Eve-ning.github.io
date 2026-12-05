@@ -66,7 +66,7 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 }
 
 .nav-container {
-  max-width: 1240px;
+  max-width: 1200px;
   min-height: 4.5rem;
   padding-right: clamp(1rem, 3vw, 2rem);
   padding-left: clamp(1rem, 3vw, 2rem);
@@ -129,7 +129,7 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 }
 
 .navbar :deep(.nav-link:focus-visible) {
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -139,14 +139,14 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   margin-top: 0.4rem;
   padding: 0.45rem;
   border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-surface);
   background: var(--bg-card);
   box-shadow: var(--shadow-card-elevated);
 }
 
 .navbar :deep(.dropdown-item) {
   padding: 0.55rem 0.7rem;
-  border-radius: 0.45rem;
+  border-radius: var(--radius-control);
   color: var(--text-primary);
 }
 

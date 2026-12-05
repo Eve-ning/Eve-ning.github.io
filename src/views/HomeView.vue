@@ -1,26 +1,8 @@
 <template>
   <div class="home-page">
-    <div aria-hidden="true" class="home-visuals">
-      <svg
-          class="home-visual home-visual-orbits"
-          preserveAspectRatio="xMidYMin slice"
-          viewBox="0 0 1200 1500"
-      >
-        <circle class="orbit-track orbit-track-outer" cx="1050" cy="285" r="420"/>
-        <circle class="orbit-track orbit-track-inner" cx="1050" cy="285" r="310"/>
-        <path class="orbit-line orbit-line-main" d="M-180 518 C 125 218 468 206 708 382 S 1090 636 1380 356"/>
-        <path class="orbit-line orbit-line-secondary" d="M-160 1120 C 175 866 430 885 678 1055 S 1075 1310 1390 1045"/>
-        <path class="calibration-line" d="M100 746 H1100 M728 118 V1382"/>
-        <path class="calibration-ticks" d="M720 282 H736 M720 518 H736 M720 746 H736 M720 972 H736 M720 1208 H736"/>
-        <g class="quiet-spark" transform="translate(728 382)">
-          <path d="M0 -9 C0 -2 2 0 9 0 C2 0 0 2 0 9 C0 2 -2 0 -9 0 C-2 0 0 -2 0 -9 Z"/>
-        </g>
-      </svg>
-    </div>
-    <div class="container home-container">
-      <HeroTextComp :taglines="['Projects, writing, and creative work']" title="Good Evening"/>
-      <section aria-label="About me" class="home-intro">
-        <p class="intro-label">About</p>
+    <HeroTextComp eyebrow="PORTFOLIO / INDEX" :taglines="['Projects, writing, and creative work']" title="Good Evening">
+      <template #aside>
+        <p class="profile-label">Profile index</p>
         <ul class="profile-list">
           <li v-for="profile in profiles" :key="profile.url">
             <a
@@ -36,37 +18,51 @@
             </a>
           </li>
         </ul>
+      </template>
+    </HeroTextComp>
+
+    <main class="home-content">
+      <section aria-labelledby="projects-heading" class="home-section projects-section">
+        <div class="section-heading">
+          <h2 id="projects-heading">Projects</h2>
+        </div>
+        <ProjectTimelineComp :major-projects="MAJOR_PROJECTS"/>
       </section>
 
-      <main class="home-content">
-        <section aria-labelledby="timeline-heading" class="home-section timeline-section">
-          <div class="section-heading">
-            <h2 id="timeline-heading">Highlights</h2>
-          </div>
-          <EventItemComp :initial-limit="6" :items="timelineEvents" variant="timeline"/>
-        </section>
+      <section aria-labelledby="timeline-heading" class="home-section timeline-section">
+        <div class="section-heading">
+          <h2 id="timeline-heading">Highlights</h2>
+        </div>
+        <EventItemComp :initial-limit="6" :items="timelineEvents" variant="timeline"/>
+      </section>
 
-        <section aria-labelledby="featured-projects-heading" class="home-section projects-section">
-          <div class="section-heading">
-            <h2 id="featured-projects-heading">Major Projects</h2>
-          </div>
-          <EventItemComp :initial-limit="4" :items="majorProjectsEvents" variant="feature"/>
-        </section>
-
-        <section aria-labelledby="other-projects-heading" class="home-section other-projects-section">
-          <div class="section-heading">
-            <h2 id="other-projects-heading">Other Projects</h2>
-          </div>
-          <EventItemComp :initial-limit="6" :items="minorProjectsEvents" variant="compact"/>
-        </section>
-      </main>
-    </div>
+      <section aria-labelledby="other-projects-heading" class="home-section other-projects-section">
+        <div class="section-heading">
+          <h2 id="other-projects-heading">Other projects</h2>
+        </div>
+        <ul class="other-project-list">
+          <li v-for="project in MINOR_PROJECTS" :key="project.id">
+            <a
+                v-if="project.link"
+                :href="project.link"
+                rel="noopener noreferrer"
+                target="_blank"
+            >
+              {{ project.title }}
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <span v-else>{{ project.title }}</span>
+          </li>
+        </ul>
+      </section>
+    </main>
   </div>
 </template>
 
 <script lang="ts" setup>
 import {computed} from "vue";
 import EventItemComp from "@/components/EventItemComp.vue";
+import ProjectTimelineComp from "@/components/ProjectTimelineComp.vue";
 import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/data/homeFeed";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
@@ -98,8 +94,6 @@ const timelineEvents = computed(() => [...ACHIEVEMENTS, ...UPDATES]
     })
     .map(({item}) => item));
 
-const majorProjectsEvents = MAJOR_PROJECTS;
-const minorProjectsEvents = MINOR_PROJECTS;
 </script>
 
 <style scoped>
@@ -109,118 +103,27 @@ const minorProjectsEvents = MINOR_PROJECTS;
   overflow: clip;
 }
 
-.home-visuals {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: 1400px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.home-visual {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  display: block;
-  width: min(100%, 1440px);
-  height: 1400px;
-  transform: translateX(-50%);
-}
-
-.orbit-line {
-  fill: none;
-  stroke: var(--color-signature-deep);
-  stroke-width: 0.8;
-  vector-effect: non-scaling-stroke;
-}
-
-.orbit-track {
-  fill: none;
-  stroke: var(--color-signature-deep);
-  stroke-opacity: 0.16;
-  stroke-width: 0.8;
-  stroke-dasharray: 2 7;
-  vector-effect: non-scaling-stroke;
-}
-
-.orbit-track-inner {
-  stroke-opacity: 0.12;
-  stroke-dasharray: 1 8;
-}
-
-.orbit-line-main {
-  stroke-opacity: 0.19;
-  stroke-dasharray: 3 8;
-}
-
-.orbit-line-secondary {
-  stroke: var(--color-signature-deep);
-  stroke-opacity: 0.14;
-  stroke-width: 0.7;
-  stroke-dasharray: 2 10;
-}
-
-.calibration-line,
-.calibration-ticks {
-  fill: none;
-  stroke: var(--color-signature-deep);
-  stroke-opacity: 0.1;
-  stroke-width: 0.7;
-  stroke-dasharray: 2 7;
-  vector-effect: non-scaling-stroke;
-}
-
-.quiet-spark {
-  stroke: var(--color-primary);
-  stroke-opacity: 0.55;
-  stroke-width: 0.8;
-  vector-effect: non-scaling-stroke;
-}
-
-.home-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1160px;
-}
-
-.home-page :deep(.hero-text) {
-  max-width: 900px;
-  margin-bottom: 1.5rem;
-  padding-top: 3.25rem;
-  padding-right: 0;
-  padding-left: 0;
-}
-
-.home-page :deep(.hero-title) {
-  margin-bottom: 0.75rem;
-}
-
-.home-page :deep(.hero-tagline) {
-  font-style: normal;
-}
-
-.home-intro {
-  margin: 0 auto 3.5rem;
-  max-width: 900px;
-  text-align: left;
-}
-
-.intro-label {
-  margin-bottom: 1rem;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
+.profile-label {
+  margin: 0 0 0.75rem;
+  color: var(--color-primary);
   font-size: var(--type-caption);
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+.profile-label::before {
+  display: inline-block;
+  width: 1rem;
+  height: 1px;
+  margin: 0 0.6rem 0.2rem 0;
+  background: var(--color-accent);
+  content: "";
+}
+
 .profile-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -229,9 +132,10 @@ const minorProjectsEvents = MINOR_PROJECTS;
 .profile-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
   min-height: 2.5rem;
-  padding: 0.4rem 0.25rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 68%, transparent);
   color: var(--text-primary);
   font-size: var(--type-body);
   font-weight: 400;
@@ -239,12 +143,20 @@ const minorProjectsEvents = MINOR_PROJECTS;
   transition: color 0.2s ease;
 }
 
+.profile-link > i:first-child {
+  color: var(--color-primary);
+}
+
+.profile-list li:last-child .profile-link {
+  border-bottom: 0;
+}
+
 .profile-link:hover {
   color: var(--color-primary);
 }
 
 .profile-link:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -254,23 +166,28 @@ const minorProjectsEvents = MINOR_PROJECTS;
 }
 
 .home-content {
-  max-width: 900px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  max-width: 1200px;
   margin: 0 auto;
-  padding-bottom: 5rem;
+  padding: 2rem clamp(1rem, 3vw, 2rem) 5rem;
 }
 
-.home-section + .home-section {
-  margin-top: 3.5rem;
+.home-section {
+  min-width: 0;
 }
 
 .section-heading {
-  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 24%, var(--border-color));
 }
 
 .section-heading h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
   margin: 0;
   color: var(--text-primary);
   font-size: var(--type-section);
@@ -278,11 +195,41 @@ const minorProjectsEvents = MINOR_PROJECTS;
   letter-spacing: 0.02em;
 }
 
-.section-heading h2::before {
-  background: transparent;
+.other-project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.other-project-list li::marker {
+  color: var(--color-accent);
+}
+
+.other-project-list a,
+.other-project-list span {
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.other-project-list a:hover {
   color: var(--color-primary);
-  content: "✧";
-  font-size: 0.72em;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+.other-project-list a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.other-project-list i {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -292,35 +239,12 @@ const minorProjectsEvents = MINOR_PROJECTS;
 }
 
 @media (max-width: 575px) {
-  .home-visual {
-    width: 120%;
-  }
-
-  .home-page :deep(.hero-text) {
-    padding-top: 2.5rem;
-  }
-
-  .home-intro {
-    margin-bottom: 2.5rem;
-    padding: 0 0.5rem;
-  }
-
-  .profile-list {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .profile-link {
-    justify-content: flex-start;
-    width: 100%;
-  }
-
   .home-content {
     padding-bottom: 3rem;
   }
 
-  .home-section + .home-section {
-    margin-top: 3.25rem;
+  .other-project-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

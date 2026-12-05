@@ -26,10 +26,12 @@
         </details>
         <article class="post-container">
           <router-link class="back-link" to="/blog">
-            <i aria-hidden="true" class="bi bi-arrow-left"></i> Back to Blog
+            <i aria-hidden="true" class="bi bi-arrow-left"></i> Back to index
           </router-link>
           <header class="post-header">
+            <p class="post-kicker">FIELD NOTE / ARTICLE</p>
             <h1 class="post-title">{{ post.title }}</h1>
+            <p v-if="post.excerpt" class="post-excerpt">{{ post.excerpt }}</p>
             <div class="post-meta">
               <time :datetime="post.date" class="post-date">
                 <i aria-hidden="true" class="bi bi-calendar3"></i>
@@ -41,7 +43,6 @@
                 </span>
               </div>
             </div>
-            <p v-if="post.excerpt" class="post-excerpt">{{ post.excerpt }}</p>
           </header>
           <div class="markdown-content" v-html="renderedDocument.html"></div>
         </article>
@@ -140,10 +141,10 @@ watch(
 
 .post-layout {
   display: grid;
-  grid-template-columns: minmax(0, 920px) minmax(180px, 220px);
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 220px);
   align-items: start;
-  gap: clamp(2rem, 4vw, 4rem);
-  max-width: 1320px;
+  gap: clamp(2rem, 4vw, 3rem);
+  max-width: 1200px;
   margin: 0 auto;
   padding: 1.5rem clamp(1rem, 3vw, 2rem) 5rem;
 }
@@ -191,7 +192,7 @@ watch(
   display: block;
   overflow: hidden;
   padding: 0.3rem 0.5rem 0.3rem calc((var(--heading-level) - 1) * 0.5rem);
-  border-radius: 0.35rem;
+  border-radius: var(--radius-control);
   color: var(--text-secondary);
   font-size: var(--type-caption);
   line-height: 1.4;
@@ -221,9 +222,11 @@ watch(
   gap: 0.5rem;
   color: var(--color-primary);
   text-decoration: none;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   font-size: var(--type-caption);
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   transition: color 0.2s;
 }
 
@@ -237,6 +240,15 @@ watch(
   border-bottom: 1px solid var(--border-color);
 }
 
+.post-kicker {
+  margin: 0 0 0.75rem;
+  color: var(--color-primary);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 .post-title {
   max-width: 800px;
   font-size: var(--type-display);
@@ -245,7 +257,7 @@ watch(
   font-weight: 400;
   color: var(--text-primary);
   letter-spacing: 0.02em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .post-meta {
@@ -276,7 +288,7 @@ watch(
   background: var(--bg-secondary);
   padding: 0.3rem 0.65rem;
   border: 1px solid var(--border-color);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-size: var(--type-caption);
   letter-spacing: 0.03em;
@@ -285,10 +297,14 @@ watch(
 
 .post-excerpt {
   max-width: 760px;
-  margin: 1.5rem 0 0;
+  margin: 0;
   color: var(--text-secondary);
   font-size: var(--type-body);
   line-height: 1.65;
+}
+
+.post-meta {
+  margin-top: 1.25rem;
 }
 
 @media (max-width: 575px) {
