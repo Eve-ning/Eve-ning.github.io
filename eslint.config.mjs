@@ -30,4 +30,10 @@ export default [
             "@typescript-eslint/no-require-imports": "off",
         },
     },
+    {
+        files: ["scripts/**/*.mjs"],
+        languageOptions: {
+            globals: globals.node,
+        },
+    },
 ];

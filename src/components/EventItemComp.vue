@@ -241,7 +241,7 @@ const visibleItems = computed(() =>
 .card-item-timeline {
   position: relative;
   gap: 0.75rem;
-  padding: 0.3rem 0 1.2rem 2rem;
+  padding: 0.25rem 0 1.2rem 2rem;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -338,6 +338,11 @@ const visibleItems = computed(() =>
   .card-item {
     padding: 0.875rem;
     gap: 0.875rem;
+  }
+
+  .card-item-timeline {
+    padding-top: 0.25rem;
+    padding-left: 2rem;
   }
 
   .card-icon {

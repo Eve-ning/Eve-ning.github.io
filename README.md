@@ -68,17 +68,27 @@ title: re:amber
 category: project
 link: https://github.com/Eve-ning/reamber
 linkText: View Project
-stackLayers:
-  - interface
-  - application
+roleKeywords:
+  - Desktop App Development
+  - Developer Tools
+languages:
+  - C++
+technologyGroups:
+  - label: Frameworks & Libraries
+    items:
+      - Qt
+      - Boost
+  - label: Build
+    items:
+      - CMake
 ---
 
-An osu! SV/BPM mapping tool that evolved from a CLI into a GUI tool.
+An osu! game mapping tool that evolved from a CLI into a GUI tool.
 
 I recreated it using the more flexible Qt framework.
 ```
 
-Add the file to the matching folder. Achievements and project filenames start with a two-digit number to control their display order; use the next number when adding an entry. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects. Project entries also require a `stackLayers` list using `interface`, `application`, `data-ml`, and/or `cloud`; use an empty list when no stack layer applies. On Home, four featured project stories come first, followed by Highlights and a compact two-column list of other projects.
+Add the file to the matching folder. Achievements and project filenames start with a two-digit number to control their display order; use the next number when adding an entry. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects. Major project entries require non-empty `roleKeywords`, `languages`, and `technologyGroups` lists. Featured Home stories surface focus keywords prominently, followed by quieter language and grouped technology details. Other project entries may include these lists when useful. On Home, four featured project stories come first, followed by Highlights and a compact two-column list of other projects.
 
 Write descriptions as ordinary Markdown after the closing frontmatter delimiter. The content check validates each file's frontmatter, IDs, categories, links, dates, folder, and filename before the site is built.
 

@@ -18,11 +18,18 @@ const validCategories = new Set([
     "project",
     "achievement",
 ]);
-const validProjectStackLayers = new Set(["interface", "application", "data-ml", "cloud"]);
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 const errors = [];
 
 const isRecord = value => typeof value === "object" && value !== null && !Array.isArray(value);
+
+const isHttpUrl = value => {
+    try {
+        return ["http:", "https:"].includes(new URL(value).protocol);
+    } catch {
+        return false;
+    }
+};
 
 const parseDate = (id, metadata) => {
     const filenameDate = id.match(/^(\d{4}-\d{2}-\d{2})-/)?.[1];
@@ -241,15 +248,52 @@ const validateHomeFeed = async () => {
         }
 
         if (group.startsWith("major") || group === "otherProjects") {
-            const stackLayers = metadata.stackLayers;
-            if (!Array.isArray(stackLayers) || !stackLayers.every(layer =>
-                typeof layer === "string" && validProjectStackLayers.has(layer))) {
-                errors.push(`${relativeLabel}: projects need a "stackLayers" list using supported layer names.`);
-            } else if (new Set(stackLayers).size !== stackLayers.length) {
-                errors.push(`${relativeLabel}: "stackLayers" must not contain duplicates.`);
+            for (const key of ["roleKeywords", "languages"]) {
+                const values = metadata[key];
+                if (values === undefined) {
+                    if (group.startsWith("major")) {
+                        errors.push(`${relativeLabel}: featured projects need a "${key}" list.`);
+                    }
+                    continue;
+                }
+                if (!Array.isArray(values) || values.length === 0 || !values.every(value =>
+                    typeof value === "string" && value.trim().length > 0)) {
+                    errors.push(`${relativeLabel}: "${key}" must be a non-empty list of strings.`);
+                } else if (new Set(values).size !== values.length) {
+                    errors.push(`${relativeLabel}: "${key}" must not contain duplicates.`);
+                }
             }
-        } else if (metadata.stackLayers !== undefined) {
-            errors.push(`${relativeLabel}: "stackLayers" is only valid for project entries.`);
+            const technologyGroups = metadata.technologyGroups;
+            if (technologyGroups === undefined) {
+                if (group.startsWith("major")) {
+                    errors.push(`${relativeLabel}: featured projects need "technologyGroups".`);
+                }
+            } else if (!Array.isArray(technologyGroups) || technologyGroups.length === 0) {
+                errors.push(`${relativeLabel}: "technologyGroups" must be a non-empty list.`);
+            } else {
+                const labels = [];
+                for (const technologyGroup of technologyGroups) {
+                    if (!isRecord(technologyGroup)
+                        || typeof technologyGroup.label !== "string"
+                        || !technologyGroup.label.trim()
+                        || !Array.isArray(technologyGroup.items)
+                        || technologyGroup.items.length === 0
+                        || !technologyGroup.items.every(item => typeof item === "string" && item.trim())) {
+                        errors.push(`${relativeLabel}: each technology group needs a label and non-empty string items.`);
+                        continue;
+                    }
+                    labels.push(technologyGroup.label);
+                    if (new Set(technologyGroup.items).size !== technologyGroup.items.length) {
+                        errors.push(`${relativeLabel}: technology group "${technologyGroup.label}" has duplicate items.`);
+                    }
+                }
+                if (new Set(labels).size !== labels.length) {
+                    errors.push(`${relativeLabel}: "technologyGroups" must not repeat group labels.`);
+                }
+            }
+        } else if (metadata.roleKeywords !== undefined || metadata.languages !== undefined
+            || metadata.technologyGroups !== undefined) {
+            errors.push(`${relativeLabel}: project metadata is only valid for project entries.`);
         }
 
         let date = metadata.date;
@@ -276,12 +320,7 @@ const validateHomeFeed = async () => {
 
         if (metadata.link !== undefined && typeof metadata.link === "string") {
             const validLocalLink = metadata.link.startsWith("/") && !metadata.link.startsWith("//");
-            let validExternalLink = false;
-            try {
-                validExternalLink = ["http:", "https:"].includes(new URL(metadata.link).protocol);
-            } catch {
-                validExternalLink = false;
-            }
+            const validExternalLink = isHttpUrl(metadata.link);
             if (!validLocalLink && !validExternalLink) {
                 errors.push(`${relativeLabel}: link must be a local path or an HTTP(S) URL.`);
             }

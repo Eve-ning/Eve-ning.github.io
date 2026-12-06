@@ -4,5 +4,4 @@ title: 'SV-Crash-Course-LaTeX: A LaTeX document tutorial on how SVs in osu! oper
 category: project
 link: https://github.com/Eve-ning/SV-Crash-Course-LaTeX
 linkText: View Project
-stackLayers: []
 ---

@@ -30,7 +30,7 @@ import {computed, onMounted, onUnmounted, ref, watch} from "vue";
 import type {PropType} from "vue";
 import {PATTERN_META} from "@/data/vsrg.pattern";
 import type {PatternContent} from "@/types/vsrg.pattern";
-import {drawPattern as renderPattern} from "@/utils/patternCanvas";
+import {drawPattern as renderPattern, getPatternRepeatHeight} from "@/utils/patternCanvas";
 import {useTheme} from "@/composables/useTheme";
 
 // Props
@@ -75,8 +75,7 @@ const animate = (time: number) => {
   }
 
   if (lastFrameTime) {
-    const repeatHeight = canvas.height * 0.9 * 1.18;
-    scrollOffset = (scrollOffset + (time - lastFrameTime) * 0.12) % repeatHeight;
+    scrollOffset = (scrollOffset + (time - lastFrameTime) * 0.12) % getPatternRepeatHeight(canvas.height);
   }
   lastFrameTime = time;
   renderPattern(canvas, props.pattern, scrollOffset, true);

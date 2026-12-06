@@ -13,7 +13,7 @@
     "prebuild": "npm run content:prepare",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "lint": "eslint src --ext .ts,.vue",
+    "lint": "eslint src scripts --ext .ts,.vue,.mjs",
     "pretype-check": "npm run content:check",
     "type-check": "vue-tsc --noEmit",
     "content:prepare": "node scripts/prepare-content.mjs",

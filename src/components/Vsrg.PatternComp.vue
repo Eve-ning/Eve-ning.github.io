@@ -54,7 +54,7 @@
 
 <script lang="ts" setup>
 import {computed, ref, watch} from "vue";
-import type {TagFilterOption} from "@/components/FilterTabs.vue";
+import type {TagFilterOption} from "@/types/filter";
 import VsrgPatternCanvasComp from "@/components/Vsrg.PatternCanvasComp.vue";
 import {PATTERN_CONTENT, PATTERN_META} from "@/data/vsrg.pattern";
 

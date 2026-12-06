@@ -7,8 +7,10 @@ export enum EventCategory {
     ACHIEVEMENT = 'achievement'
 }
 
-export const PROJECT_STACK_LAYERS = ['interface', 'application', 'data-ml', 'cloud'] as const;
-export type ProjectStackLayer = typeof PROJECT_STACK_LAYERS[number];
+export interface TechnologyGroup {
+    label: string;
+    items: string[];
+}
 
 export interface EventItem {
     id: string;
@@ -20,7 +22,9 @@ export interface EventItem {
     linkText?: string;
     date?: string;
     category: EventCategory;
-    stackLayers?: ProjectStackLayer[];
+    roleKeywords?: string[];
+    languages?: string[];
+    technologyGroups?: TechnologyGroup[];
 }
 
 export interface CategoryConfig {

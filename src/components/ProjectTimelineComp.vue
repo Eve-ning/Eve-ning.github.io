@@ -1,46 +1,39 @@
 <template>
   <div class="project-timeline">
-    <ul class="stack-legend" aria-label="Stack indicator order">
-      <li v-for="layer in layers" :key="layer.id">
-        <span aria-hidden="true" class="stack-segment is-active"></span>
-        {{ layer.shortTitle }}
-      </li>
-    </ul>
-
     <ul class="timeline-list">
       <li v-for="story in timelineStories" :key="story.id" class="timeline-item">
         <span aria-hidden="true" class="timeline-marker"></span>
         <article class="timeline-story">
-          <div class="story-heading">
-            <div class="story-copy">
-              <h3>
-                <a
-                    v-if="story.projects[0].link"
-                    :href="story.projects[0].link"
-                    :rel="story.projects[0].link.startsWith('http') ? 'noopener noreferrer' : undefined"
-                    :target="story.projects[0].link.startsWith('http') ? '_blank' : undefined"
-                >
-                  {{ story.title }}
-                  <i
-                      v-if="story.projects[0].link.startsWith('http')"
-                      class="bi bi-arrow-up-right"
-                      aria-hidden="true"
-                  ></i>
-                </a>
-                <span v-else>{{ story.title }}</span>
-              </h3>
-              <p>{{ story.summary }}</p>
-            </div>
-            <div
-                :aria-label="`Stack coverage: ${story.stackLayers.map(layerTitle).join(', ') || 'none mapped'}`"
-                class="stack-meter"
-                role="img"
-            >
-              <span
-                  v-for="layer in layers"
-                  :key="layer.id"
-                  :class="['stack-segment', {'is-active': story.stackLayers.includes(layer.id)}]"
-              ></span>
+          <div class="story-copy">
+            <h3>
+              <a
+                  v-if="story.projects[0].link"
+                  :href="story.projects[0].link"
+                  :rel="story.projects[0].link.startsWith('http') ? 'noopener noreferrer' : undefined"
+                  :target="story.projects[0].link.startsWith('http') ? '_blank' : undefined"
+              >
+                {{ story.title }}
+                <i
+                    v-if="story.projects[0].link.startsWith('http')"
+                    class="bi bi-arrow-up-right"
+                    aria-hidden="true"
+                ></i>
+              </a>
+              <span v-else>{{ story.title }}</span>
+            </h3>
+            <ul class="role-keywords" aria-label="Project focus areas">
+              <li v-for="keyword in story.roleKeywords" :key="keyword">{{ keyword }}</li>
+            </ul>
+            <p class="story-summary">{{ story.summary }}</p>
+            <p v-if="story.languages.length" class="story-languages">
+              <span class="languages-label">Languages</span>
+              {{ story.languages.join(" · ") }}
+            </p>
+            <div v-if="story.technologyGroups.length" class="story-technology">
+              <p v-for="group in story.technologyGroups" :key="group.label" class="technology-group">
+                <span class="technology-label">{{ group.label }}</span>
+                {{ group.items.join(" · ") }}
+              </p>
             </div>
           </div>
           <div v-if="story.projects.length > 1" class="story-links">
@@ -65,7 +58,7 @@
 
 <script lang="ts" setup>
 import {computed} from "vue";
-import type {EventItem, ProjectStackLayer} from "@/types/event";
+import type {EventItem, TechnologyGroup} from "@/types/event";
 
 interface Props {
   majorProjects: EventItem[];
@@ -80,30 +73,23 @@ interface StoryDefinition {
 
 const props = defineProps<Props>();
 
-const layers: {id: ProjectStackLayer; title: string; shortTitle: string}[] = [
-  {id: "interface", title: "Interface / UI", shortTitle: "UI"},
-  {id: "application", title: "Application & Tools", shortTitle: "Apps"},
-  {id: "data-ml", title: "Data & ML", shortTitle: "Data / ML"},
-  {id: "cloud", title: "Cloud & Deployment", shortTitle: "Cloud"},
-];
-
 const stories: StoryDefinition[] = [
   {
     id: "frmodel",
     title: "FRModel",
-    summary: "Led a three-person team and architected a Python SDK for multispectral forest research on GCP.",
+    summary: "Led a team in architecting an end-to-end machine-learning and computer-vision solution for multispectral forest research on Google Cloud.",
     projectIds: ["frmodel"],
   },
   {
     id: "reamber",
     title: "re:amber",
-    summary: "Built a C++/Qt SV/BPM editor with Lagrangian waypoint interpolation; downloaded thousands of times.",
+    summary: "Built a C++/Qt game editor with Lagrangian waypoint interpolation; downloaded thousands of times.",
     projectIds: ["reamber"],
   },
   {
     id: "reamberpy-ecosystem",
     title: "re:amberPy ecosystem",
-    summary: "Created a Python VSRG format library and extended it into Django and Streamlit web tools.",
+    summary: "Created a Python VSRG format library, then took its analysis tool online with Django before rebuilding it for Streamlit Cloud.",
     projectIds: ["reamberpy", "django-reamberpy", "streamlit-reamberpy"],
   },
   {
@@ -122,53 +108,33 @@ const findProject = (id: string): EventItem => {
 
 const timelineStories = computed(() => stories.map(story => {
   const projects = story.projectIds.map(findProject);
-  const stackLayers = layers
-      .map(layer => layer.id)
-      .filter(layer => projects.some(project => project.stackLayers?.includes(layer)));
+  const roleKeywords = [...new Set(projects.flatMap(project => project.roleKeywords ?? []))];
+  const languages = [...new Set(projects.flatMap(project => project.languages ?? []))];
+  const technologyGroups: TechnologyGroup[] = [];
+  for (const project of projects) {
+    for (const group of project.technologyGroups ?? []) {
+      let existingGroup = technologyGroups.find(item => item.label === group.label);
+      if (!existingGroup) {
+        existingGroup = {label: group.label, items: []};
+        technologyGroups.push(existingGroup);
+      }
+      for (const item of group.items) {
+        if (!existingGroup.items.includes(item)) existingGroup.items.push(item);
+      }
+    }
+  }
+  if (roleKeywords.length === 0) throw new Error(`Missing focus keywords for featured story "${story.title}".`);
+  if (languages.length === 0) throw new Error(`Missing language metadata for featured story "${story.title}".`);
+  if (technologyGroups.length === 0) throw new Error(`Missing technology metadata for featured story "${story.title}".`);
 
-  return {...story, projects, stackLayers};
+  return {...story, projects, roleKeywords, languages, technologyGroups};
 }));
-
-const layerTitle = (layer: ProjectStackLayer) =>
-    layers.find(item => item.id === layer)?.title ?? layer;
 </script>
 
 <style scoped>
 .project-timeline {
   display: grid;
   gap: 1.5rem;
-}
-
-.stack-legend,
-.other-project-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stack-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--text-secondary);
-  font-size: var(--type-caption);
-}
-
-.stack-segment {
-  display: inline-block;
-  width: 0.65rem;
-  height: 0.28rem;
-  border: 1px solid color-mix(in srgb, var(--border-color) 75%, transparent);
-  background: transparent;
-}
-
-.stack-segment.is-active {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
 }
 
 .timeline-list {
@@ -223,13 +189,6 @@ const layerTitle = (layer: ProjectStackLayer) =>
   border-bottom: 0;
 }
 
-.story-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .story-copy {
   min-width: 0;
 }
@@ -267,27 +226,74 @@ const layerTitle = (layer: ProjectStackLayer) =>
   font-size: var(--type-caption);
 }
 
-.story-copy p {
+.role-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-keywords li {
+  color: var(--color-primary);
+  font-size: var(--type-body);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.role-keywords li + li::before {
+  margin: 0 0.65rem;
+  color: var(--color-accent);
+  content: "·";
+}
+
+.story-summary {
   margin: 0.25rem 0 0;
   color: var(--text-secondary);
   font-size: var(--type-body);
   line-height: 1.45;
 }
 
-.stack-meter {
-  display: inline-flex;
-  flex: 0 0 auto;
+.story-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0;
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+.languages-label {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.story-technology {
+  display: grid;
   gap: 0.2rem;
-  padding-top: 0.45rem;
+  margin-top: 0.35rem;
 }
 
-.stack-meter .stack-segment {
-  width: 0.85rem;
-  height: 0.35rem;
+.technology-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+  line-height: 1.4;
 }
 
-.story-links,
-.other-project-links {
+.technology-label {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.story-links {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -306,21 +312,9 @@ const layerTitle = (layer: ProjectStackLayer) =>
   text-decoration: none;
 }
 
-@media (max-width: 575px) {
-  .story-heading {
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .stack-meter {
-    padding-top: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .story-copy h3 a,
-  .story-links a,
-  .other-project-links a {
+  .story-links a {
     transition: none;
   }
 }

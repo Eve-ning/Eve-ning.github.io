@@ -9,6 +9,9 @@ const MIN_NOTE_HEIGHT = 20;
 const COLUMN_SEPARATOR_LINE_WIDTH = 0.5;
 const COLUMN_SEPARATOR_OPACITY = 0.8;
 
+export const getPatternRepeatHeight = (canvasHeight: number): number =>
+    canvasHeight * DISPLAY_HEIGHT_RATIO * (1 + REPEAT_GAP_RATIO);
+
 interface PatternColors {
     gridBackgroundEven: string;
     gridBackgroundOdd: string;
@@ -60,7 +63,7 @@ export const drawPattern = (
 
     const canvasWidth = canvas.width;
     const viewportHeight = canvas.height * DISPLAY_HEIGHT_RATIO;
-    const repeatHeight = scrolling ? viewportHeight * (1 + REPEAT_GAP_RATIO) : viewportHeight;
+    const repeatHeight = scrolling ? getPatternRepeatHeight(canvas.height) : viewportHeight;
     const colors = readPatternColors(canvas);
     context.save();
     context.beginPath();

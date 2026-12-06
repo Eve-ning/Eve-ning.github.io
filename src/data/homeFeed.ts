@@ -1,7 +1,7 @@
 import MarkdownIt from "markdown-it";
 import * as yaml from "js-yaml";
-import type {EventItem, ProjectStackLayer} from "@/types/event";
-import {EventCategory, PROJECT_STACK_LAYERS} from "@/types/event";
+import type {EventItem, TechnologyGroup} from "@/types/event";
+import {EventCategory} from "@/types/event";
 
 type RawFile = Record<string, string>;
 type Metadata = Record<string, unknown>;
@@ -35,8 +35,15 @@ const isMetadata = (value: unknown): value is Metadata =>
 const isEventCategory = (value: unknown): value is EventCategory =>
     Object.values(EventCategory).some(category => category === value);
 
-const isProjectStackLayer = (value: unknown): value is ProjectStackLayer =>
-    PROJECT_STACK_LAYERS.some(layer => layer === value);
+const isStringList = (value: unknown): value is string[] =>
+    Array.isArray(value) && value.length > 0
+    && value.every(item => typeof item === "string" && item.trim().length > 0);
+
+const isTechnologyGroup = (value: unknown): value is TechnologyGroup =>
+    isMetadata(value)
+    && typeof value.label === "string"
+    && value.label.trim().length > 0
+    && isStringList(value.items);
 
 const parseEvent = (filename: string, source: string): EventItem => {
     const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
@@ -52,18 +59,41 @@ const parseEvent = (filename: string, source: string): EventItem => {
         throw new Error(`${filename}: unknown event category "${String(metadata.category)}".`);
     }
 
-    const rawStackLayers = metadata.stackLayers;
-    let stackLayers: ProjectStackLayer[] | undefined;
-    if (metadata.category === EventCategory.PROJECT) {
-        if (!Array.isArray(rawStackLayers) || !rawStackLayers.every(isProjectStackLayer)) {
-            throw new Error(`${filename}: project entries must include valid "stackLayers".`);
+    const optionalStringList = (key: "roleKeywords" | "languages"): string[] | undefined => {
+        const value = metadata[key];
+        if (value === undefined) return undefined;
+        if (!isStringList(value)) {
+            throw new Error(`${filename}: "${key}" must be a non-empty list of strings.`);
         }
-        stackLayers = rawStackLayers;
-        if (new Set(stackLayers).size !== stackLayers.length) {
-            throw new Error(`${filename}: "stackLayers" must not contain duplicates.`);
+        if (new Set(value).size !== value.length) {
+            throw new Error(`${filename}: "${key}" must not contain duplicates.`);
         }
-    } else if (rawStackLayers !== undefined) {
-        throw new Error(`${filename}: "stackLayers" is only valid for project entries.`);
+        return value;
+    };
+
+    const roleKeywords = optionalStringList("roleKeywords");
+    const languages = optionalStringList("languages");
+    const rawTechnologyGroups = metadata.technologyGroups;
+    let technologyGroups: TechnologyGroup[] | undefined;
+    if (rawTechnologyGroups !== undefined) {
+        if (!Array.isArray(rawTechnologyGroups) || rawTechnologyGroups.length === 0
+            || !rawTechnologyGroups.every(isTechnologyGroup)) {
+            throw new Error(`${filename}: "technologyGroups" must contain labeled, non-empty string lists.`);
+        }
+        const groupLabels = rawTechnologyGroups.map(group => group.label);
+        if (new Set(groupLabels).size !== groupLabels.length) {
+            throw new Error(`${filename}: "technologyGroups" must not repeat group labels.`);
+        }
+        for (const group of rawTechnologyGroups) {
+            if (new Set(group.items).size !== group.items.length) {
+                throw new Error(`${filename}: technology group "${group.label}" must not contain duplicates.`);
+            }
+        }
+        technologyGroups = rawTechnologyGroups;
+    }
+
+    if (metadata.category !== EventCategory.PROJECT && (roleKeywords || languages || technologyGroups)) {
+        throw new Error(`${filename}: project metadata is only valid for project entries.`);
     }
 
     const optionalString = (key: string): string | undefined => {
@@ -91,7 +121,9 @@ const parseEvent = (filename: string, source: string): EventItem => {
         ...(date ? {date} : {}),
         ...(link ? {link} : {}),
         ...(linkText ? {linkText} : {}),
-        ...(stackLayers ? {stackLayers} : {}),
+        ...(roleKeywords ? {roleKeywords} : {}),
+        ...(languages ? {languages} : {}),
+        ...(technologyGroups ? {technologyGroups} : {}),
         ...(body ? {descriptionHtml: markdown.render(body)} : {}),
     };
 };

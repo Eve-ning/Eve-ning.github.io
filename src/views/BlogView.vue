@@ -79,10 +79,10 @@
 import {computed, onMounted, ref, watch} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/components/BlogPostCard.vue";
-import type {TagFilterOption} from "@/components/FilterTabs.vue";
 import {getBlogPosts} from "@/data/blog";
 import type {BlogPost} from "@/types/blog";
 import {EventCategory} from "@/types/event";
+import type {TagFilterOption} from "@/types/filter";
 
 const posts = ref<BlogPost[]>([]);
 const loading = ref(true);

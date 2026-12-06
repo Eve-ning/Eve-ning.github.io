@@ -4,6 +4,4 @@ title: 'aleph-0: Python code used to generate the visual Beatmap Aleph-0 Extende
 category: project
 link: https://github.com/Eve-ning/aleph0
 linkText: View Project
-stackLayers:
-  - application
 ---
