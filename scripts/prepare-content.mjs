@@ -196,13 +196,14 @@ const validateHomeFeed = async () => {
             }
         } else if (relative.length === 2 && relative[0] === "updates") {
             group = "updates";
-        } else if (relative.length === 3 && relative[0] === "projects" && ["major", "other"].includes(relative[1])) {
-            group = relative[1] === "major" ? "majorProjects" : "otherProjects";
+        } else if (relative.length === 3 && relative[0] === "projects" && ["major", "other", "archive"].includes(relative[1])) {
+            group = relative[1] === "major" ? "majorProjects"
+                : relative[1] === "other" ? "otherProjects" : "archiveProjects";
             if (!/^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(relative[2])) {
                 errors.push(`${relativeLabel}: project filenames must use a two-digit order prefix and kebab-case name.`);
             }
         } else {
-            errors.push(`${relativeLabel}: place entries in achievements, updates, projects/major, or projects/other.`);
+            errors.push(`${relativeLabel}: place entries in achievements, updates, projects/major, projects/other, or projects/archive.`);
             continue;
         }
 
@@ -241,17 +242,20 @@ const validateHomeFeed = async () => {
 
         if (!validCategories.has(metadata.category)) {
             errors.push(`${relativeLabel}: unknown category "${metadata.category}".`);
-        } else if (group.startsWith("major") || group === "otherProjects") {
+        } else if (group.startsWith("major") || group === "otherProjects" || group === "archiveProjects") {
             if (metadata.category !== "project") {
                 errors.push(`${relativeLabel}: project entries must use the "project" category.`);
             }
         }
 
-        if (group.startsWith("major") || group === "otherProjects") {
-            for (const key of ["roleKeywords", "languages"]) {
+        if (group.startsWith("major") || group === "otherProjects" || group === "archiveProjects") {
+            const hasProjectMetadata = ["disciplines", "languages", "technologyGroups"]
+                .some(key => metadata[key] !== undefined);
+            const requiresProjectMetadata = group.startsWith("major") && hasProjectMetadata;
+            for (const key of ["disciplines", "languages"]) {
                 const values = metadata[key];
                 if (values === undefined) {
-                    if (group.startsWith("major")) {
+                    if (requiresProjectMetadata) {
                         errors.push(`${relativeLabel}: featured projects need a "${key}" list.`);
                     }
                     continue;
@@ -265,7 +269,7 @@ const validateHomeFeed = async () => {
             }
             const technologyGroups = metadata.technologyGroups;
             if (technologyGroups === undefined) {
-                if (group.startsWith("major")) {
+                if (requiresProjectMetadata) {
                     errors.push(`${relativeLabel}: featured projects need "technologyGroups".`);
                 }
             } else if (!Array.isArray(technologyGroups) || technologyGroups.length === 0) {
@@ -291,7 +295,7 @@ const validateHomeFeed = async () => {
                     errors.push(`${relativeLabel}: "technologyGroups" must not repeat group labels.`);
                 }
             }
-        } else if (metadata.roleKeywords !== undefined || metadata.languages !== undefined
+        } else if (metadata.disciplines !== undefined || metadata.languages !== undefined
             || metadata.technologyGroups !== undefined) {
             errors.push(`${relativeLabel}: project metadata is only valid for project entries.`);
         }

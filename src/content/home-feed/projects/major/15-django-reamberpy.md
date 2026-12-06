@@ -2,7 +2,7 @@
 id: django-reamberpy
 title: Django - re:amberPy
 category: project
-roleKeywords:
+disciplines:
   - Web Applications
   - Cloud Deployment
 languages:
@@ -21,4 +21,4 @@ technologyGroups:
       - Microsoft Azure
 ---
 
-Experimented with taking re:amberPy online by building a Python web tool with Django and Bootstrap 5, deployed on Heroku and Microsoft Azure. A hands-on exploration of web frameworks and cloud hosting.
+Built a Django and Bootstrap 5 web application to bring re:amberPy analysis online, experimenting with deployment on Heroku and Microsoft Azure.

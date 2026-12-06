@@ -59,7 +59,7 @@ const parseEvent = (filename: string, source: string): EventItem => {
         throw new Error(`${filename}: unknown event category "${String(metadata.category)}".`);
     }
 
-    const optionalStringList = (key: "roleKeywords" | "languages"): string[] | undefined => {
+    const optionalStringList = (key: "disciplines" | "languages"): string[] | undefined => {
         const value = metadata[key];
         if (value === undefined) return undefined;
         if (!isStringList(value)) {
@@ -71,7 +71,7 @@ const parseEvent = (filename: string, source: string): EventItem => {
         return value;
     };
 
-    const roleKeywords = optionalStringList("roleKeywords");
+    const disciplines = optionalStringList("disciplines");
     const languages = optionalStringList("languages");
     const rawTechnologyGroups = metadata.technologyGroups;
     let technologyGroups: TechnologyGroup[] | undefined;
@@ -92,7 +92,7 @@ const parseEvent = (filename: string, source: string): EventItem => {
         technologyGroups = rawTechnologyGroups;
     }
 
-    if (metadata.category !== EventCategory.PROJECT && (roleKeywords || languages || technologyGroups)) {
+    if (metadata.category !== EventCategory.PROJECT && (disciplines || languages || technologyGroups)) {
         throw new Error(`${filename}: project metadata is only valid for project entries.`);
     }
 
@@ -121,7 +121,7 @@ const parseEvent = (filename: string, source: string): EventItem => {
         ...(date ? {date} : {}),
         ...(link ? {link} : {}),
         ...(linkText ? {linkText} : {}),
-        ...(roleKeywords ? {roleKeywords} : {}),
+        ...(disciplines ? {disciplines} : {}),
         ...(languages ? {languages} : {}),
         ...(technologyGroups ? {technologyGroups} : {}),
         ...(body ? {descriptionHtml: markdown.render(body)} : {}),

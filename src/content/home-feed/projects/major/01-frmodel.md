@@ -4,20 +4,25 @@ title: FRModel
 category: project
 link: https://github.com/Eve-ning/FRModel
 linkText: View Project
-roleKeywords:
+disciplines:
   - Machine Learning Engineering
   - Computer Vision
+  - Scientific Computing
   - Cloud Architecture
 languages:
   - C
   - Python
 technologyGroups:
-  - label: ML / Geospatial
+  - label: ML / Scientific Computing
     items:
+      - Cython
       - CUDA
       - PyTorch Lightning
       - OpenCV
+  - label: Data / Geospatial
+    items:
       - ArcGIS
+      - GDAL
   - label: Cloud / Infrastructure
     items:
       - Google Cloud Storage
@@ -26,7 +31,6 @@ technologyGroups:
       - Terraform
   - label: Testing & Delivery
     items:
-      - GitHub
       - GitHub Actions
       - pytest
   - label: Collaboration
@@ -35,4 +39,4 @@ technologyGroups:
       - Jira
 ---
 
-As Lead Machine Learning Engineer on a PhD project, I led two PhD researchers and an intern, partnering with a professor and ecologists. I architected a Python SDK for managed, key-based access to 10,000 x 10,000-pixel 2D multi-spectral unmanned-drone imagery in Google Cloud (GCP), with GLCM features and mesh interpolation to derive height and color from 3D point clouds. The reusable toolkit supported experiments in tree classification and health assessment, canopy growth, and species diversity; I documented it with Sphinx.
+Led engineering for a multidisciplinary forest-research team, building an end-to-end machine-learning and computer-vision solution for multispectral imagery on Google Cloud. Developed binned, Cython-optimized GLCM feature extraction to reduce computational and memory overhead, with a reported substantial speedup over a scikit-image baseline, and built the FRDC-UI research application for ecologists to inspect and classify forest data. Also deployed CVAT on the university network and configured VPN-subnet access for asynchronous annotation.

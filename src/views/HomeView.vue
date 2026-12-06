@@ -1,6 +1,6 @@
 <template>
   <div class="home-page">
-    <HeroTextComp eyebrow="PORTFOLIO / INDEX" :taglines="['Projects, writing, and creative work']" title="Good Evening">
+    <HeroTextComp eyebrow="PORTFOLIO / INDEX" :taglines="['Building software systems and developer tools for complex technical work']" title="Good Evening">
       <template #aside>
         <p class="profile-label">Profile index</p>
         <ul class="profile-list">
@@ -22,6 +22,13 @@
     </HeroTextComp>
 
     <main class="home-content">
+      <section aria-labelledby="timeline-heading" class="home-section timeline-section">
+        <div class="section-heading">
+          <h2 id="timeline-heading">Highlights</h2>
+        </div>
+        <EventItemComp :initial-limit="3" :items="timelineEvents" variant="timeline"/>
+      </section>
+
       <section aria-labelledby="projects-heading" class="home-section projects-section">
         <div class="section-heading">
           <h2 id="projects-heading">Projects</h2>
@@ -29,29 +36,25 @@
         <ProjectTimelineComp :major-projects="MAJOR_PROJECTS"/>
       </section>
 
-      <section aria-labelledby="timeline-heading" class="home-section timeline-section">
-        <div class="section-heading">
-          <h2 id="timeline-heading">Highlights</h2>
-        </div>
-        <EventItemComp :initial-limit="6" :items="timelineEvents" variant="timeline"/>
-      </section>
-
       <section aria-labelledby="other-projects-heading" class="home-section other-projects-section">
         <div class="section-heading">
           <h2 id="other-projects-heading">Other projects</h2>
         </div>
         <ul class="other-project-list">
-          <li v-for="project in MINOR_PROJECTS" :key="project.id">
-            <a
-                v-if="project.link"
-                :href="project.link"
-                rel="noopener noreferrer"
-                target="_blank"
-            >
-              {{ project.title }}
-              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
-            <span v-else>{{ project.title }}</span>
+          <li v-for="group in supportingProjectGroups" :key="group[0].id">
+            <template v-for="(project, index) in group" :key="project.id">
+              <span v-if="index > 0" aria-hidden="true" class="project-link-separator">·</span>
+              <a
+                  v-if="project.link"
+                  :href="project.link"
+                  rel="noopener noreferrer"
+                  target="_blank"
+              >
+                {{ project.title }}
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <span v-else>{{ project.title }}</span>
+            </template>
           </li>
         </ul>
       </section>
@@ -94,6 +97,21 @@ const timelineEvents = computed(() => [...ACHIEVEMENTS, ...UPDATES]
       return right.item.date.localeCompare(left.item.date) || left.index - right.index;
     })
     .map(({item}) => item));
+
+const supportingProjectIds = [
+  ["glcm-cupy"],
+  ["vsrg-tools", "vsrg-tools-ui"],
+  ["vsrg"],
+  ["numpy-as-strided-guide"],
+  ["osu-parse", "osu-algorithms"],
+  ["mlweek-d1"],
+];
+
+const supportingProjectGroups = computed(() => supportingProjectIds.map(group => group.map(id => {
+  const project = MINOR_PROJECTS.find(item => item.id === id);
+  if (!project) throw new Error(`Missing supporting project "${id}".`);
+  return project;
+})));
 
 </script>
 
@@ -231,6 +249,11 @@ const timelineEvents = computed(() => [...ACHIEVEMENTS, ...UPDATES]
 .other-project-list i {
   color: var(--text-secondary);
   font-size: var(--type-caption);
+}
+
+.project-link-separator {
+  margin: 0 0.4rem;
+  color: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

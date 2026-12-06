@@ -4,7 +4,7 @@ title: re:amberPy
 category: project
 link: https://github.com/Eve-ning/reamberPy
 linkText: View Project
-roleKeywords:
+disciplines:
   - Python Library Engineering
   - Developer Tools
 languages:
@@ -13,7 +13,6 @@ technologyGroups:
   - label: Testing & Delivery
     items:
       - pytest
-      - GitHub
       - GitHub Actions
   - label: Documentation & Hosting
     items:
@@ -21,4 +20,4 @@ technologyGroups:
       - GitHub Pages
 ---
 
-Architected and completed an open-source Python library for VSRG programmers, implementing .osu, .sm, .ojm, .bms, and .qua support. Designed for flexible feature development, it powered many of my own maps; Sphinx documentation helps developers build tools and improve Python skills while enjoying the game.
+Developed a Python library for VSRG format processing and built accompanying analysis applications, taking the tooling from a Django web deployment to a Streamlit-hosted application. The library supports .osu, .sm, .ojm, .bms, and .qua formats, with Sphinx documentation for developers.

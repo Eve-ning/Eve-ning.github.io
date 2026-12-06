@@ -21,10 +21,10 @@
               </a>
               <span v-else>{{ story.title }}</span>
             </h3>
-            <ul class="role-keywords" aria-label="Project focus areas">
-              <li v-for="keyword in story.roleKeywords" :key="keyword">{{ keyword }}</li>
+            <ul class="project-disciplines" aria-label="Engineering disciplines">
+              <li v-for="discipline in story.disciplines" :key="discipline">{{ discipline }}</li>
             </ul>
-            <p class="story-summary">{{ story.summary }}</p>
+            <div v-if="story.projects[0].descriptionHtml" class="story-summary" v-html="story.projects[0].descriptionHtml"></div>
             <p v-if="story.languages.length" class="story-languages">
               <span class="languages-label">Languages</span>
               {{ story.languages.join(" · ") }}
@@ -67,7 +67,6 @@ interface Props {
 interface StoryDefinition {
   id: string;
   title: string;
-  summary: string;
   projectIds: string[];
 }
 
@@ -77,25 +76,41 @@ const stories: StoryDefinition[] = [
   {
     id: "frmodel",
     title: "FRModel",
-    summary: "Led a team in architecting an end-to-end machine-learning and computer-vision solution for multispectral forest research on Google Cloud.",
     projectIds: ["frmodel"],
+  },
+  {
+    id: "opal",
+    title: "Opal",
+    projectIds: ["opal", "opal-v2", "opal-v2-article"],
+  },
+  {
+    id: "osu-view",
+    title: "osu! View",
+    projectIds: ["osu-view", "osu-tools-docker", "osu-view-sr-calc", "osu-data"],
+  },
+  {
+    id: "snn-voice",
+    title: "SNN Voice Classification",
+    projectIds: ["snn-voice"],
+  },
+  {
+    id: "jio",
+    title: "Jio",
+    projectIds: ["jio"],
   },
   {
     id: "reamber",
     title: "re:amber",
-    summary: "Built a C++/Qt game editor with Lagrangian waypoint interpolation; downloaded thousands of times.",
-    projectIds: ["reamber"],
+    projectIds: ["reamber", "reamber-base", "reamber-base-test"],
   },
   {
     id: "reamberpy-ecosystem",
     title: "re:amberPy ecosystem",
-    summary: "Created a Python VSRG format library, then took its analysis tool online with Django before rebuilding it for Streamlit Cloud.",
     projectIds: ["reamberpy", "django-reamberpy", "streamlit-reamberpy"],
   },
   {
     id: "this-website",
     title: "This Website",
-    summary: "Built the Vue/JavaScript portfolio and implemented its interactive VSRG pattern experience.",
     projectIds: ["this-website"],
   },
 ];
@@ -108,7 +123,7 @@ const findProject = (id: string): EventItem => {
 
 const timelineStories = computed(() => stories.map(story => {
   const projects = story.projectIds.map(findProject);
-  const roleKeywords = [...new Set(projects.flatMap(project => project.roleKeywords ?? []))];
+  const disciplines = [...new Set(projects.flatMap(project => project.disciplines ?? []))];
   const languages = [...new Set(projects.flatMap(project => project.languages ?? []))];
   const technologyGroups: TechnologyGroup[] = [];
   for (const project of projects) {
@@ -123,11 +138,11 @@ const timelineStories = computed(() => stories.map(story => {
       }
     }
   }
-  if (roleKeywords.length === 0) throw new Error(`Missing focus keywords for featured story "${story.title}".`);
+  if (disciplines.length === 0) throw new Error(`Missing engineering disciplines for featured story "${story.title}".`);
   if (languages.length === 0) throw new Error(`Missing language metadata for featured story "${story.title}".`);
   if (technologyGroups.length === 0) throw new Error(`Missing technology metadata for featured story "${story.title}".`);
 
-  return {...story, projects, roleKeywords, languages, technologyGroups};
+  return {...story, projects, disciplines, languages, technologyGroups};
 }));
 </script>
 
@@ -226,7 +241,7 @@ const timelineStories = computed(() => stories.map(story => {
   font-size: var(--type-caption);
 }
 
-.role-keywords {
+.project-disciplines {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0;
@@ -235,7 +250,7 @@ const timelineStories = computed(() => stories.map(story => {
   list-style: none;
 }
 
-.role-keywords li {
+.project-disciplines li {
   color: var(--color-primary);
   font-size: var(--type-body);
   font-weight: 600;
@@ -244,7 +259,7 @@ const timelineStories = computed(() => stories.map(story => {
   white-space: nowrap;
 }
 
-.role-keywords li + li::before {
+.project-disciplines li + li::before {
   margin: 0 0.65rem;
   color: var(--color-accent);
   content: "·";
@@ -255,6 +270,14 @@ const timelineStories = computed(() => stories.map(story => {
   color: var(--text-secondary);
   font-size: var(--type-body);
   line-height: 1.45;
+}
+
+.story-summary :deep(p) {
+  margin: 0;
+}
+
+.story-summary :deep(p + p) {
+  margin-top: 0.5rem;
 }
 
 .story-languages {
@@ -298,9 +321,6 @@ const timelineStories = computed(() => stories.map(story => {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem 1rem;
-}
-
-.story-links {
   margin-top: 0.4rem;
 }
 

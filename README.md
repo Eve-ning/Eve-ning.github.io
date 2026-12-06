@@ -68,7 +68,7 @@ title: re:amber
 category: project
 link: https://github.com/Eve-ning/reamber
 linkText: View Project
-roleKeywords:
+disciplines:
   - Desktop App Development
   - Developer Tools
 languages:
@@ -88,7 +88,7 @@ An osu! game mapping tool that evolved from a CLI into a GUI tool.
 I recreated it using the more flexible Qt framework.
 ```
 
-Add the file to the matching folder. Achievements and project filenames start with a two-digit number to control their display order; use the next number when adding an entry. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects. Major project entries require non-empty `roleKeywords`, `languages`, and `technologyGroups` lists. Featured Home stories surface focus keywords prominently, followed by quieter language and grouped technology details. Other project entries may include these lists when useful. On Home, four featured project stories come first, followed by Highlights and a compact two-column list of other projects.
+Add the file to the matching folder. Achievement filenames start with a two-digit number to control their display order; project filenames use the same format for consistency. Featured story and supporting-project display order is defined in the Home components. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects. Featured-story lead entries require non-empty `disciplines`, `languages`, and `technologyGroups` lists; related repository links may omit them. Use engineering disciplines rather than technology names for `disciplines`; technology inventories belong in grouped `technologyGroups`. Other project entries may include these lists when useful. Store work kept for historical reference under `projects/archive`; it is validated but not shown on the site. Home shows the featured projects in editorial order, then Highlights, then a compact list of selected supporting projects. Related repositories can be grouped together in the Home view without making each one a separate featured story.
 
 Write descriptions as ordinary Markdown after the closing frontmatter delimiter. The content check validates each file's frontmatter, IDs, categories, links, dates, folder, and filename before the site is built.
 

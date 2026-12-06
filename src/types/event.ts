@@ -22,7 +22,7 @@ export interface EventItem {
     linkText?: string;
     date?: string;
     category: EventCategory;
-    roleKeywords?: string[];
+    disciplines?: string[];
     languages?: string[];
     technologyGroups?: TechnologyGroup[];
 }
