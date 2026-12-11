@@ -48,6 +48,11 @@
   --brand-brass: #c9a96e;
   --brand-amber: #9e7b47;
 
+  --hero-foreground: var(--text-primary);
+  --hero-muted: var(--text-secondary);
+  --hero-accent: var(--color-primary);
+  --hero-emblem-size: 168px;
+
   --layout-content-width: 1200px;
   --layout-page-gutter: clamp(1rem, 3vw, 2rem);
   --layout-section-columns: minmax(175px, 0.7fr) minmax(0, 2fr);
@@ -78,6 +83,10 @@ html.dark {
   --color-secondary-accent: #d09a58;
   --color-signature-deep: #5f94a0;
   --color-signature-soft: #19333c;
+
+  --hero-foreground: var(--brand-mist);
+  --hero-muted: color-mix(in srgb, var(--brand-mist) 80%, var(--brand-mid));
+  --hero-accent: var(--brand-brass);
 
   --border-color: #385764;
   --focus-ring: #f0d799;

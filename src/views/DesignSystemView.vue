@@ -10,15 +10,9 @@
 
     <div class="guide-content editorial-container">
       <section aria-labelledby="page-title" class="hero">
-        <div class="hero-sigil-row"><HeroSigil section="home"/></div>
-        <svg aria-hidden="true" class="hero-orbit" fill="none" viewBox="0 0 500 500">
-          <circle cx="250" cy="250" r="216" stroke="currentColor" stroke-width=".8"/>
-          <circle cx="250" cy="250" r="162" stroke="currentColor" stroke-dasharray="2 7" stroke-width=".65"/>
-          <path d="M34 250h432M250 34v432" opacity=".55" stroke="currentColor" stroke-width=".65"/>
-          <path d="M250 35c119 0 215 96 215 215M250 465c-119 0-215-96-215-215" stroke="currentColor" stroke-width="1"/>
-          <path d="M250 20c0 10 5 15 15 15-10 0-15 5-15 15 0-10-5-15-15-15 10 0 15-5 15-15Z" fill="currentColor"/>
-          <circle cx="250" cy="250" r="2" fill="currentColor"/>
-        </svg>
+        <div aria-hidden="true" class="hero-emblem">
+          <SiteEmblem section="design"/>
+        </div>
         <div class="eyebrow">Personal visual language · edition 01</div>
         <h1 id="page-title">Quiet geometry.<br><em>Unwritten light.</em></h1>
         <p class="hero-copy">A practical guide to the visual language that feels most like me: analytical structure softened by celestial possibility, grounded in deep blue-green and warmed by a restrained glint of brass.</p>
@@ -28,15 +22,6 @@
           <span>Symbolic, never literal</span>
         </div>
       </section>
-
-      <nav aria-label="On this page" class="contents">
-        <a href="#palette">01 · Palette</a>
-        <a href="#type">02 · Typography</a>
-        <a href="#geometry">03 · Geometry</a>
-        <a href="#surface">04 · Material</a>
-        <a href="#layout">05 · Layout</a>
-        <a href="#principles">06 · Principles</a>
-      </nav>
 
       <EditorialSection index="01 / Color" section-id="palette" title="Abyssal with a spark." :divided="true">
         <template #title>Abyssal<br>with a spark.</template>
@@ -188,7 +173,7 @@
 
 <script lang="ts" setup>
 import EditorialSection from "@/components/EditorialSection.vue";
-import HeroSigil from "@/components/HeroSigil.vue";
+import SiteEmblem from "@/components/SiteEmblem.vue";
 </script>
 
 <style scoped>
@@ -245,27 +230,24 @@ import HeroSigil from "@/components/HeroSigil.vue";
 .hero {
   position: relative;
   padding: clamp(5rem, 11vw, 9.5rem) 0 5rem;
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
-.hero-orbit {
+.hero-emblem {
   position: absolute;
-  top: 5rem;
-  right: -7rem;
-  width: min(48vw, 510px);
-  height: auto;
+  z-index: 0;
+  top: 50%;
+  right: clamp(1.5rem, 8vw, 7rem);
+  transform: translateY(-50%);
   color: var(--brass);
-  opacity: .2;
+  opacity: .8;
   pointer-events: none;
 }
 
-.hero-sigil-row {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.5rem;
+.hero-emblem :deep(.site-emblem) {
+  width: var(--hero-emblem-size);
+  height: var(--hero-emblem-size);
+  color: var(--brass);
 }
 
 .eyebrow,
@@ -280,6 +262,8 @@ import HeroSigil from "@/components/HeroSigil.vue";
   display: flex;
   align-items: center;
   gap: .7rem;
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow::before {
@@ -303,7 +287,8 @@ import HeroSigil from "@/components/HeroSigil.vue";
 
 #app .design-system-view h1 {
   position: relative;
-  max-width: 800px;
+  z-index: 1;
+  max-width: 58%;
   margin: 1.4rem 0 1rem;
   font-size: clamp(3.35rem, 8.6vw, 7rem);
   letter-spacing: -.035em;
@@ -317,13 +302,17 @@ import HeroSigil from "@/components/HeroSigil.vue";
 
 .hero-copy {
   position: relative;
-  max-width: 580px;
+  z-index: 1;
+  max-width: min(580px, 58%);
   margin: 1.5rem 0 0;
   color: #BDCBCE;
   font-size: clamp(1rem, 2vw, 1.15rem);
 }
 
 .hero-meta {
+  position: relative;
+  z-index: 1;
+  max-width: 58%;
   display: flex;
   flex-wrap: wrap;
   gap: .65rem 1.5rem;
@@ -339,24 +328,6 @@ import HeroSigil from "@/components/HeroSigil.vue";
   color: var(--brass);
   content: "✳";
 }
-
-.contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem 1.4rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.contents a {
-  color: var(--muted);
-  font: .66rem var(--mono);
-  letter-spacing: .08em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.contents a:hover { color: var(--brass); }
 
 .section-intro {
   max-width: 680px;
@@ -565,14 +536,28 @@ import HeroSigil from "@/components/HeroSigil.vue";
 
 .checklist strong { display: block; margin-bottom: .25rem; color: var(--mist); font-weight: 500; }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
   .hero { padding-top: 5rem; }
-  .hero-orbit { top: 3rem; right: -7rem; width: 65vw; opacity: .15; }
+  .hero-emblem {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    transform: none;
+  }
+  #app .design-system-view h1,
+  .hero-copy,
+  .hero-meta { max-width: 100%; }
   .token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 520px) {
   .hero { padding-block: 4.5rem 3.5rem; }
+  #app .design-system-view h1,
+  .hero-copy,
+  .hero-meta { max-width: 100%; }
   .hero-meta { gap: .5rem 1rem; }
   .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .palette-rule,
@@ -583,7 +568,4 @@ import HeroSigil from "@/components/HeroSigil.vue";
   .spec-list li { grid-template-columns: 7rem 1fr; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .contents { scroll-behavior: auto; }
-}
 </style>

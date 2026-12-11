@@ -1,1 +1,1 @@
-export type SiteSection = "home" | "gallery" | "blog" | "vsrg";
+export type SiteSection = "home" | "gallery" | "blog" | "vsrg" | "design";

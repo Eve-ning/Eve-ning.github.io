@@ -9,7 +9,7 @@
         :taglines="['Building software systems and developer tools for complex technical work.']"
     >
       <template #aside>
-        <aside aria-label="Profile index" class="profile-index-panel">
+        <aside aria-label="Profile index" class="profile-index">
           <p class="profile-label">Profile index</p>
           <ul class="profile-list">
             <li v-for="profile in profiles" :key="profile.url">
@@ -20,21 +20,14 @@
                   rel="noopener noreferrer"
                   target="_blank"
               >
-                <i :class="`bi ${profile.icon}`" aria-hidden="true"></i>
-                <span>{{ profile.label }}</span>
-                <i aria-hidden="true" class="bi bi-arrow-up-right profile-arrow"></i>
+                {{ profile.label }}
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
               </a>
             </li>
           </ul>
         </aside>
       </template>
     </HeroTextComp>
-
-    <nav aria-label="Home page sections" class="section-nav">
-      <a href="#highlights">01 / Highlights</a>
-      <a href="#projects">02 / Projects</a>
-      <a href="#other-projects">03 / Other projects</a>
-    </nav>
 
     <div class="home-content editorial-container">
       <EditorialSection
@@ -74,23 +67,17 @@
           title="Other projects"
       >
         <ul class="other-project-list">
-          <li v-for="(group, groupIndex) in supportingProjectGroups" :key="group[0].id">
-            <span aria-hidden="true" class="project-group-index">{{ String(groupIndex + 1).padStart(2, "0") }}</span>
-            <div class="project-group-links">
-              <template v-for="(project, index) in group" :key="project.id">
-                <span v-if="index > 0" aria-hidden="true" class="project-link-separator">·</span>
-                <a
-                    v-if="project.link"
-                    :href="project.link"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                >
-                  {{ project.title }}
-                  <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                </a>
-                <span v-else>{{ project.title }}</span>
-              </template>
-            </div>
+          <li v-for="project in supportingProjects" :key="project.id">
+            <a
+                v-if="project.link"
+                :href="project.link"
+                rel="noopener noreferrer"
+                target="_blank"
+            >
+              {{ project.title }}
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <span v-else>{{ project.title }}</span>
           </li>
         </ul>
       </EditorialSection>
@@ -109,17 +96,14 @@ import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/data/home
 const profiles = [
   {
     url: "https://github.com/Eve-ning",
-    icon: "bi-github",
     label: "Full-Stack Software Engineer",
   },
   {
     url: "https://osu.ppy.sh/users/2193881",
-    icon: "bi-music-note-beamed",
     label: "Decorated osu!mania mapper",
   },
   {
     url: "https://www.pixiv.net/en/users/9885588",
-    icon: "bi-palette-fill",
     label: "2D/3D Artist",
   },
 ];
@@ -143,7 +127,7 @@ const supportingProjectIds = [
   ["mlweek-d1"],
 ];
 
-const supportingProjectGroups = computed(() => supportingProjectIds.map(group => group.map(id => {
+const supportingProjects = computed(() => supportingProjectIds.flatMap(group => group.map(id => {
   const project = MINOR_PROJECTS.find(item => item.id === id);
   if (!project) throw new Error(`Missing supporting project "${id}".`);
   return project;
@@ -157,43 +141,14 @@ const supportingProjectGroups = computed(() => supportingProjectIds.map(group =>
   overflow: clip;
 }
 
-.section-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .7rem 2rem;
-  padding: 1.15rem 1rem;
-  border-bottom: 1px solid var(--border-color);
-  background: var(--bg-card);
-}
-
-.section-nav a {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  letter-spacing: .09em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color .2s ease;
-}
-
-.section-nav a:hover { color: var(--color-primary); }
-.section-nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-
 .home-content { padding-bottom: 5rem; }
 
-.profile-index-panel {
+.profile-index {
   min-width: 0;
-  padding: 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--brand-mist) 15%, transparent);
-  border-radius: var(--radius-surface);
-  background: color-mix(in srgb, var(--brand-surface) 55%, transparent);
-  backdrop-filter: blur(8px);
 }
 
-.profile-label,
-.project-group-index {
-  color: var(--brand-brass);
+.profile-label {
+  color: var(--hero-accent);
   font-family: var(--font-mono);
   font-size: .68rem;
   font-weight: 500;
@@ -201,11 +156,12 @@ const supportingProjectGroups = computed(() => supportingProjectIds.map(group =>
   text-transform: uppercase;
 }
 
-.profile-label { margin: 0 0 .65rem; }
+.profile-label { margin: 0 0 .8rem; }
 
 .profile-list {
-  display: grid;
-  gap: .45rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -213,36 +169,35 @@ const supportingProjectGroups = computed(() => supportingProjectIds.map(group =>
 
 .profile-link {
   display: inline-flex;
-  width: 100%;
-  align-items: center;
-  gap: .75rem;
-  min-height: 2.85rem;
-  padding: .5rem .65rem;
-  border: 1px solid color-mix(in srgb, var(--brand-mist) 10%, transparent);
-  border-radius: 7px;
-  color: var(--brand-mist);
-  font-size: .86rem;
-  font-weight: 400;
+  align-items: baseline;
+  gap: .45rem;
+  color: var(--hero-muted);
+  font-size: .82rem;
   text-decoration: none;
-  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+  transition: color .2s ease;
 }
 
-.profile-link > i:first-child { color: var(--brand-brass); }
+.profile-link::before {
+  color: var(--hero-accent);
+  font-size: .72rem;
+  content: "✳";
+}
+
 .profile-link:hover {
-  transform: translateX(2px);
-  border-color: color-mix(in srgb, var(--brand-brass) 50%, transparent);
-  background: color-mix(in srgb, var(--brand-ground) 65%, transparent);
+  color: var(--hero-foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--hero-accent);
+  text-underline-offset: .2em;
+}
+
+.profile-link i {
+  color: var(--hero-accent);
+  font-size: .68rem;
 }
 
 .profile-link:focus-visible {
-  outline: 2px solid var(--brand-brass);
+  outline: 2px solid var(--hero-accent);
   outline-offset: 3px;
-}
-
-.profile-arrow {
-  margin-left: auto;
-  color: color-mix(in srgb, var(--brand-mist) 70%, var(--brand-mid));
-  font-size: .75rem;
 }
 
 .timeline-section :deep(.card-list-timeline::before) {
@@ -351,48 +306,28 @@ const supportingProjectGroups = computed(() => supportingProjectIds.map(group =>
 .section-orbit { display: block; }
 
 .other-project-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .other-project-list li {
-  position: relative;
   display: flex;
-  min-height: 5rem;
-  align-items: flex-start;
-  gap: .85rem;
-  padding: .9rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-surface);
-  background: var(--bg-card);
-  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-}
-
-.other-project-list li:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-card);
-}
-
-.project-group-index {
-  flex: 0 0 auto;
-  font-size: .66rem;
-  letter-spacing: .1em;
-}
-
-.project-group-links {
-  display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: .25rem .4rem;
+  gap: .45rem;
+}
+
+.other-project-list li::before {
+  color: var(--color-accent);
+  font-size: .72rem;
+  content: "✳";
 }
 
 .other-project-list a,
-.other-project-list .project-group-links > span:not(.project-link-separator) {
+.other-project-list li > span {
   color: var(--text-secondary);
   font-size: .84rem;
   line-height: 1.55;
@@ -408,21 +343,12 @@ const supportingProjectGroups = computed(() => supportingProjectIds.map(group =>
 
 .other-project-list a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .other-project-list a i { color: var(--color-accent); font-size: .68rem; }
-.project-link-separator { margin: 0 .1rem; color: var(--color-accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .profile-link,
-  .section-nav a,
-  .other-project-list li { transition: none; }
-}
-
-@media (max-width: 768px) {
-  .other-project-list { grid-template-columns: minmax(0, 1fr); }
+  .profile-link { transition: none; }
 }
 
 @media (max-width: 575px) {
   .home-content { padding-bottom: 3rem; }
-  .section-nav { justify-content: flex-start; gap: .7rem 1rem; }
-  .section-nav a { font-size: .62rem; }
 }
 </style>

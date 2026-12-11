@@ -184,12 +184,12 @@ watch(
   top: 1.5rem;
   max-height: calc(100vh - 3rem);
   overflow-y: auto;
-  padding: 0.75rem 0 0.75rem 1rem;
+  padding: .75rem 0 .75rem 1rem;
   border-left: 1px solid var(--border-color);
 }
 
 .toc-title {
-  margin-bottom: 0.75rem;
+  margin-bottom: .75rem;
   color: var(--color-primary);
   font-family: var(--font-mono);
   font-size: .68rem;
@@ -200,20 +200,20 @@ watch(
 
 .toc-links {
   display: grid;
-  gap: 0.2rem;
+  gap: .2rem;
 }
 
 .toc-link {
   display: block;
   overflow: hidden;
-  padding: 0.3rem 0.5rem 0.3rem calc((var(--heading-level) - 1) * 0.5rem);
+  padding: .3rem .5rem .3rem calc((var(--heading-level) - 1) * .5rem);
   border-radius: var(--radius-control);
   color: var(--text-secondary);
   font-size: var(--type-caption);
   line-height: 1.4;
   text-decoration: none;
   text-overflow: ellipsis;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color .2s ease, color .2s ease;
 }
 
 .toc-link:hover,
@@ -290,9 +290,7 @@ watch(
 
   .post-main { grid-column: auto; }
 
-  .toc-sidebar {
-    display: none;
-  }
+  .toc-sidebar { display: none; }
 
   .toc-mobile {
     display: block;
@@ -301,7 +299,7 @@ watch(
   }
 
   .toc-mobile summary {
-    padding: 0.75rem 0;
+    padding: .75rem 0;
     color: var(--text-primary);
     font-size: var(--type-body);
     font-weight: 500;
@@ -317,7 +315,8 @@ watch(
   .toc-mobile .toc-links {
     max-height: 16rem;
     overflow-y: auto;
-    padding: 0 0 0.75rem;
+    padding: 0 0 .75rem;
   }
 }
+
 </style>

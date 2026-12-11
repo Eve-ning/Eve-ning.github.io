@@ -1,7 +1,7 @@
 <template>
   <div class="pattern-container editorial-container editorial-container--page">
     <div class="pattern-browser editorial-columns">
-      <aside aria-label="Pattern categories" class="pattern-sidebar">
+      <aside id="pattern-tags" aria-label="Pattern categories" class="pattern-sidebar">
         <p class="pattern-sidebar-title">Browse by tag</p>
         <nav class="pattern-category-links" aria-label="Filter patterns by tag">
           <button
@@ -26,7 +26,7 @@
           </button>
         </nav>
       </aside>
-      <section aria-label="VSRG patterns" class="pattern-results">
+      <section id="patterns" aria-label="VSRG patterns" class="pattern-results">
         <div v-if="filteredPatterns.length" class="pattern-grid">
           <article v-for="entry in visiblePatterns" :key="entry.index" class="pattern-card">
             <VsrgPatternCanvasComp

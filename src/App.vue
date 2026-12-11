@@ -13,11 +13,7 @@
         />
       </filter>
     </svg>
-    <div aria-hidden="true" class="app-grid-backdrop">
-      <Transition name="emblem-fade">
-        <SiteEmblem :key="activeSection" :section="activeSection" class="app-route-watermark"/>
-      </Transition>
-    </div>
+    <div aria-hidden="true" class="app-grid-backdrop"></div>
     <div aria-hidden="true" class="app-grain"></div>
     <NavComp/>
     <main class="flex-grow-1">
@@ -34,24 +30,11 @@
 </template>
 
 <script setup lang="ts">
-import {computed} from "vue";
-import {useRoute} from "vue-router";
 import NavComp from "@/components/NavComp.vue";
 import FooterComp from "@/components/FooterComp.vue";
 import {useTheme} from "@/composables/useTheme";
-import SiteEmblem from "@/components/SiteEmblem.vue";
-import type {SiteSection} from "@/types/siteSection";
 
 const {isDark} = useTheme();
-const route = useRoute();
-
-const activeSection = computed<SiteSection>(() => {
-  const path = route.path.replace(/\/+$/, "") || "/";
-  if (path.startsWith("/gallery")) return "gallery";
-  if (path.startsWith("/blog")) return "blog";
-  if (path.startsWith("/vsrg")) return "vsrg";
-  return "home";
-});
 </script>
 
 <style>
@@ -101,7 +84,7 @@ body {
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 12%, color-mix(in srgb, var(--color-signature-deep) 10%, transparent), transparent 58%),
+    radial-gradient(ellipse at 82% 4%, color-mix(in srgb, var(--brand-mid) 17%, transparent), transparent 36rem),
     radial-gradient(ellipse at center, transparent 56%, color-mix(in srgb, var(--text-primary) 8%, transparent) 100%);
   pointer-events: none;
 }
@@ -117,27 +100,6 @@ body {
   content: "";
 }
 
-.app-route-watermark {
-  position: absolute;
-  top: 4vh;
-  right: -2vw;
-  width: min(64vw, 760px);
-  height: auto;
-  opacity: 0.16;
-  color: var(--color-signature-deep);
-  pointer-events: none;
-}
-
-.emblem-fade-enter-active,
-.emblem-fade-leave-active {
-  transition: opacity 0.7s ease;
-}
-
-.emblem-fade-enter-from,
-.emblem-fade-leave-to {
-  opacity: 0;
-}
-
 .app-grain {
   position: fixed;
   z-index: 0;
@@ -150,8 +112,7 @@ body {
 
 html:not(.dark) .app-grid-backdrop {
   background:
-    radial-gradient(ellipse at 72% 18%, color-mix(in srgb, var(--color-secondary-accent) 5%, transparent), transparent 42%),
-    radial-gradient(ellipse at 18% 84%, color-mix(in srgb, var(--color-signature-deep) 4%, transparent), transparent 44%),
+    radial-gradient(ellipse at 82% 4%, color-mix(in srgb, var(--brand-mid) 17%, transparent), transparent 36rem),
     var(--bg-page);
 }
 
@@ -161,10 +122,6 @@ html:not(.dark) .app-grid-backdrop::before {
 
 html:not(.dark) .app-grain {
   opacity: 0.55;
-}
-
-html.dark .app-route-watermark {
-  color: var(--color-accent-highlight);
 }
 
 #app > main,
@@ -212,9 +169,7 @@ html.dark .app-route-watermark {
 
 @media (prefers-reduced-motion: reduce) {
   .page-enter-active,
-  .page-leave-active,
-  .emblem-fade-enter-active,
-  .emblem-fade-leave-active {
+  .page-leave-active {
     transition: none;
   }
 }
