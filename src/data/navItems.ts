@@ -15,6 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
     {href: "/", name: "Home"},
     {href: "/gallery/", name: "Gallery"},
     {href: "/blog/", name: "Blog"},
+    {href: "/design-system/", name: "Design DNA"},
     {
         name: "VSRG",
         dropdown: true,

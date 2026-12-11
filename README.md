@@ -30,7 +30,7 @@ Pull requests and pushes to `main` run lint, type-check, and production-build ch
 
 ## Design system
 
-The shared Observatory palette, four typography sizes, and three corner-radius roles are defined in `src/assets/theme.css`. Cormorant Garamond at medium weight is reserved for large editorial titles; DM Sans is used for body text, small headings, metadata, and UI. Both the light archival and dark Observatory themes share a sparse blueprint grid and lunar watermark; grain is softened in light mode and more atmospheric in dark mode. Page headers and discovery layouts use a left editorial/content rail with contextual profile or filter indexes to the right, stacking vertically on narrow screens. `design.html` is a local visual reference and is not included in the production build.
+The shared Observatory palette, four typography sizes, and three corner-radius roles are defined in `src/assets/theme.css`. Cormorant Garamond at medium weight is reserved for large editorial titles; DM Sans is used for body text, small headings, metadata, and UI. Both the light archival and dark Observatory themes share a sparse blueprint grid and lunar watermark; grain is softened in light mode and more atmospheric in dark mode. Page headers and discovery layouts use a left editorial/content rail with contextual profile or filter indexes to the right, stacking vertically on narrow screens. The Design DNA guide is available at `/design-system/`; `design.html` remains a local visual reference and is not included in the production build.
 
 ## Authoring content
 
