@@ -6,29 +6,44 @@
         'Music will define Movement.',
         'We are the artists, performers & the performance.'
       ]"
+        section="vsrg"
         title="express"
     />
 
-    <div class="container express-container">
+    <EditorialSection
+        index="01 / Track index"
+        section-id="track-index"
+        title="Track index"
+        class="editorial-container"
+    >
+      <template #ornament>
+          <svg aria-hidden="true" class="express-ornament" fill="none" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="44" stroke="currentColor"/>
+            <circle cx="60" cy="60" r="29" stroke="currentColor" stroke-dasharray="2 5"/>
+            <path d="M60 16v88M16 60h88" opacity=".55" stroke="currentColor"/>
+            <path d="M60 8c0 6 3 9 9 9-6 0-9 3-9 9 0-6-3-9-9-9 6 0 9-3 9-9Z" fill="currentColor"/>
+          </svg>
+      </template>
       <div class="song-grid">
-        <article v-for="(song, ix) of songs" :key="song.title" class="song-preview-card">
-          <div class="song-card-meta">
-            <span class="song-number">{{ String(ix + 1).padStart(2, "0") }}</span>
-            <span class="song-stage">{{ song.stage }}</span>
-          </div>
-          <h2 class="song-title">{{ song.title }}</h2>
-          <p class="song-artist">{{ song.artist }}</p>
-          <p class="song-description">{{ song.desc }}</p>
-          <div class="song-version">
-            <i aria-hidden="true" class="bi bi-disc"></i>
-            <span>{{ song.version }}</span>
-          </div>
-        </article>
+          <article v-for="(song, ix) of songs" :key="song.title" class="song-preview-card">
+            <div class="song-card-meta">
+              <span class="song-number">{{ String(ix + 1).padStart(2, "0") }}</span>
+              <span class="song-stage">{{ song.stage }}</span>
+            </div>
+            <h2 class="song-title">{{ song.title }}</h2>
+            <p class="song-artist">{{ song.artist }}</p>
+            <p class="song-description">{{ song.desc }}</p>
+            <div class="song-version">
+              <i aria-hidden="true" class="bi bi-disc"></i>
+              <span>{{ song.version }}</span>
+            </div>
+          </article>
       </div>
-    </div>
+    </EditorialSection>
   </div>
 </template>
 <script lang="ts" setup>
+import EditorialSection from "@/components/EditorialSection.vue";
 import {EXPRESS_SONGS} from "@/data/vsrg.express";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
@@ -36,23 +51,24 @@ const songs = EXPRESS_SONGS;
 </script>
 
 <style scoped>
-.express-container {
-  max-width: 1200px;
-  padding-top: 2rem;
-  padding-bottom: 5rem;
+.express-ornament {
+  display: block;
+  color: var(--color-accent);
 }
 
 .song-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: clamp(1rem, 2.5vw, 1.5rem);
+  min-width: 0;
 }
 
 .song-preview-card {
   display: flex;
   flex-direction: column;
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  background: var(--bg-card);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 88%, var(--bg-secondary)), var(--bg-card));
   border-radius: var(--radius-surface);
   border: 1px solid var(--border-color);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
@@ -95,11 +111,11 @@ const songs = EXPRESS_SONGS;
 
 .song-title {
   margin-bottom: 0.35rem;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 500;
   color: var(--text-primary);
-  font-size: var(--type-body);
-  line-height: 1.25;
+  font-size: 1.4rem;
+  line-height: 1.2;
 }
 
 .song-artist {
@@ -135,9 +151,4 @@ const songs = EXPRESS_SONGS;
   color: var(--color-primary);
 }
 
-@media (max-width: 575px) {
-  .express-container {
-    padding-bottom: 3rem;
-  }
-}
 </style>

@@ -1,6 +1,6 @@
 <template>
-  <div class="container pattern-container">
-    <div class="pattern-browser">
+  <div class="pattern-container editorial-container editorial-container--page">
+    <div class="pattern-browser editorial-columns">
       <aside aria-label="Pattern categories" class="pattern-sidebar">
         <p class="pattern-sidebar-title">Browse by tag</p>
         <nav class="pattern-category-links" aria-label="Filter patterns by tag">
@@ -88,68 +88,56 @@ watch(selectedTag, () => {
 
 <style scoped>
 .pattern-container {
-  max-width: 1200px;
-  padding-top: 2rem;
-  padding-bottom: 5rem;
+  min-width: 0;
 }
 
 .pattern-browser {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-  align-items: start;
-  gap: clamp(2rem, 4vw, 4rem);
+  min-width: 0;
 }
 
 .pattern-sidebar {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
   position: sticky;
   top: 1.5rem;
-  padding: 0.75rem 0 0.75rem 1rem;
-  border-left: 1px solid color-mix(in srgb, var(--color-accent) 38%, var(--border-color));
+  padding: .2rem 0;
 }
 
 .pattern-sidebar-title {
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-  font-size: var(--type-caption);
-  font-family: var(--font-body);
+  margin-bottom: .75rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: .68rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: .14em;
   text-transform: uppercase;
-}
-
-.pattern-sidebar-title::before {
-  display: inline-block;
-  width: 1rem;
-  height: 1px;
-  margin: 0 0.6rem 0.2rem 0;
-  background: var(--color-accent);
-  content: "";
 }
 
 .pattern-category-links {
   display: grid;
-  gap: 0.45rem;
+  gap: .35rem;
 }
 
 .pattern-category-link {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.55rem 0.65rem;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: transparent;
+  gap: .75rem;
+  padding: .55rem .65rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-surface);
+  background: var(--bg-card);
   color: var(--text-secondary);
-  font-size: var(--type-body);
+  font-size: .8rem;
   text-align: left;
   cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
 }
 
 .pattern-category-link:hover,
 .pattern-category-link[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--border-color));
+  background: var(--bg-secondary);
   color: var(--color-primary);
 }
 
@@ -159,11 +147,13 @@ watch(selectedTag, () => {
 }
 
 .pattern-category-count {
+  font-family: var(--font-mono);
+  font-size: .68rem;
   opacity: 0.72;
 }
 
 .pattern-results {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1;
   min-width: 0;
 }
@@ -184,9 +174,10 @@ watch(selectedTag, () => {
   display: flex;
   justify-content: center;
   padding: 1.1rem;
-  border: 1px solid var(--border-color);
+  border: 1px solid color-mix(in srgb, var(--border-color) 85%, transparent);
   border-radius: var(--radius-surface);
-  background: var(--bg-card);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 88%, var(--bg-secondary)), var(--bg-card));
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
@@ -197,21 +188,16 @@ watch(selectedTag, () => {
 }
 
 @media (max-width: 575px) {
-  .pattern-container {
-    padding-bottom: 3rem;
-  }
+  .pattern-container { padding-bottom: 3rem; }
 }
 
 @media (max-width: 800px) {
-  .pattern-browser {
-    display: block;
-  }
+  .pattern-browser { display: block; }
 
   .pattern-sidebar {
     position: static;
-    margin-bottom: 1.25rem;
-    padding: 0 0 0.75rem;
-    border-left: 0;
+    margin-bottom: 1.5rem;
+    padding: 0 0 1rem;
     border-bottom: 1px solid var(--border-color);
   }
 

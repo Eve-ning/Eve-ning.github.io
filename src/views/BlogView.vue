@@ -3,9 +3,10 @@
     <HeroTextComp
         eyebrow="FIELD NOTES / WRITING"
         :taglines="['Technical writings, tutorials, and thoughts']"
+        section="blog"
         title="Blog"
     />
-    <div class="container blog-container">
+    <div class="blog-container editorial-container editorial-container--page">
       <div v-if="loading" aria-live="polite" class="blog-state">
         <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
         <span>Loading posts</span>
@@ -18,7 +19,7 @@
         <i aria-hidden="true" class="bi bi-journal-text"></i>
         <p>No blog posts yet. Check back soon!</p>
       </div>
-      <div v-else class="blog-browser">
+      <div v-else class="blog-browser editorial-columns">
         <aside aria-label="Blog categories" class="category-sidebar">
           <p class="category-title">Browse by type</p>
           <nav class="category-links">
@@ -171,78 +172,66 @@ onMounted(async () => {
 
 <style scoped>
 .blog-container {
-  max-width: 1200px;
-  padding-top: 2rem;
-  padding-bottom: 4rem;
+  min-width: 0;
 }
 
 .post-count {
   margin: 0;
   color: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: var(--type-caption);
+  font-family: var(--font-mono);
+  font-size: .66rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
 
 .blog-browser {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-  align-items: start;
-  gap: clamp(2rem, 4vw, 4rem);
+  min-width: 0;
 }
 
 .category-sidebar {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
   position: sticky;
   top: 1.5rem;
-  padding: 0.75rem 0 0.75rem 1rem;
-  border-left: 1px solid color-mix(in srgb, var(--color-accent) 38%, var(--border-color));
+  padding: .2rem 0;
 }
 
 .category-title {
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: var(--type-caption);
+  margin-bottom: .75rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: .68rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: .14em;
   text-transform: uppercase;
-}
-
-.category-title::before {
-  display: inline-block;
-  width: 1rem;
-  height: 1px;
-  margin: 0 0.6rem 0.2rem 0;
-  background: var(--color-accent);
-  content: "";
 }
 
 .category-links {
   display: grid;
-  gap: 0.45rem;
+  gap: .35rem;
 }
 
 .category-link {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.55rem 0.65rem;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: transparent;
+  gap: .75rem;
+  padding: .55rem .65rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-surface);
+  background: var(--bg-card);
   color: var(--text-secondary);
-  font-size: var(--type-caption);
+  font-size: .8rem;
   text-align: left;
   cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
 }
 
 .category-link:hover,
 .category-link[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--border-color));
+  background: var(--bg-secondary);
   color: var(--color-primary);
 }
 
@@ -252,11 +241,13 @@ onMounted(async () => {
 }
 
 .category-count {
+  font-family: var(--font-mono);
+  font-size: .68rem;
   opacity: 0.72;
 }
 
 .blog-results {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 1;
   min-width: 0;
 }
@@ -276,13 +267,15 @@ onMounted(async () => {
   flex: 1;
   max-width: 32rem;
   margin: 0;
-  padding: 0.65rem 0.25rem;
-  border-bottom: 1px solid var(--border-color);
+  padding: .7rem .8rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-surface);
+  background: var(--bg-card);
   color: var(--text-secondary);
 }
 
 .blog-search:focus-within {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
   color: var(--color-primary);
 }
 
@@ -355,21 +348,16 @@ onMounted(async () => {
 }
 
 @media (max-width: 575px) {
-  .blog-container {
-    padding-bottom: 2.5rem;
-  }
+  .blog-container { padding-bottom: 3rem; }
 }
 
 @media (max-width: 800px) {
-  .blog-browser {
-    display: block;
-  }
+  .blog-browser { display: block; }
 
   .category-sidebar {
     position: static;
-    margin-bottom: 1.25rem;
-    padding: 0 0 0.75rem;
-    border-left: 0;
+    margin-bottom: 1.5rem;
+    padding: 0 0 1rem;
     border-bottom: 1px solid var(--border-color);
   }
 

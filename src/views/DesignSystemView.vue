@@ -8,8 +8,9 @@
       <rect filter="url(#design-mineral-grain)" height="100%" opacity=".55" width="100%"/>
     </svg>
 
-    <div class="guide-content">
+    <div class="guide-content editorial-container">
       <section aria-labelledby="page-title" class="hero">
+        <div class="hero-sigil-row"><HeroSigil section="home"/></div>
         <svg aria-hidden="true" class="hero-orbit" fill="none" viewBox="0 0 500 500">
           <circle cx="250" cy="250" r="216" stroke="currentColor" stroke-width=".8"/>
           <circle cx="250" cy="250" r="162" stroke="currentColor" stroke-dasharray="2 7" stroke-width=".65"/>
@@ -37,12 +38,8 @@
         <a href="#principles">06 · Principles</a>
       </nav>
 
-      <section id="palette" aria-labelledby="palette-title" class="section">
-        <div class="section-side">
-          <span class="section-index">01 / Color</span>
-          <h2 id="palette-title" class="section-title">Abyssal<br>with a spark.</h2>
-        </div>
-        <div class="section-content">
+      <EditorialSection index="01 / Color" section-id="palette" title="Abyssal with a spark." :divided="true">
+        <template #title>Abyssal<br>with a spark.</template>
           <p class="section-intro">Avoid pure black and white. Build from <strong>atmospheric blue-greens</strong>, let mineral mist do the breathing, and spend brass only where the eye should pause.</p>
           <div aria-label="Core color palette" class="swatches">
             <div class="swatch">
@@ -74,15 +71,10 @@
             <div class="note"><strong>75 / 20 / 5 balance</strong><br>About 75% ground or breathing room, 20% slate and mid-tone depth, and at most 5% brass.</div>
             <div class="note"><strong>Invert the roles, not the mood</strong><br>On a light surface, use <code>#EDF1F2</code> as paper and <code>#0C222B</code> as ink. Keep the same muted brass accent.</div>
           </div>
-        </div>
-      </section>
+      </EditorialSection>
 
-      <section id="type" aria-labelledby="type-title" class="section">
-        <div class="section-side">
-          <span class="section-index">02 / Type</span>
-          <h2 id="type-title" class="section-title">Thoughtful<br>contrast.</h2>
-        </div>
-        <div class="section-content">
+      <EditorialSection index="02 / Type" section-id="type" title="Thoughtful contrast." :divided="true">
+        <template #title>Thoughtful<br>contrast.</template>
           <p class="section-intro">Pair <strong>editorial grace</strong> with plainspoken clarity. Give each typeface a distinct job; keep technical labels small, deliberate, and easy to scan.</p>
           <div class="type-specimens">
             <div class="type-row">
@@ -99,15 +91,10 @@
             </div>
           </div>
           <p class="type-guidance">Prefer light-to-regular display weights. Use the serif for editorial emphasis, not every heading; use mono for measurements, coordinates, and short labels—not paragraphs.</p>
-        </div>
-      </section>
+      </EditorialSection>
 
-      <section id="geometry" aria-labelledby="geometry-title" class="section">
-        <div class="section-side">
-          <span class="section-index">03 / Form</span>
-          <h2 id="geometry-title" class="section-title">A grammar<br>of thresholds.</h2>
-        </div>
-        <div class="section-content">
+      <EditorialSection index="03 / Form" section-id="geometry" title="A grammar of thresholds." :divided="true">
+        <template #title>A grammar<br>of thresholds.</template>
           <p class="section-intro">Let a quiet grid meet one expressive curve. These symbols suggest <strong>orientation, cycles, and possibility</strong>—not literal astronomy.</p>
           <div class="geometry-grid">
             <article class="motif">
@@ -152,15 +139,9 @@
             <li><strong>Calibration</strong><span>3–5px ticks; 6×6px crosshairs; L-bracket corners.</span></li>
             <li><strong>Motif scale</strong><span>8–18px sparks; partial arcs, usually 120–210°.</span></li>
           </ul>
-        </div>
-      </section>
+      </EditorialSection>
 
-      <section id="surface" aria-labelledby="surface-title" class="section">
-        <div class="section-side">
-          <span class="section-index">04 / Material</span>
-          <h2 id="surface-title" class="section-title">Tactile hush.</h2>
-        </div>
-        <div class="section-content">
+      <EditorialSection index="04 / Material" section-id="surface" title="Tactile hush." :divided="true">
           <p class="section-intro">Surfaces should feel <strong>matte, weighted, and gently imperfect</strong>—like honed stone, archival paper, or aged brass. Never glossy, plastic, or neon.</p>
           <div aria-label="Example of a layered blue-green surface, subtle brass orbit, and generous negative space" class="surface-demo" role="img">
             <div class="surface-copy"><strong>Room to think.</strong><span>MATTE GROUND · BRUSHED LIGHT</span></div>
@@ -172,15 +153,10 @@
             <li><strong>Finish</strong><span>Low-gloss, restrained contrast; avoid flat, oversized gold fills.</span></li>
             <li><strong>Texture</strong><span>Fine monochromatic grain only; preserve legibility and calm.</span></li>
           </ul>
-        </div>
-      </section>
+      </EditorialSection>
 
-      <section id="layout" aria-labelledby="layout-title" class="section">
-        <div class="section-side">
-          <span class="section-index">05 / Rhythm</span>
-          <h2 id="layout-title" class="section-title">Space is<br>part of it.</h2>
-        </div>
-        <div class="section-content">
+      <EditorialSection index="05 / Rhythm" section-id="layout" title="Space is part of it." :divided="true">
+        <template #title>Space is<br>part of it.</template>
           <p class="section-intro">Build on a <strong>12-column or modular Swiss grid</strong>, then soften the structure with a single organic curve. Negative space is an active material, not unused room.</p>
           <div class="token-grid">
             <div class="token"><span class="token-label">Open space</span><code class="token-value">40–50%</code></div>
@@ -192,15 +168,10 @@
             <div class="note"><strong>Macro meets micro</strong><br>Pair one oversized, faint cropped orbit (around <code>400px</code>) with small calibration ticks and one crisp <code>10px</code> spark.</div>
             <div class="note"><strong>Let geometry breathe</strong><br>Allow a line to cross a frame or travel through open space. Avoid enclosing every motif in a box.</div>
           </div>
-        </div>
-      </section>
+      </EditorialSection>
 
-      <section id="principles" aria-labelledby="principles-title" class="section">
-        <div class="section-side">
-          <span class="section-index">06 / North star</span>
-          <h2 id="principles-title" class="section-title">The six<br>tests.</h2>
-        </div>
-        <div class="section-content">
+      <EditorialSection index="06 / North star" section-id="principles" title="The six tests.">
+        <template #title>The six<br>tests.</template>
           <p class="section-intro">Before calling a design finished, check that it feels like <strong>calm precision with room for wonder</strong>.</p>
           <ol class="checklist">
             <li><strong>Is it calm?</strong>Use spruce and mineral mist, soften extremes, and leave space to breathe.</li>
@@ -210,23 +181,27 @@
             <li><strong>Can you feel the surface?</strong>Give the scene quiet depth and subtle mineral grain, not sterile flatness.</li>
             <li><strong>Is the system coherent?</strong>Use the same palette roles, type hierarchy, and geometry across contexts.</li>
           </ol>
-        </div>
-      </section>
+      </EditorialSection>
     </div>
   </div>
 </template>
 
+<script lang="ts" setup>
+import EditorialSection from "@/components/EditorialSection.vue";
+import HeroSigil from "@/components/HeroSigil.vue";
+</script>
+
 <style scoped>
 .design-system-view {
-  --ground: #0C222B;
-  --surface: #15333E;
-  --mist: #EDF1F2;
-  --brass: #C9A96E;
-  --muted: #A7B8BC;
-  --line: rgb(237 241 242 / 13%);
-  --display: "Cormorant Garamond", Georgia, serif;
-  --body: "DM Sans", "Segoe UI", sans-serif;
-  --mono: "Space Grotesk", "Courier New", monospace;
+  --ground: var(--brand-ground);
+  --surface: var(--brand-surface);
+  --mist: var(--brand-mist);
+  --brass: var(--brand-brass);
+  --muted: color-mix(in srgb, var(--brand-mist) 70%, var(--brand-mid));
+  --line: color-mix(in srgb, var(--brand-mist) 13%, transparent);
+  --display: var(--font-display);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
 
   position: relative;
   isolation: isolate;
@@ -248,6 +223,10 @@
   color: inherit;
 }
 
+.design-system-view :deep(.editorial-section__title) { color: var(--mist); }
+.design-system-view :deep(.editorial-index) { color: var(--brass); }
+.design-system-view :deep(.editorial-section--divided) { border-color: var(--line); }
+
 .grain {
   position: absolute;
   z-index: -1;
@@ -260,8 +239,6 @@
 }
 
 .guide-content {
-  width: min(1160px, calc(100% - 3rem));
-  margin-inline: auto;
   padding-bottom: 5rem;
 }
 
@@ -274,17 +251,24 @@
 
 .hero-orbit {
   position: absolute;
-  top: 2rem;
-  right: -3rem;
+  top: 5rem;
+  right: -7rem;
   width: min(48vw, 510px);
   height: auto;
   color: var(--brass);
-  opacity: .42;
+  opacity: .2;
   pointer-events: none;
 }
 
+.hero-sigil-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
 .eyebrow,
-.section-index,
 .token-label {
   color: var(--brass);
   font: 500 .68rem var(--mono);
@@ -374,29 +358,6 @@
 
 .contents a:hover { color: var(--brass); }
 
-.section {
-  display: grid;
-  grid-template-columns: minmax(150px, .7fr) minmax(0, 2fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 1rem;
-}
-
-.section-side { align-self: start; }
-
-.section-index {
-  display: block;
-  margin-bottom: .75rem;
-}
-
-.section-title {
-  margin: 0 !important;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  letter-spacing: -.025em;
-  line-height: 1;
-}
-
 .section-intro {
   max-width: 680px;
   margin-bottom: 2rem !important;
@@ -405,8 +366,6 @@
 }
 
 .section-intro strong { color: var(--mist); font-weight: 500; }
-.section-content > :last-child { margin-bottom: 0 !important; }
-
 .swatches {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -607,13 +566,8 @@
 .checklist strong { display: block; margin-bottom: .25rem; color: var(--mist); font-weight: 500; }
 
 @media (max-width: 760px) {
-  .guide-content { width: min(100% - 2rem, 1160px); }
   .hero { padding-top: 5rem; }
-  .hero-orbit { top: 1rem; right: -5rem; width: 60vw; opacity: .25; }
-  .section { grid-template-columns: 1fr; gap: 1.3rem; padding-block: 3.2rem; }
-  .section-side { display: flex; align-items: baseline; gap: .8rem; }
-  .section-index { margin: 0; }
-  .section-title { font-size: 2.4rem; }
+  .hero-orbit { top: 3rem; right: -7rem; width: 65vw; opacity: .15; }
   .token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

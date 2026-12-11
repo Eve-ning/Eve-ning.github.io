@@ -3,6 +3,7 @@
     <HeroTextComp
         eyebrow="VSRG / PATTERN INDEX"
         :taglines="['Simple pattern designs for VSRGs']"
+        section="vsrg"
         title="VSRG Pattern Gallery"
     />
     <VsrgPatternComp/>

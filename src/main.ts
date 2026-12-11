@@ -5,6 +5,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
 import FontAwesomeIcon from "@/fa-icons";
 import "./assets/theme.css";
+import "./assets/editorial.css";
 
 
 import {dom} from "@fortawesome/fontawesome-svg-core";
