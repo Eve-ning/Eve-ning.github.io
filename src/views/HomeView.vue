@@ -20,8 +20,9 @@
                   rel="noopener noreferrer"
                   target="_blank"
               >
-                {{ profile.label }}
-                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                <i :class="`bi ${profile.icon}`" aria-hidden="true" class="profile-platform-icon"></i>
+                <span>{{ profile.label }}</span>
+                <i aria-hidden="true" class="bi bi-arrow-up-right profile-external-icon"></i>
               </a>
             </li>
           </ul>
@@ -96,14 +97,17 @@ import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/data/home
 const profiles = [
   {
     url: "https://github.com/Eve-ning",
+    icon: "bi-github",
     label: "Full-Stack Software Engineer",
   },
   {
     url: "https://osu.ppy.sh/users/2193881",
+    icon: "bi-music-note-beamed",
     label: "Decorated osu!mania mapper",
   },
   {
     url: "https://www.pixiv.net/en/users/9885588",
+    icon: "bi-brush",
     label: "2D/3D Artist",
   },
 ];
@@ -177,10 +181,9 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
   transition: color .2s ease;
 }
 
-.profile-link::before {
+.profile-platform-icon {
   color: var(--hero-accent);
-  font-size: .72rem;
-  content: "✳";
+  font-size: .9em;
 }
 
 .profile-link:hover {
@@ -190,7 +193,7 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
   text-underline-offset: .2em;
 }
 
-.profile-link i {
+.profile-external-icon {
   color: var(--hero-accent);
   font-size: .68rem;
 }

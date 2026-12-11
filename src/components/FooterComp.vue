@@ -2,6 +2,7 @@
   <footer :data-bs-theme="isDark ? 'dark' : 'light'" class="site-footer">
     <div class="footer-inner">
       <span class="footer-note">Find me elsewhere</span>
+      <router-link class="footer-design" to="/design-system/">Design</router-link>
       <div class="footer-links">
       <a
           v-for="link in links"
@@ -45,17 +46,18 @@ const links: FooterLink[] = [
 }
 
 .footer-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   min-height: 5rem;
   max-width: 1200px;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   margin: 0 auto;
   padding: 0.9rem clamp(1rem, 3vw, 2rem);
 }
 
 .footer-note {
+  justify-self: start;
   color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: var(--type-caption);
@@ -63,8 +65,27 @@ const links: FooterLink[] = [
   text-transform: uppercase;
 }
 
+.footer-design {
+  justify-self: center;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-design:hover { color: var(--color-primary); }
+
+.footer-design:focus-visible {
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .footer-links {
   display: flex;
+  justify-self: end;
   align-items: center;
   gap: 0.6rem;
 }
@@ -96,10 +117,13 @@ const links: FooterLink[] = [
 
 @media (max-width: 480px) {
   .footer-inner {
-    flex-direction: column;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     padding-top: 1rem;
     padding-bottom: 1rem;
   }
+
+  .footer-note,
+  .footer-links { justify-self: center; }
 }
 </style>
