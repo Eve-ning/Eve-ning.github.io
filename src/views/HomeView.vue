@@ -3,10 +3,10 @@
     <HeroTextComp
         eyebrow="Portfolio / Index"
         section="home"
-        title="Good Evening"
+        title="Good Evening."
         title-id="home-title"
         :display="true"
-        :taglines="['Building software systems and developer tools for complex technical work.']"
+        :taglines="['Creating for people.']"
     >
       <template #aside>
         <aside aria-label="Profile index" class="profile-index">
