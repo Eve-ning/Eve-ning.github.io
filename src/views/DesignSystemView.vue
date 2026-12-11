@@ -54,7 +54,7 @@
           </div>
           <div class="palette-rule">
             <div class="note"><strong>75 / 20 / 5 balance</strong><br>About 75% ground or breathing room, 20% slate and mid-tone depth, and at most 5% brass.</div>
-            <div class="note"><strong>Invert the roles, not the mood</strong><br>On a light surface, use <code>#EDF1F2</code> as paper and <code>#0C222B</code> as ink. Keep the same muted brass accent.</div>
+            <div class="note"><strong>Invert the roles, not the mood</strong><br>Light mode softens the paper to <code>#DFE6E6</code>, with <code>#0C222B</code> ink and <code>#3D5358</code> supporting text. Use darker brass for readable accents.</div>
           </div>
       </EditorialSection>
 
@@ -63,7 +63,7 @@
           <p class="section-intro">Pair <strong>editorial grace</strong> with plainspoken clarity. Give each typeface a distinct job; keep technical labels small, deliberate, and easy to scan.</p>
           <div class="type-specimens">
             <div class="type-row">
-              <div class="type-meta"><strong>Display</strong>Cormorant Garamond · 400–500<br>Large titles · 0.02–0.05em tracking</div>
+              <div class="type-meta"><strong>Display</strong>Cormorant Garamond · 500–600<br>Large titles · 0.02–0.05em tracking</div>
               <div class="type-sample-display">Quiet, considered.</div>
             </div>
             <div class="type-row">
@@ -75,7 +75,7 @@
               <div class="type-sample-mono">AXIS 01 &nbsp; / &nbsp; 0.75PX HAIRLINE</div>
             </div>
           </div>
-          <p class="type-guidance">Prefer light-to-regular display weights. Use the serif for editorial emphasis, not every heading; use mono for measurements, coordinates, and short labels—not paragraphs.</p>
+          <p class="type-guidance">Use the serif for editorial emphasis, not every heading; increase fine display strokes to 600 in light mode for clarity. Use mono for measurements, coordinates, and short labels—not paragraphs.</p>
       </EditorialSection>
 
       <EditorialSection index="03 / Form" section-id="geometry" title="A grammar of thresholds." :divided="true">

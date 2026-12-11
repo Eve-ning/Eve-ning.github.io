@@ -71,6 +71,18 @@ body {
   font-weight: 500;
 }
 
+html:not(.dark) #app {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+html:not(.dark) #app .hero-title,
+html:not(.dark) #app .timeline-section .card-title,
+html:not(.dark) #app .projects-section .story-copy h3,
+html:not(.dark) #app .song-title {
+  font-weight: 600;
+}
+
 .texture-filter {
   position: fixed;
   width: 0;

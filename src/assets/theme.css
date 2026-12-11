@@ -2,16 +2,16 @@
   color-scheme: light;
 
   --text-primary: #0c222b;
-  --text-secondary: #52666b;
+  --text-secondary: #3d5358;
 
-  --bg-page: #edf1f2;
-  --bg-card: #f5f7f7;
-  --bg-secondary: #e3ebec;
+  --bg-page: #dfe6e6;
+  --bg-card: #e9eeee;
+  --bg-secondary: #d6e0e0;
 
   --color-primary: #694b26;
   --color-primary-hover: #4f371d;
   --color-danger: #9e4f48;
-  --color-accent: #876127;
+  --color-accent: #76521f;
   --color-accent-highlight: #a98449;
   --color-secondary-accent: #72542a;
   --color-signature-deep: #315c66;

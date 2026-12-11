@@ -152,6 +152,10 @@ watch(selectedTag, () => {
   opacity: 0.72;
 }
 
+:global(html:not(.dark)) .pattern-category-count {
+  opacity: 1;
+}
+
 .pattern-results {
   grid-column: 2;
   grid-row: 1;

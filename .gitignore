@@ -3,6 +3,7 @@ node_modules
 /dist
 /docs
 public/blog-index.json
+/.local-notes/
 
 
 # local env files

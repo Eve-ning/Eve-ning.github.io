@@ -246,6 +246,10 @@ onMounted(async () => {
   opacity: 0.72;
 }
 
+:global(html:not(.dark)) .category-count {
+  opacity: 1;
+}
+
 .blog-results {
   grid-column: 2;
   grid-row: 1;
@@ -290,6 +294,10 @@ onMounted(async () => {
 .blog-search input::placeholder {
   color: var(--text-secondary);
   opacity: 0.8;
+}
+
+:global(html:not(.dark)) .blog-search input::placeholder {
+  opacity: 1;
 }
 
 .reset-filters:focus-visible {
