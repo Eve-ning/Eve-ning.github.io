@@ -80,21 +80,6 @@
     "type": "game"
   },
   {
-    "id": "2024-07-10-frdc",
-    "title": "FRDC: Forest Recovery Digital Companion",
-    "date": "2024-07-10",
-    "excerpt": "Computer-Vision Tree Classification from Drone Multispectral Imagery",
-    "tags": [
-      "Computer Vision",
-      "Forestry",
-      "Machine Learning",
-      "PyTorch",
-      "Google Cloud"
-    ],
-    "type": "programming",
-    "link": "https://github.com/FR-DC/FRDC-ML/"
-  },
-  {
     "id": "2024-07-07-lapis-lazuli",
     "title": "bohemianvoodoo - Lapis Lazuli [sculpteur d'émotion]",
     "date": "2024-07-07",
@@ -107,20 +92,6 @@
     ],
     "type": "game",
     "link": "https://osu.ppy.sh/beatmapsets/2210134"
-  },
-  {
-    "id": "2024-07-06-frml",
-    "title": "FRML: Semi-Supervised & Active Learning Applied Machine Learning for Aerial Tree Classification",
-    "date": "2024-07-06",
-    "excerpt": "A framework leveraging SSL & AL, to perform Classification via drone yield images.",
-    "tags": [
-      "Machine Learning",
-      "Semi-Supervised Learning",
-      "Active Learning",
-      "Computer Vision",
-      "PyTorch"
-    ],
-    "type": "project"
   },
   {
     "id": "2024-06-17-thoughts-on-statistically-understanding-tournament-difficulty",
