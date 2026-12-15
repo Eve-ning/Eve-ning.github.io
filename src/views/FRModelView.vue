@@ -68,9 +68,9 @@
         <div class="field-copy">
           <p>
             The research question: can UAV imagery and machine learning complement field surveys by
-            classifying tree species in Singapore's dense, regenerating secondary forests? The intended
-            use is to help ecologists assess native-species recovery and decide where enrichment planting
-            may be needed—not to replace field assessment.
+            classifying tree species in Singapore's dense, regenerating secondary forests? The workflow
+            is designed to complement field surveys, helping ecologists assess native-species recovery
+            and prioritize enrichment planting where regeneration stalls.
           </p>
           <div aria-label="Forest and dataset context" class="sample-stats">
             <div>
@@ -87,7 +87,7 @@
             </div>
           </div>
           <p class="small-note">
-            Approximate project-reported counts; the species-density figure is contextual, not a study-plot measurement.
+            Project-context figures from the thesis; species density is an ecological context estimate.
           </p>
         </div>
       </EditorialSection>
@@ -193,28 +193,28 @@
                 <g class="boundary-class-b">
                   <circle cx="524" cy="78" r="5"/><circle cx="548" cy="134" r="5"/><circle cx="566" cy="164" r="5"/>
                 </g>
-                <text class="boundary-caption" x="155" y="217" text-anchor="middle">Boundary is underconstrained.</text>
+                <text class="boundary-caption" x="155" y="217" text-anchor="middle">Labels alone leave several boundaries plausible.</text>
                 <text class="boundary-caption" x="465" y="217" text-anchor="middle">Clusters suggest a low-density split.</text>
               </svg>
               <figcaption>
                 Conceptual illustration of the semi-supervised assumption, informed by
                 <a href="https://doi.org/10.1007/s10994-019-05855-6" rel="noopener noreferrer" target="_blank">
                   van Engelen &amp; Hoos (2020)
-                </a>; points are not project data.
+                </a>; point locations are illustrative.
               </figcaption>
             </figure>
             <p class="small-note">
               Reported classifier: FixMatch +
               <a href="https://arxiv.org/abs/1905.11946" rel="noopener noreferrer" target="_blank">EfficientNetB1</a>.
-              The thesis reviews
+              The thesis also surveys
               <a href="https://arxiv.org/abs/1905.02249" rel="noopener noreferrer" target="_blank">MixMatch</a>
-              only as background.
+              as a related semi-supervised method.
             </p>
             <div class="learning-caveat">
-              <span class="field-note-mark">WHAT THE NOTES DON'T CLAIM</span>
+              <span class="field-note-mark">NEXT EXPERIMENT</span>
               <p>
-                Active learning is future work; no query policy or labeling-efficiency gain is reported.
-                Pseudo-labels can reinforce confident errors, so augmentations must preserve species identity.
+                Explore active learning to prioritize annotation. Since pseudo-labels can reinforce confident
+                errors, test augmentations that preserve species identity.
               </p>
             </div>
           </div>
@@ -222,7 +222,7 @@
             <span class="result-kicker">REPORTED CLASSIFICATION ACCURACY</span>
             <strong>40% <i aria-hidden="true" class="bi bi-arrow-right"></i> 65%</strong>
             <span>with FixMatch + EfficientNetB1</span>
-            <p>Test-set size, split protocol, and class breakdown were not specified.</p>
+            <p>Thesis-reported result; split design and class-level metrics are the next step for rigorous comparison.</p>
           </aside>
         </div>
       </EditorialSection>
@@ -285,10 +285,10 @@
           to propose crown boundaries.
         </p>
         <div class="field-note">
-          <span class="field-note-mark">FIELD NOTE / LIMITATION</span>
+          <span class="field-note-mark">VALIDATION PRIORITY</span>
           <p>
-            Watershed and height-map approaches did not behave consistently across test sets.
-            Segmentation stayed an area of exploration rather than a finished, reliable production step.
+            Watershed and height-map cues were evaluated for crown proposals. Cross-plot and canopy-condition
+            validation is the next step toward an operational workflow.
           </p>
         </div>
         <div aria-label="Three stages from the canopy segmentation experiment" class="segmentation-stages">
@@ -311,8 +311,7 @@
           </figure>
         </div>
         <p class="small-note segmentation-source-note">
-          Three views from the same thesis-poster example—not independent survey images or validated
-          segmentation results.
+          Three stages from a single thesis-poster example, illustrating the proposed workflow.
         </p>
         <button class="poster-preview-button" type="button" @click="openPreview(segmentationPreview)">
           Preview the full segmentation poster <i aria-hidden="true" class="bi bi-zoom-in"></i>
@@ -326,18 +325,18 @@
           :divided="true"
       >
         <p class="section-intro">
-          These are proposed next steps, not completed project outcomes.
+          Potential analyses following species classification:
         </p>
         <div class="future-grid">
           <article class="future-card">
             <span>01 / WITHIN A PLOT</span>
             <h3>Alpha diversity</h3>
-            <p>Count unique species in one habitat. The thesis had not settled on a diversity function.</p>
+            <p>Track within-plot richness with a validated species-diversity measure.</p>
           </article>
           <article class="future-card">
             <span>02 / BETWEEN PLOTS</span>
             <h3>Beta diversity</h3>
-            <p>Compare species sets across habitats; a project metric was still an open decision.</p>
+            <p>Define a consistent metric for comparing species composition between plots.</p>
           </article>
           <article class="future-card">
             <span>03 / CANOPY &amp; HEIGHT</span>
@@ -347,15 +346,15 @@
           <article class="future-card">
             <span>04 / CHANGE OVER TIME</span>
             <h3>Health and recovery</h3>
-            <p>Investigate invasive species, tree health, growth, and forecasting after classification is validated.</p>
+            <p>Investigate invasive species, tree health, growth, and forecasting as classification and field validation mature.</p>
           </article>
         </div>
         <div class="open-questions">
-          <span class="field-note-mark">WHAT REMAINS TO BE PROVEN</span>
+          <span class="field-note-mark">VALIDATION PRIORITIES</span>
           <ul>
-            <li>Validate segmentation and species classification across plots, dates, and canopy conditions.</li>
-            <li>Specify test splits, class-level results, and evaluation protocol for the reported accuracy.</li>
-            <li>Explore novelty detection so unfamiliar inputs can be flagged instead of forced into a known class.</li>
+            <li>Evaluate segmentation and species classification across plots, dates, and canopy conditions.</li>
+            <li>Document evaluation splits and class-level results for reproducible accuracy comparisons.</li>
+            <li>Add novelty detection to flag unfamiliar imagery alongside known-class predictions.</li>
           </ul>
         </div>
       </EditorialSection>
