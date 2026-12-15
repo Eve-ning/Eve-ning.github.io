@@ -40,6 +40,6 @@ export const CAREER: CareerExperience[] = [
         ],
         tags: ["Machine Learning", "Google Cloud", "Computer Vision", "PyTorch", "LiDAR"],
         summary: "Combined research and engineering work on FRModel: an end-to-end Google Cloud machine-learning workflow that processes drone LiDAR scans to track canopy growth and species diversity in regenerating secondary forests. The work helps ecologists assess native-species recovery and target enrichment planting where regeneration stalls.",
-        projectLink: "https://github.com/Eve-ning/FRModel",
+        projectLink: "/projects/frmodel",
     },
 ];

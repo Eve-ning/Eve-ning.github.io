@@ -1,7 +1,7 @@
 ---
 id: glcm-cupy
-title: glcm-cupy
+title: GLCM CuPy
 category: project
 link: https://github.com/Eve-ning/glcm-cupy
-linkText: View Project
+linkText: View repository
 ---

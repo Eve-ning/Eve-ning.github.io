@@ -2,8 +2,8 @@
 id: frmodel
 title: FRModel
 category: project
-link: https://github.com/Eve-ning/FRModel
-linkText: View Project
+link: /projects/frmodel
+linkText: Read project page
 disciplines:
   - Machine Learning Engineering
   - Computer Vision

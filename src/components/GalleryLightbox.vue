@@ -6,6 +6,7 @@
       class="lightbox"
       @cancel.prevent="emit('close')"
       @click="closeOnBackdrop"
+      @keydown.esc.stop.prevent="emit('close')"
   >
     <button
         aria-label="Close image preview"

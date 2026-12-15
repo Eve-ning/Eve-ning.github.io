@@ -17,8 +17,16 @@
           <li v-for="tag in experience.tags" :key="tag">{{ tag }}</li>
         </ul>
         <p class="career-summary">{{ experience.summary }}</p>
+        <router-link
+            v-if="experience.projectLink && !experience.projectLink.startsWith('http')"
+            :to="experience.projectLink"
+            class="career-project-link"
+        >
+          View FRModel
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </router-link>
         <a
-            v-if="experience.projectLink"
+            v-else-if="experience.projectLink"
             :href="experience.projectLink"
             class="career-project-link"
             rel="noopener noreferrer"
