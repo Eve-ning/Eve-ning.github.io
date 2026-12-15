@@ -32,8 +32,19 @@
 
     <div class="home-content editorial-container">
       <EditorialSection
+          description="Stints."
+          index="01 / Career"
+          section-id="career"
+          title="Career"
+          :divided="true"
+          class="career-section"
+      >
+        <CareerTimelineComp :experiences="CAREER"/>
+      </EditorialSection>
+
+      <EditorialSection
           description="Milestones and updates."
-          index="01 / Selected moments"
+          index="02 / Selected moments"
           section-id="highlights"
           title="Highlights"
           :divided="true"
@@ -44,7 +55,7 @@
 
       <EditorialSection
           description="Tools, systems, research, and experiments."
-          index="02 / Selected work"
+          index="03 / Selected work"
           section-id="projects"
           title="Projects"
           :divided="true"
@@ -63,7 +74,7 @@
 
       <EditorialSection
           description="More tools, guides, and smaller works."
-          index="03 / Supporting index"
+          index="04 / Supporting index"
           section-id="other-projects"
           title="Other projects"
       >
@@ -88,27 +99,29 @@
 
 <script lang="ts" setup>
 import {computed} from "vue";
+import CareerTimelineComp from "@/components/CareerTimelineComp.vue";
 import EditorialSection from "@/components/EditorialSection.vue";
 import EventItemComp from "@/components/EventItemComp.vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import ProjectTimelineComp from "@/components/ProjectTimelineComp.vue";
+import {CAREER} from "@/data/career";
 import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/data/homeFeed";
 
 const profiles = [
   {
     url: "https://github.com/Eve-ning",
     icon: "bi-github",
-    label: "Full-Stack Software Engineer",
-  },
-  {
-    url: "https://osu.ppy.sh/users/2193881",
-    icon: "bi-music-note-beamed",
-    label: "Decorated osu!mania mapper",
+    label: "GitHub",
   },
   {
     url: "https://www.pixiv.net/en/users/9885588",
     icon: "bi-brush",
-    label: "2D/3D Artist",
+    label: "pixiv",
+  },
+  {
+    url: "https://osu.ppy.sh/users/2193881",
+    icon: "bi-music-note-beamed",
+    label: "osu!",
   },
 ];
 
