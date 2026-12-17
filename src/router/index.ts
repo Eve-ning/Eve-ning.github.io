@@ -1,3 +1,4 @@
+import {nextTick} from "vue";
 import {createRouter, createWebHistory, RouteRecordRaw} from "vue-router";
 import HomeView from "@/views/HomeView.vue";
 
@@ -47,6 +48,33 @@ const routes: Array<RouteRecordRaw> = [
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
+});
+
+let finishViewTransition: (() => void) | null = null;
+
+router.beforeResolve((to, from) => {
+    const canAnimate = typeof document.startViewTransition === "function"
+        && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        && from.matched.length > 0
+        && to.path !== from.path;
+    if (!canAnimate) return;
+
+    return new Promise<void>(resolve => {
+        document.startViewTransition(() => {
+            resolve();
+            return new Promise<void>(done => {
+                finishViewTransition = done;
+            });
+        });
+    });
+});
+
+router.afterEach(async () => {
+    if (!finishViewTransition) return;
+    const finish = finishViewTransition;
+    finishViewTransition = null;
+    await nextTick();
+    finish();
 });
 
 export default router;

@@ -251,9 +251,6 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
   padding: 1.25rem 0.75rem;
   border-top: 1px solid var(--border-color);
   counter-increment: project-row;
-  transition:
-    background-color var(--dur-snap) var(--ease-detent),
-    opacity var(--dur-snap) var(--ease-detent);
 }
 
 .projects-section :deep(.timeline-marker) {
@@ -313,17 +310,17 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 
 .projects-section :deep(.story-languages),
 .projects-section :deep(.technology-group) {
-  font-size: .72rem;
-  line-height: 1.6;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  line-height: 1.7;
 }
 
 .projects-section :deep(.languages-label),
 .projects-section :deep(.technology-label) {
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: .63rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 500;
 }
 
 .projects-section :deep(.story-links) { margin-top: .65rem; }
@@ -414,20 +411,6 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 
 .projects-section :deep(.timeline-item:first-child) {
   border-top: 0;
-}
-
-@media (hover: hover) {
-  .projects-section :deep(.timeline-list:hover .timeline-item:not(:hover)) {
-    opacity: 0.46;
-  }
-
-  .projects-section :deep(.timeline-item:hover) {
-    background: color-mix(in srgb, var(--bg-card) 64%, transparent);
-  }
-}
-
-.projects-section :deep(.timeline-item:focus-within) {
-  background: color-mix(in srgb, var(--bg-card) 64%, transparent);
 }
 
 @media (max-width: 575px) {

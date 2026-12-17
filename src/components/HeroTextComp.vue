@@ -6,10 +6,10 @@
         <SiteEmblem class="hero-sigil-art"/>
       </div>
       <div class="hero-copy">
-        <h1 :id="titleId" :class="{ 'hero-title--display': display }" class="hero-title">
+        <h1 :id="titleId" :key="replay" :class="{ 'hero-title--display': display }" class="hero-title">
           <slot name="title">{{ title }}</slot>
         </h1>
-        <p v-for="(line, idx) in taglines" :key="idx" class="hero-tagline">
+        <p v-for="(line, idx) in taglines" :key="idx" :class="{ 'hero-tagline--lead': idx === 0 }" class="hero-tagline">
           {{ line }}
         </p>
         <div v-if="$slots.aside" class="hero-aside">
@@ -26,7 +26,14 @@
 </template>
 
 <script lang="ts" setup>
+import {onActivated, ref} from "vue";
 import SiteEmblem from "@/components/SiteEmblem.vue";
+
+// Remounting the title replays its draw-in when a cached page returns
+const replay = ref(0);
+onActivated(() => {
+  replay.value += 1;
+});
 
 interface Props {
   title: string;
@@ -74,6 +81,7 @@ withDefaults(defineProps<Props>(), {
 
 .hero-emblem {
   display: grid;
+  view-transition-name: hero-emblem;
   width: var(--hero-emblem-size);
   height: var(--hero-emblem-size);
   margin-bottom: 1.1rem;
@@ -96,6 +104,7 @@ withDefaults(defineProps<Props>(), {
 }
 
 .hero-title {
+  view-transition-name: hero-title;
   max-width: 14ch;
   margin: 0;
   color: var(--hero-foreground);
@@ -110,6 +119,38 @@ withDefaults(defineProps<Props>(), {
 .hero-title :deep(em) {
   color: var(--hero-accent);
   font-weight: 400;
+}
+
+/* Outlined letters are traced left to right, then filled in */
+@keyframes title-trace {
+  from { clip-path: inset(-0.1em 100% -0.1em 0); }
+  to { clip-path: inset(-0.1em -0.1em -0.1em 0); }
+}
+
+@keyframes title-ink {
+  from {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--hero-accent);
+  }
+  to {
+    -webkit-text-stroke: 0 transparent;
+  }
+}
+
+.hero-title,
+.hero-title :deep(em) {
+  animation: title-ink 1.5s ease-out 1s backwards;
+}
+
+.hero-title {
+  animation:
+    title-trace 2s cubic-bezier(0.45, 0, 0.2, 1) 0.2s backwards,
+    title-ink 1.5s ease-out 1s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-title :deep(em) { animation: none; }
 }
 
 .hero-title::after {
@@ -138,10 +179,13 @@ withDefaults(defineProps<Props>(), {
   line-height: 1.7;
 }
 
+.hero-tagline--lead { view-transition-name: hero-tagline; }
+
 .hero-tagline + .hero-tagline { margin-top: .75rem; }
 
 .hero-calibration {
   display: flex;
+  view-transition-name: hero-divider;
   max-width: 18rem;
   align-items: center;
   gap: 0.55rem;

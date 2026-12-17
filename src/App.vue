@@ -19,9 +19,7 @@
     <main class="flex-grow-1">
       <router-view v-slot="{ Component }">
         <keep-alive>
-          <transition appear mode="out-in" name="page">
-            <component :is="Component"/>
-          </transition>
+          <component :is="Component"/>
         </keep-alive>
       </router-view>
     </main>
@@ -48,6 +46,11 @@ const {isDark} = useTheme();
   color: var(--text-primary);
   background: var(--bg-page);
   min-height: 100vh;
+}
+
+html,
+::view-transition {
+  background: var(--bg-page);
 }
 
 body {
@@ -133,44 +136,51 @@ html:not(.dark) #app .song-title {
   color: var(--text-primary);
 }
 
-.page-enter-active,
-.page-leave-active {
-  transition: opacity var(--dur-shift) var(--ease-detent);
+.site-header { view-transition-name: site-nav; }
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-14px); filter: blur(3px); }
 }
 
-.page-enter-from {
-  opacity: 0;
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(28px); filter: blur(4px); }
 }
 
-.page-leave-to {
-  opacity: 0;
+@keyframes hero-copy-out {
+  to { opacity: 0; filter: blur(6px); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .page-enter-active,
-  .page-leave-active {
-    transition:
-      opacity var(--dur-shift) var(--ease-detent),
-      transform 0.55s var(--ease-detent),
-      filter var(--dur-shift) var(--ease-detent);
-  }
-
-  .page-enter-from {
-    transform: translateY(8px) scale(0.995);
-    filter: blur(2px);
-  }
-
-  .page-leave-to {
-    transform: translateY(-4px) scale(0.998);
-    filter: blur(1px);
-  }
+@keyframes hero-copy-in {
+  from { opacity: 0; filter: blur(6px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page-enter-active,
-  .page-leave-active {
-    transition: none;
-  }
+::view-transition-old(root) {
+  animation: page-out 260ms var(--ease-detent) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 640ms var(--ease-detent) 180ms both;
+}
+
+::view-transition-group(hero-emblem),
+::view-transition-group(hero-divider),
+::view-transition-group(hero-title),
+::view-transition-group(hero-tagline) {
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(hero-title) { animation-delay: 40ms; }
+::view-transition-group(hero-tagline) { animation-delay: 90ms; }
+
+::view-transition-old(hero-title),
+::view-transition-old(hero-tagline) {
+  animation: hero-copy-out 300ms ease both;
+}
+
+::view-transition-new(hero-title),
+::view-transition-new(hero-tagline) {
+  animation: hero-copy-in 450ms ease 200ms both;
 }
 
 #app .btn-primary {
