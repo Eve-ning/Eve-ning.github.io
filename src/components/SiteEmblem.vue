@@ -10,11 +10,27 @@
     <circle class="emblem-orbit" cx="84" cy="84" r="66"/>
     <circle class="emblem-ring-inner" cx="84" cy="84" r="46"/>
     <path class="emblem-ticks" d="M84 2v10m0 144v10M2 84h10m144 0h10M26 26l7 7m102 102 7 7m0-116-7 7M33 135l-7 7"/>
-    <path class="emblem-crescent" d="M84 48a36 36 0 1 1-24 62 28 28 0 1 0 24-62Z"/>
+    <g :transform="`rotate(${rotation} 84 84)`">
+      <path class="emblem-crescent" d="M84 48a36 36 0 1 1-24 62 28 28 0 1 0 24-62Z"/>
+    </g>
     <path class="emblem-spark" d="M84 72c0 8 4 12 12 12-8 0-12 4-12 12 0-8-4-12-12-12 8 0 12-4 12-12Z"/>
     <circle class="emblem-center" cx="84" cy="84" r="2"/>
   </svg>
 </template>
+
+<script lang="ts" setup>
+import {computed} from "vue";
+import {useRoute} from "vue-router";
+
+const route = useRoute();
+const rotation = computed(() => {
+  let hash = 2166136261;
+  for (let index = 0; index < route.path.length; index += 1) {
+    hash = Math.imul(hash ^ route.path.charCodeAt(index), 16777619);
+  }
+  return (hash >>> 0) % 360;
+});
+</script>
 
 <style scoped>
 .site-emblem {
@@ -58,7 +74,7 @@
 
 .emblem-crescent {
   fill: var(--color-accent);
-  fill-opacity: 0.1;
+  fill-opacity: 0.35;
   stroke: var(--color-accent);
   stroke-opacity: 0.88;
   stroke-width: 1.1;
