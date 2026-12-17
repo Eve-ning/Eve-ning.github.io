@@ -2,30 +2,32 @@
   color-scheme: light;
 
   --text-primary: #0c222b;
-  --text-secondary: #3d5358;
+  --text-secondary: rgb(12 34 43 / 68%);
 
-  --bg-page: #dfe6e6;
-  --bg-card: #e9eeee;
-  --bg-secondary: #d6e0e0;
+  --bg-page: #f2efe9;
+  --bg-card: #faf8f4;
+  --bg-secondary: #e8e3d9;
 
-  --color-primary: #694b26;
-  --color-primary-hover: #4f371d;
+  --color-primary: #8a6d3b;
+  --color-primary-hover: #6b532b;
+  --color-primary-ink: #faf8f4;
+  --color-primary-rgb: 138, 109, 59;
   --color-danger: #9e4f48;
-  --color-accent: #76521f;
-  --color-accent-highlight: #a98449;
-  --color-secondary-accent: #72542a;
+  --color-accent: #8a6d3b;
+  --color-accent-highlight: #a88a57;
+  --color-secondary-accent: #6b532b;
   --color-signature-deep: #315c66;
-  --color-signature-soft: #dfe8e8;
+  --color-signature-soft: #eee9df;
 
-  --border-color: #aebfc2;
-  --focus-ring: #694b26;
-  --radius-control: 0.25rem;
+  --border-color: rgb(12 34 43 / 15%);
+  --focus-ring: #6b532b;
+  --radius-control: 0.375rem;
   --radius-surface: 0.65rem;
   --radius-round: 999px;
-  --pattern-grid-even: #e4e9e9;
-  --pattern-grid-odd: #d7dede;
-  --pattern-grid-line: #b6c4c6;
-  --pattern-column-line: #8fa8ad;
+  --pattern-grid-even: #faf8f4;
+  --pattern-grid-odd: #e8e3d9;
+  --pattern-grid-line: #d3ccc0;
+  --pattern-column-line: #ad9c7d;
   --pattern-note-stroke: #263d44;
   --pattern-note-red: #a6534e;
   --pattern-note-green: #2f7882;
@@ -38,20 +40,24 @@
   --shadow-card-elevated: 0 14px 32px rgb(12 34 43 / 12%);
 
   --font-display: "Cormorant Garamond", "Iowan Old Style", Baskerville, "Times New Roman", serif;
-  --font-body: "DM Sans", "Segoe UI", sans-serif;
-  --font-mono: "Space Grotesk", "Courier New", monospace;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
 
-  --brand-ground: #0c222b;
   --brand-surface: #15333e;
   --brand-mid: #3d6870;
   --brand-mist: #edf1f2;
   --brand-brass: #c9a96e;
-  --brand-amber: #9e7b47;
+  --ambient-glow: rgb(138 109 59 / 4%);
+  --ambient-glow-edge: rgb(250 248 244 / 6%);
 
   --hero-foreground: var(--text-primary);
   --hero-muted: var(--text-secondary);
   --hero-accent: var(--color-primary);
   --hero-emblem-size: 168px;
+
+  --ease-detent: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-snap: 160ms;
+  --dur-shift: 180ms;
 
   --layout-content-width: 1200px;
   --layout-page-gutter: clamp(1rem, 3vw, 2rem);
@@ -62,36 +68,39 @@
   --type-caption: 0.75rem;
   --type-body: 1rem;
   --type-section: clamp(1.375rem, 2.5vw, 1.75rem);
-  --type-display: clamp(2.25rem, 5vw, 4rem);
 }
 
 html.dark {
   color-scheme: dark;
 
   --text-primary: #edf1f2;
-  --text-secondary: #a9bbc0;
+  --text-secondary: rgb(237 241 242 / 68%);
 
-  --bg-page: #0a1926;
-  --bg-card: #102431;
-  --bg-secondary: #152e42;
+  --bg-page: #0c222b;
+  --bg-card: #15333e;
+  --bg-secondary: #091a21;
 
-  --color-primary: #e4bf72;
-  --color-primary-hover: #f0d799;
+  --color-primary: #c9a96e;
+  --color-primary-hover: #e0c791;
+  --color-primary-ink: #0c222b;
+  --color-primary-rgb: 201, 169, 110;
   --color-danger: #d87c73;
-  --color-accent: #e4bf72;
-  --color-accent-highlight: #f0d799;
-  --color-secondary-accent: #d09a58;
+  --color-accent: #c9a96e;
+  --color-accent-highlight: #e0c791;
+  --color-secondary-accent: #9e7b47;
   --color-signature-deep: #5f94a0;
   --color-signature-soft: #19333c;
 
   --hero-foreground: var(--brand-mist);
-  --hero-muted: color-mix(in srgb, var(--brand-mist) 80%, var(--brand-mid));
+  --hero-muted: color-mix(in srgb, var(--brand-mist) 68%, var(--brand-mid));
   --hero-accent: var(--brand-brass);
+  --ambient-glow: rgb(61 104 112 / 7%);
+  --ambient-glow-edge: rgb(21 51 62 / 2.6%);
 
-  --border-color: #385764;
-  --focus-ring: #f0d799;
-  --pattern-grid-even: #102431;
-  --pattern-grid-odd: #152e42;
+  --border-color: rgb(237 241 242 / 13%);
+  --focus-ring: #e0c791;
+  --pattern-grid-even: #0c222b;
+  --pattern-grid-odd: #15333e;
   --pattern-grid-line: #385764;
   --pattern-column-line: #4d8490;
   --pattern-note-stroke: #edf1f2;

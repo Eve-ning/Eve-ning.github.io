@@ -67,7 +67,7 @@ body {
 #app h4,
 #app h5,
 #app h6 {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 500;
 }
 
@@ -96,8 +96,9 @@ html:not(.dark) #app .song-title {
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 82% 4%, color-mix(in srgb, var(--brand-mid) 17%, transparent), transparent 36rem),
-    radial-gradient(ellipse at center, transparent 56%, color-mix(in srgb, var(--text-primary) 8%, transparent) 100%);
+    radial-gradient(ellipse at 50% 0%, var(--ambient-glow), transparent 34rem),
+    radial-gradient(ellipse at 50% 0%, var(--ambient-glow-edge), transparent 48rem),
+    var(--bg-page);
   pointer-events: none;
 }
 
@@ -105,10 +106,10 @@ html:not(.dark) #app .song-title {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-signature-deep) 12%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-signature-deep) 12%, transparent) 1px, transparent 1px);
-  background-size: 144px 144px;
-  opacity: 0.24;
+    linear-gradient(to right, color-mix(in srgb, var(--color-signature-deep) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-signature-deep) 9%, transparent) 1px, transparent 1px);
+  background-size: 180px 180px;
+  opacity: 0.12;
   content: "";
 }
 
@@ -117,23 +118,9 @@ html:not(.dark) #app .song-title {
   z-index: 0;
   inset: 0;
   filter: url("#mineral-grain");
-  opacity: 0.8;
+  opacity: 0.42;
   mix-blend-mode: soft-light;
   pointer-events: none;
-}
-
-html:not(.dark) .app-grid-backdrop {
-  background:
-    radial-gradient(ellipse at 82% 4%, color-mix(in srgb, var(--brand-mid) 17%, transparent), transparent 36rem),
-    var(--bg-page);
-}
-
-html:not(.dark) .app-grid-backdrop::before {
-  opacity: 0.18;
-}
-
-html:not(.dark) .app-grain {
-  opacity: 0.55;
 }
 
 #app > main,
@@ -148,7 +135,7 @@ html:not(.dark) .app-grain {
 
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity var(--dur-shift) var(--ease-detent);
 }
 
 .page-enter-from {
@@ -163,9 +150,9 @@ html:not(.dark) .app-grain {
   .page-enter-active,
   .page-leave-active {
     transition:
-      opacity 0.35s ease,
-      transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1),
-      filter 0.35s ease;
+      opacity var(--dur-shift) var(--ease-detent),
+      transform 0.55s var(--ease-detent),
+      filter var(--dur-shift) var(--ease-detent);
   }
 
   .page-enter-from {
@@ -196,7 +183,7 @@ html:not(.dark) .app-grain {
   --bs-btn-active-color: var(--color-primary-hover);
   --bs-btn-active-bg: var(--color-signature-soft);
   --bs-btn-active-border-color: var(--color-primary-hover);
-  --bs-btn-focus-shadow-rgb: 201, 169, 110;
+  --bs-btn-focus-shadow-rgb: var(--color-primary-rgb);
 }
 
 #app .collection-toggle {
@@ -230,7 +217,7 @@ html:not(.dark) .app-grain {
 }
 
 ::selection {
-  color: var(--bg-page);
+  color: var(--color-primary-ink);
   background: var(--color-primary);
 }
 </style>

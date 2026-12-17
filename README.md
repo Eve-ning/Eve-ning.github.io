@@ -30,7 +30,7 @@ Pull requests and pushes to `main` run lint, type-check, and production-build ch
 
 ## Design system
 
-The shared Observatory palette, typography, spacing, and layout tokens are defined in `src/assets/theme.css`. Reusable structure lives in `src/assets/editorial.css`, `src/components/EditorialSection.vue`, `src/components/HeroTextComp.vue`, and `src/components/PageContentsNav.vue`; use these for new pages before introducing one-off layout rules. Heroes share a strong radial atmosphere and a 168px route-specific emblem; in-page links share one centered navigation style. The Design DNA guide is available at `/design-system/`.
+The Design DNA guide at `/design-system/` defines Observatory as the dark mode and Field Monograph as the light mode. The shared site uses the quieter, glow-attenuated second-route feel, preserves the personal signature logo, and uses the Observatory emblem as supporting artwork. Typography uses Cormorant Garamond / Plus Jakarta Sans / JetBrains Mono. Theme tokens live in `src/assets/theme.css`; reusable editorial structure lives in `src/assets/editorial.css`, `src/components/EditorialSection.vue`, and `src/components/HeroTextComp.vue`. Audio is out of scope.
 
 ## Authoring content
 

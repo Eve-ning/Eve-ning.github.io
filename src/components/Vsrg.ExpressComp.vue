@@ -1,12 +1,10 @@
 <template>
   <div>
     <HeroTextComp
-        eyebrow="VSRG / TRACK NOTES"
         :taglines="[
         'Music will define Movement.',
         'We are the artists, performers & the performance.'
       ]"
-        section="vsrg"
         title="express"
     />
     <EditorialSection

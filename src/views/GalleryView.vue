@@ -1,9 +1,7 @@
 <template>
   <div>
     <HeroTextComp
-        eyebrow="VISUAL ARCHIVE / SELECTED WORK"
         :taglines="['A collection of my photography, digital art, and 3D renders.']"
-        section="gallery"
         title="Gallery"
     />
     <EditorialSection

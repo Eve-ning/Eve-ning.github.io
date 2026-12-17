@@ -1,16 +1,16 @@
 <template>
   <div class="home-page">
     <HeroTextComp
-        eyebrow="Portfolio / Index"
-        section="home"
+        id="home-hero"
+        class="hero-text--home"
         title="Good Evening."
         title-id="home-title"
         :display="true"
         :taglines="['Creating for people.']"
     >
+      <template #title>Good <em>Evening.</em></template>
       <template #aside>
         <aside aria-label="Profile index" class="profile-index">
-          <p class="profile-label">Profile index</p>
           <ul class="profile-list">
             <li v-for="profile in profiles" :key="profile.url">
               <a
@@ -32,32 +32,10 @@
 
     <div class="home-content editorial-container">
       <EditorialSection
-          description="Stints."
-          index="01 / Career"
-          section-id="career"
-          title="Career"
-          :divided="true"
-          class="career-section"
-      >
-        <CareerTimelineComp :experiences="CAREER"/>
-      </EditorialSection>
-
-      <EditorialSection
-          description="Milestones and updates."
-          index="02 / Selected moments"
-          section-id="highlights"
-          title="Highlights"
-          :divided="true"
-          class="timeline-section"
-      >
-        <EventItemComp :initial-limit="3" :items="timelineEvents" variant="timeline"/>
-      </EditorialSection>
-
-      <EditorialSection
           description="Tools, systems, research, and experiments."
-          index="03 / Selected work"
+          index="01 / Flagship specs"
           section-id="projects"
-          title="Projects"
+          title="Selected work"
           :divided="true"
           class="projects-section"
       >
@@ -70,6 +48,28 @@
           </svg>
         </template>
         <ProjectTimelineComp :major-projects="MAJOR_PROJECTS"/>
+      </EditorialSection>
+
+      <EditorialSection
+          description="Stints."
+          index="02 / Career"
+          section-id="career"
+          title="Career"
+          :divided="true"
+          class="career-section"
+      >
+        <CareerTimelineComp :experiences="CAREER"/>
+      </EditorialSection>
+
+      <EditorialSection
+          description="Milestones and updates."
+          index="03 / Selected moments"
+          section-id="highlights"
+          title="Highlights"
+          :divided="true"
+          class="timeline-section"
+      >
+        <EventItemComp :initial-limit="3" :items="timelineEvents" variant="timeline"/>
       </EditorialSection>
 
       <EditorialSection
@@ -164,21 +164,11 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
   min-width: 0;
 }
 
-.profile-label {
-  color: var(--hero-accent);
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  font-weight: 500;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-.profile-label { margin: 0 0 .8rem; }
-
 .profile-list {
   display: flex;
   flex-wrap: wrap;
-  gap: .65rem 1.5rem;
+  justify-content: center;
+  gap: 0.55rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -186,12 +176,21 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 
 .profile-link {
   display: inline-flex;
-  align-items: baseline;
-  gap: .45rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--bg-card) 52%, transparent);
   color: var(--hero-muted);
-  font-size: .82rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  transition: color .2s ease;
+  transition:
+    border-color var(--dur-snap) var(--ease-detent),
+    background-color var(--dur-snap) var(--ease-detent),
+    color var(--dur-snap) var(--ease-detent);
 }
 
 .profile-platform-icon {
@@ -200,10 +199,10 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 }
 
 .profile-link:hover {
+  border-color: var(--color-accent);
+  background: var(--bg-card);
   color: var(--hero-foreground);
-  text-decoration: underline;
-  text-decoration-color: var(--hero-accent);
-  text-underline-offset: .2em;
+  text-decoration: none;
 }
 
 .profile-external-icon {
@@ -247,27 +246,45 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 }
 
 .projects-section :deep(.timeline-item) {
-  grid-template-columns: .75rem minmax(0, 1fr);
-  gap: 1.15rem;
-  padding-bottom: 1.9rem;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0.75rem;
+  border-top: 1px solid var(--border-color);
+  counter-increment: project-row;
+  transition:
+    background-color var(--dur-snap) var(--ease-detent),
+    opacity var(--dur-snap) var(--ease-detent);
 }
 
 .projects-section :deep(.timeline-marker) {
-  width: .72rem;
-  height: .72rem;
-  margin-top: .5rem;
-  border-color: var(--color-accent);
-  background: var(--bg-page);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0.1rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
-.projects-section :deep(.timeline-story) { padding: 0 0 1.45rem; }
+.projects-section :deep(.timeline-marker::before) {
+  color: var(--color-accent);
+  content: "0" counter(project-row);
+  font: 400 0.65rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.projects-section :deep(.timeline-story) {
+  padding: 0 0 0.8rem;
+  border-bottom: 0;
+}
 
 .projects-section :deep(.story-copy h3) {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
   font-weight: 500;
   letter-spacing: .01em;
+  line-height: 1.15;
 }
 
 .projects-section :deep(.project-disciplines) {
@@ -278,7 +295,7 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 .projects-section :deep(.project-disciplines li) {
   padding: .12rem .5rem;
   border: 1px solid color-mix(in srgb, var(--color-accent) 48%, var(--border-color));
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-control);
   background: var(--bg-card);
   color: var(--color-primary);
   font-size: .67rem;
@@ -289,9 +306,9 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 .projects-section :deep(.project-disciplines li + li::before) { content: none; }
 
 .projects-section :deep(.story-summary) {
-  max-width: 58rem;
+  max-width: 48rem;
   margin-top: .35rem;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .projects-section :deep(.story-languages),
@@ -315,11 +332,14 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 .projects-section :deep(.story-links span) {
   padding: .2rem .5rem;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-control);
   background: var(--bg-card);
 }
 
-.section-orbit { display: block; }
+.section-orbit {
+  display: block;
+  opacity: 0.72;
+}
 
 .other-project-list {
   display: flex;
@@ -364,7 +384,64 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
   .profile-link { transition: none; }
 }
 
+.home-page :deep(.hero-text--home) {
+  padding-bottom: 2rem;
+}
+
+.home-page :deep(.hero-text--home .hero-title) {
+  max-width: 10ch;
+}
+
+.home-content :deep(.editorial-index) {
+  letter-spacing: 0.18em;
+}
+
+.home-content :deep(.editorial-section__title) {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+.home-content :deep(.editorial-section__description) {
+  max-width: 20rem;
+}
+
+.projects-section :deep(.timeline-list) {
+  counter-reset: project-row;
+}
+
+.projects-section :deep(.timeline-list::before) {
+  display: none;
+}
+
+.projects-section :deep(.timeline-item:first-child) {
+  border-top: 0;
+}
+
+@media (hover: hover) {
+  .projects-section :deep(.timeline-list:hover .timeline-item:not(:hover)) {
+    opacity: 0.46;
+  }
+
+  .projects-section :deep(.timeline-item:hover) {
+    background: color-mix(in srgb, var(--bg-card) 64%, transparent);
+  }
+}
+
+.projects-section :deep(.timeline-item:focus-within) {
+  background: color-mix(in srgb, var(--bg-card) 64%, transparent);
+}
+
 @media (max-width: 575px) {
   .home-content { padding-bottom: 3rem; }
+
+  .projects-section :deep(.timeline-item) {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding-inline: 0;
+  }
+
+  .profile-list {
+    gap: 0.4rem;
+  }
 }
+
 </style>

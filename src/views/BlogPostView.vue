@@ -1,14 +1,12 @@
 <template>
   <div>
     <div v-if="loading" class="post-state">
-      <HeroTextComp eyebrow="FIELD NOTE / ARTICLE" section="blog" title="Loading article"/>
+      <HeroTextComp title="Loading article"/>
       <p class="post-state-message">Loading article...</p>
     </div>
     <div v-else-if="error" class="post-state">
       <HeroTextComp
-          eyebrow="FIELD NOTE / ARTICLE"
           :taglines="[error]"
-          section="blog"
           title="Post not found"
       >
         <template #aside>
@@ -20,9 +18,7 @@
     </div>
     <div v-else-if="post" class="post-page">
       <HeroTextComp
-          eyebrow="FIELD NOTE / ARTICLE"
           :taglines="post.excerpt ? [post.excerpt] : []"
-          section="blog"
           :title="post.title"
       >
         <template #aside>

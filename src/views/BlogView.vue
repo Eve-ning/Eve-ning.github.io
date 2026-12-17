@@ -1,9 +1,7 @@
 <template>
   <div class="blog-page">
     <HeroTextComp
-        eyebrow="FIELD NOTES / WRITING"
         :taglines="['Technical writings, tutorials, and thoughts']"
-        section="blog"
         title="Blog"
     />
     <div class="blog-container editorial-container editorial-container--page">

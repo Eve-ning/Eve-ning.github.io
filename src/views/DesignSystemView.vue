@@ -11,50 +11,78 @@
     <div class="guide-content editorial-container">
       <section aria-labelledby="page-title" class="hero">
         <div aria-hidden="true" class="hero-emblem">
-          <SiteEmblem section="design"/>
+          <SiteEmblem/>
         </div>
-        <div class="eyebrow">Personal visual language · edition 01</div>
-        <h1 id="page-title">Quiet geometry.<br><em>Unwritten light.</em></h1>
-        <p class="hero-copy">A practical guide to the visual language that feels most like me: analytical structure softened by celestial possibility, grounded in deep blue-green and warmed by a restrained glint of brass.</p>
+        <div class="eyebrow">Personal visual language · edition 02</div>
+        <h1 id="page-title">Precision, with<br><em>a warm operator.</em></h1>
+        <p class="hero-copy">A calm editorial interface shaped like a precision instrument: disciplined hairlines, matte surfaces, restrained brass, and small tactile moments. Observatory is the dark mode; Field Monograph is the light mode.</p>
         <div class="hero-meta">
-          <span>Observatory palette</span>
-          <span>Editorial clarity</span>
-          <span>Symbolic, never literal</span>
+          <span>Observatory · dark</span>
+          <span>Field Monograph · light</span>
+          <span>Quiet second-route atmosphere</span>
         </div>
       </section>
 
       <EditorialSection index="01 / Color" section-id="palette" title="Abyssal with a spark." :divided="true">
-        <template #title>Abyssal<br>with a spark.</template>
-          <p class="section-intro">Avoid pure black and white. Build from <strong>atmospheric blue-greens</strong>, let mineral mist do the breathing, and spend brass only where the eye should pause.</p>
-          <div aria-label="Core color palette" class="swatches">
+        <template #title>Two modes,<br>one instrument.</template>
+          <p class="section-intro">Keep the same <strong>precision and editorial calm</strong> in both themes. Observatory uses abyssal blue-green and champagne brass at night; Field Monograph turns that same instrument into warm archival paper with deep ink and oxidized bronze.</p>
+          <h3 class="palette-heading">Observatory · dark mode</h3>
+          <div aria-label="Observatory dark-mode color palette" class="swatches">
             <div class="swatch">
               <div class="swatch-color" style="background:#0C222B"></div>
-              <div class="swatch-info"><span class="swatch-name">Abyssal Spruce</span><span class="swatch-role">Primary anchor · dark ground</span><code class="swatch-code">#0C222B</code></div>
+              <div class="swatch-info"><span class="swatch-name">Abyssal Ground</span><span class="swatch-role">Page background</span><code class="swatch-code">#0C222B</code></div>
             </div>
             <div class="swatch">
               <div class="swatch-color" style="background:#15333E"></div>
-              <div class="swatch-info"><span class="swatch-name">Nocturne Slate</span><span class="swatch-role">Secondary · raised surface</span><code class="swatch-code">#15333E</code></div>
+              <div class="swatch-info"><span class="swatch-name">Nocturne Slate</span><span class="swatch-role">Raised surface</span><code class="swatch-code">#15333E</code></div>
             </div>
             <div class="swatch">
-              <div class="swatch-color" style="background:#3D6870"></div>
-              <div class="swatch-info"><span class="swatch-name">Oxidized Eucalyptus</span><span class="swatch-role">Mid-tone · quiet structure</span><code class="swatch-code">#3D6870</code></div>
+              <div class="swatch-color" style="background:#091A21"></div>
+              <div class="swatch-info"><span class="swatch-name">Instrument Frame</span><span class="swatch-role">Inset / media frame</span><code class="swatch-code">#091A21</code></div>
             </div>
             <div class="swatch">
               <div class="swatch-color" style="background:#EDF1F2"></div>
-              <div class="swatch-info"><span class="swatch-name">Mineral Mist</span><span class="swatch-role">Light neutral · readable ink</span><code class="swatch-code">#EDF1F2</code></div>
+              <div class="swatch-info"><span class="swatch-name">Mineral Mist</span><span class="swatch-role">Primary ink</span><code class="swatch-code">#EDF1F2</code></div>
             </div>
             <div class="swatch">
               <div class="swatch-color" style="background:#C9A96E"></div>
-              <div class="swatch-info"><span class="swatch-name">Champagne Brass</span><span class="swatch-role">Primary accent · the spark</span><code class="swatch-code">#C9A96E</code></div>
+              <div class="swatch-info"><span class="swatch-name">Champagne Brass</span><span class="swatch-role">Primary accent</span><code class="swatch-code">#C9A96E</code></div>
             </div>
             <div class="swatch">
               <div class="swatch-color" style="background:#9E7B47"></div>
-              <div class="swatch-info"><span class="swatch-name">Burnished Amber</span><span class="swatch-role">Secondary warmth · subtle depth</span><code class="swatch-code">#9E7B47</code></div>
+              <div class="swatch-info"><span class="swatch-name">Burnished Amber</span><span class="swatch-role">Secondary warmth</span><code class="swatch-code">#9E7B47</code></div>
+            </div>
+          </div>
+          <h3 class="palette-heading">Field Monograph · light mode</h3>
+          <div aria-label="Field Monograph light-mode color palette" class="swatches">
+            <div class="swatch">
+              <div class="swatch-color" style="background:#F2EFE9"></div>
+              <div class="swatch-info"><span class="swatch-name">Cotton Paper</span><span class="swatch-role">Page background</span><code class="swatch-code">#F2EFE9</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#FAF8F4"></div>
+              <div class="swatch-info"><span class="swatch-name">Archival Stock</span><span class="swatch-role">Raised surface</span><code class="swatch-code">#FAF8F4</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#E8E3D9"></div>
+              <div class="swatch-info"><span class="swatch-name">Paper Edge</span><span class="swatch-role">Inset / media frame</span><code class="swatch-code">#E8E3D9</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#0C222B"></div>
+              <div class="swatch-info"><span class="swatch-name">Deep Ink</span><span class="swatch-role">Primary ink</span><code class="swatch-code">#0C222B</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#8A6D3B"></div>
+              <div class="swatch-info"><span class="swatch-name">Oxidized Bronze</span><span class="swatch-role">Primary accent</span><code class="swatch-code">#8A6D3B</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background:#6B532B"></div>
+              <div class="swatch-info"><span class="swatch-name">Dark Bronze</span><span class="swatch-role">Secondary warmth</span><code class="swatch-code">#6B532B</code></div>
             </div>
           </div>
           <div class="palette-rule">
             <div class="note"><strong>75 / 20 / 5 balance</strong><br>About 75% ground or breathing room, 20% slate and mid-tone depth, and at most 5% brass.</div>
-            <div class="note"><strong>Invert the roles, not the mood</strong><br>Light mode softens the paper to <code>#DFE6E6</code>, with <code>#0C222B</code> ink and <code>#3D5358</code> supporting text. Use darker brass for readable accents.</div>
+            <div class="note"><strong>Invert the roles, not the mood</strong><br>Light mode uses warm paper, deep ink, and darker bronze. Preserve the same hierarchy and quiet contrast; never make the guide or portfolio dark-only.</div>
           </div>
       </EditorialSection>
 
@@ -67,20 +95,20 @@
               <div class="type-sample-display">Quiet, considered.</div>
             </div>
             <div class="type-row">
-              <div class="type-meta"><strong>Body &amp; interface</strong>DM Sans · 400–500<br>Reading · controls · supporting copy</div>
+              <div class="type-meta"><strong>Body &amp; interface</strong>Plus Jakarta Sans · 300–600<br>Reading · controls · supporting copy</div>
               <div class="type-sample-body">Precise language, comfortable to read, with no ornament competing for attention.</div>
             </div>
             <div class="type-row">
-              <div class="type-meta"><strong>Technical labels</strong>Space Grotesk · 400–500<br>10–11px · uppercase · 0.14em tracking</div>
+              <div class="type-meta"><strong>Technical labels</strong>JetBrains Mono · 300–500<br>10–11px · uppercase · 0.14em tracking</div>
               <div class="type-sample-mono">AXIS 01 &nbsp; / &nbsp; 0.75PX HAIRLINE</div>
             </div>
           </div>
-          <p class="type-guidance">Use the serif for editorial emphasis, not every heading; increase fine display strokes to 600 in light mode for clarity. Use mono for measurements, coordinates, and short labels—not paragraphs.</p>
+          <p class="type-guidance">Use Cormorant Garamond for editorial display; Plus Jakarta Sans for readable body copy and controls; JetBrains Mono for measurements, coordinates, and short labels—not paragraphs. Let the light theme use stronger display weight where needed.</p>
       </EditorialSection>
 
       <EditorialSection index="03 / Form" section-id="geometry" title="A grammar of thresholds." :divided="true">
         <template #title>A grammar<br>of thresholds.</template>
-          <p class="section-intro">Let a quiet grid meet one expressive curve. These symbols suggest <strong>orientation, cycles, and possibility</strong>—not literal astronomy.</p>
+          <p class="section-intro">Keep the personal signature mark intact. The Observatory route emblem is a supporting instrument seal: calibrated rings, cardinal ticks, a crescent, and a centered spark.</p>
           <div class="geometry-grid">
             <article class="motif">
               <div class="motif-figure">
@@ -131,7 +159,7 @@
           <div aria-label="Example of a layered blue-green surface, subtle brass orbit, and generous negative space" class="surface-demo" role="img">
             <div class="surface-copy"><strong>Room to think.</strong><span>MATTE GROUND · BRUSHED LIGHT</span></div>
           </div>
-          <div class="texture-caption"><span>Micro-grain · fractal noise 0.75–0.85</span><span>3–6% opacity · overlay / soft-light</span></div>
+          <div class="texture-caption"><span>Micro-grain · fractal noise 0.75–0.85</span><span>3–6% opacity · theme-aware blend</span></div>
           <ul class="spec-list">
             <li><strong>Metallic gradient</strong><span><code>#DFC38D → #C9A96E → #9E7B47</code> at 135°.</span></li>
             <li><strong>Vignette</strong><span>Radial edge falloff of 8–12%; focus inward, stay subtle.</span></li>
@@ -140,7 +168,20 @@
           </ul>
       </EditorialSection>
 
-      <EditorialSection index="05 / Rhythm" section-id="layout" title="Space is part of it." :divided="true">
+      <EditorialSection index="05 / Interaction" section-id="interaction" title="Tactile, never noisy." :divided="true">
+        <template #title>Tactile, never<br>noisy.</template>
+        <p class="section-intro">Make controls feel <strong>precise and immediate</strong> without competing with the content. The second-route treatment is the baseline: keep the glow attenuated and the page calm.</p>
+        <ul class="spec-list">
+          <li><strong>Transition</strong><span>160ms snap / 180ms shift with a confident ease-out.</span></li>
+          <li><strong>Focus</strong><span>Use an accent hairline, active tick, or short underline to show location.</span></li>
+          <li><strong>Hover</strong><span>Emphasize the row in focus; soften siblings instead of adding heavy cards.</span></li>
+          <li><strong>Atmosphere</strong><span>Use the second-route feel: reduced radial glow, smaller and lifted; do not dim content.</span></li>
+          <li><strong>Motion</strong><span>Short directional nudges and restrained reveals; honor reduced-motion preferences.</span></li>
+          <li><strong>Audio</strong><span>Excluded: no Web Audio, sound toggle, or click sound.</span></li>
+        </ul>
+      </EditorialSection>
+
+      <EditorialSection index="06 / Rhythm" section-id="layout" title="Space is part of it." :divided="true">
         <template #title>Space is<br>part of it.</template>
           <p class="section-intro">Build on a <strong>12-column or modular Swiss grid</strong>, then soften the structure with a single organic curve. Negative space is an active material, not unused room.</p>
           <div class="token-grid">
@@ -155,7 +196,7 @@
           </div>
       </EditorialSection>
 
-      <EditorialSection index="06 / North star" section-id="principles" title="The six tests.">
+      <EditorialSection index="07 / North star" section-id="principles" title="The six tests." :divided="true">
         <template #title>The six<br>tests.</template>
           <p class="section-intro">Before calling a design finished, check that it feels like <strong>calm precision with room for wonder</strong>.</p>
           <ol class="checklist">
@@ -166,6 +207,17 @@
             <li><strong>Can you feel the surface?</strong>Give the scene quiet depth and subtle mineral grain, not sterile flatness.</li>
             <li><strong>Is the system coherent?</strong>Use the same palette roles, type hierarchy, and geometry across contexts.</li>
           </ol>
+      </EditorialSection>
+
+      <EditorialSection index="08 / Migration" section-id="migration" title="From DNA to pages.">
+        <p class="section-intro">Apply the DNA through the existing Vue design system rather than transplanting the standalone prototype. Keep page content and navigation behavior intact while the shared visual language changes.</p>
+        <ol class="checklist migration-steps">
+          <li><strong>Map theme and font tokens</strong>Set the two palettes and the Cormorant / Plus Jakarta Sans / JetBrains Mono stack in the shared tokens and font loading.</li>
+          <li><strong>Update shared shell</strong>Apply the attenuated atmosphere and theme-aware surfaces to the app shell, navigation, and footer.</li>
+          <li><strong>Recompose the home page</strong>Use the instrument-style hero and editorial project rows while retaining current profile, career, highlight, and project data.</li>
+          <li><strong>Carry patterns across routes</strong>Reuse typography, hairlines, focus states, and surface treatments without forcing the home layout onto specialist pages.</li>
+          <li><strong>Validate both themes</strong>Check responsive layouts, contrast, keyboard focus, reduced motion, and existing route/content behavior. Keep audio out.</li>
+        </ol>
       </EditorialSection>
     </div>
   </div>
@@ -178,12 +230,14 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
 
 <style scoped>
 .design-system-view {
-  --ground: var(--brand-ground);
-  --surface: var(--brand-surface);
-  --mist: var(--brand-mist);
-  --brass: var(--brand-brass);
-  --muted: color-mix(in srgb, var(--brand-mist) 70%, var(--brand-mid));
-  --line: color-mix(in srgb, var(--brand-mist) 13%, transparent);
+  --ground: #F2EFE9;
+  --surface: #FAF8F4;
+  --mist: #0C222B;
+  --muted: rgb(12 34 43 / 68%);
+  --brass: #8A6D3B;
+  --line: rgb(12 34 43 / 13%);
+  --glow: rgb(138 109 59 / 3%);
+  --glow-edge: rgb(250 248 244 / 5.5%);
   --display: var(--font-display);
   --body: var(--font-body);
   --mono: var(--font-mono);
@@ -192,11 +246,22 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
   isolation: isolate;
   overflow: clip;
   background:
-    radial-gradient(ellipse at 82% 4%, rgb(61 104 112 / 17%), transparent 36rem),
+    radial-gradient(ellipse at 82% 4%, var(--glow), transparent 36rem),
     var(--ground);
   color: var(--mist);
   font: 16px/1.65 var(--body);
   -webkit-font-smoothing: antialiased;
+}
+
+html.dark .design-system-view {
+  --ground: #0C222B;
+  --surface: #15333E;
+  --mist: #EDF1F2;
+  --muted: rgb(237 241 242 / 64%);
+  --brass: #C9A96E;
+  --line: rgb(237 241 242 / 12%);
+  --glow: rgb(61 104 112 / 7%);
+  --glow-edge: rgb(21 51 62 / 2.6%);
 }
 
 .design-system-view,
@@ -305,7 +370,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
   z-index: 1;
   max-width: min(580px, 58%);
   margin: 1.5rem 0 0;
-  color: #BDCBCE;
+  color: var(--muted);
   font-size: clamp(1rem, 2vw, 1.15rem);
 }
 
@@ -332,11 +397,19 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
 .section-intro {
   max-width: 680px;
   margin-bottom: 2rem !important;
-  color: #BCC9CC;
+  color: var(--muted);
   font-size: 1.02rem;
 }
 
 .section-intro strong { color: var(--mist); font-weight: 500; }
+.palette-heading {
+  margin: 1.8rem 0 .8rem;
+  color: var(--mist);
+  font: 500 .75rem var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
 .swatches {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -349,7 +422,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
 
 .swatch {
   min-width: 0;
-  background: #102A34;
+  background: var(--surface);
 }
 
 .swatch-color { height: clamp(82px, 13vw, 140px); }
@@ -375,8 +448,8 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
 .note {
   padding: 1.1rem 1.2rem;
   border-left: 1px solid var(--brass);
-  background: rgb(21 51 62 / 55%);
-  color: #C2CFD1;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--muted);
   font-size: .84rem;
 }
 
@@ -399,7 +472,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
 .type-sample-display { font: 500 clamp(2rem, 4.5vw, 3.4rem)/1 var(--display); }
 .type-sample-body { font-size: 1rem; }
 .type-sample-mono { color: var(--brass); font: .78rem/1.6 var(--mono); letter-spacing: .13em; }
-.type-guidance { margin-top: 1.2rem !important; color: #BCC9CC; font-size: .86rem; }
+.type-guidance { margin-top: 1.2rem !important; color: var(--muted); font-size: .86rem; }
 
 .geometry-grid {
   display: grid;
@@ -412,7 +485,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgb(21 51 62 / 42%);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .motif-figure {
@@ -442,7 +515,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
   gap: .5rem;
   padding: .7rem 0;
   border-bottom: 1px solid var(--line);
-  color: #C0CCCE;
+  color: var(--muted);
   font-size: .78rem;
 }
 
@@ -455,17 +528,17 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
   padding: 1.5rem;
   place-items: center;
   overflow: hidden;
-  border: 1px solid rgb(201 169 110 / 26%);
+  border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent);
   border-radius: 14px;
   background:
-    radial-gradient(circle at 72% 28%, rgb(201 169 110 / 12%), transparent 40%),
-    linear-gradient(145deg, #15333E, #0C222B 72%);
+    radial-gradient(circle at 72% 28%, color-mix(in srgb, var(--brass) 12%, transparent), transparent 40%),
+    linear-gradient(145deg, var(--surface), var(--ground) 72%);
 }
 
 .surface-demo::before,
 .surface-demo::after {
   position: absolute;
-  border: 1px solid rgb(201 169 110 / 38%);
+  border: 1px solid color-mix(in srgb, var(--brass) 38%, transparent);
   border-radius: 50%;
   content: "";
 }
@@ -499,7 +572,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: rgb(21 51 62 / 42%);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .token-value { display: block; margin-top: .55rem; color: var(--mist); font: 1.03rem var(--mono); }
@@ -520,7 +593,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
   padding: 1rem 1rem 1rem 3.1rem;
   border: 1px solid var(--line);
   border-radius: 9px;
-  color: #C0CCCE;
+  color: var(--muted);
   font-size: .82rem;
   counter-increment: rules;
 }

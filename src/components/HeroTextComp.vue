@@ -1,8 +1,11 @@
 <template>
   <header class="hero-text">
+    <div aria-hidden="true" class="hero-atmosphere"></div>
     <div class="hero-inner">
+      <div class="hero-emblem">
+        <SiteEmblem class="hero-sigil-art"/>
+      </div>
       <div class="hero-copy">
-        <p class="hero-kicker">{{ eyebrow }}</p>
         <h1 :id="titleId" :class="{ 'hero-title--display': display }" class="hero-title">
           <slot name="title">{{ title }}</slot>
         </h1>
@@ -13,20 +16,21 @@
           <slot name="aside"/>
         </div>
       </div>
-      <SiteEmblem :section="section" class="hero-sigil-art"/>
+    </div>
+    <div aria-hidden="true" class="hero-calibration">
+      <span></span>
+      <i></i>
+      <span></span>
     </div>
   </header>
 </template>
 
 <script lang="ts" setup>
-import type {SiteSection} from "@/types/siteSection";
 import SiteEmblem from "@/components/SiteEmblem.vue";
 
 interface Props {
   title: string;
-  eyebrow: string;
   taglines?: string[];
-  section: SiteSection;
   display?: boolean;
   titleId?: string;
 }
@@ -43,95 +47,131 @@ withDefaults(defineProps<Props>(), {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(5rem, 11vw, 9.5rem) var(--layout-page-gutter) 5rem;
-  background: transparent;
+  padding: clamp(3.75rem, 7vw, 6.5rem) var(--layout-page-gutter) 2.5rem;
   color: var(--hero-foreground);
+}
+
+.hero-atmosphere {
+  position: absolute;
+  z-index: -1;
+  top: -4rem;
+  left: 50%;
+  width: min(100%, 56rem);
+  height: 28rem;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 42%, var(--ambient-glow), var(--ambient-glow-edge) 42%, transparent 74%);
+  pointer-events: none;
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(var(--hero-emblem-size), 5fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--layout-section-gap);
-  max-width: var(--layout-content-width);
+  max-width: 56rem;
   margin: 0 auto;
+  text-align: center;
 }
 
-.hero-copy { min-width: 0; }
+.hero-emblem {
+  display: grid;
+  width: var(--hero-emblem-size);
+  height: var(--hero-emblem-size);
+  margin-bottom: 1.1rem;
+  place-items: center;
+  color: var(--hero-accent);
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--hero-accent) 9%, transparent));
+}
+
 .hero-sigil-art {
   width: var(--hero-emblem-size);
   height: var(--hero-emblem-size);
-  justify-self: center;
   max-width: 100%;
-  color: var(--hero-accent);
 }
 
-.hero-kicker {
+.hero-copy {
   display: flex;
+  min-width: 0;
+  flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 1.2rem;
-  color: var(--hero-accent);
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  font-weight: 500;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-.hero-kicker::before {
-  width: 1.5rem;
-  height: 1px;
-  background: currentColor;
-  content: "";
 }
 
 .hero-title {
+  max-width: 14ch;
   margin: 0;
-  padding-bottom: .08em;
   color: var(--hero-foreground);
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw, 5.2rem);
+  font-size: clamp(3.5rem, 8.5vw, 6.5rem);
   font-weight: 400;
-  letter-spacing: -.035em;
-  line-height: .96;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.hero-title :deep(em) {
+  color: var(--hero-accent);
+  font-weight: 400;
 }
 
 .hero-title::after {
   display: block;
-  width: 4.5rem;
+  width: 3.25rem;
   height: 1px;
-  margin-top: 1.1rem;
+  margin: 1.25rem auto 0;
   background: linear-gradient(90deg, var(--hero-accent), transparent);
   content: "";
 }
 
-.hero-title--display { font-size: clamp(4rem, 9vw, 7rem); }
+.hero-title--display { font-size: clamp(4.5rem, 10vw, 7.5rem); }
 
 .hero-aside {
   min-width: 0;
-  max-width: 38rem;
-  margin-top: 1.5rem;
+  width: 100%;
+  margin-top: 1.7rem;
 }
 
 .hero-tagline {
+  max-width: 42rem;
   margin: 0;
   color: var(--hero-muted);
-  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-size: clamp(0.98rem, 2vw, 1.1rem);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .hero-tagline + .hero-tagline { margin-top: .75rem; }
 
+.hero-calibration {
+  display: flex;
+  max-width: 18rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 2.5rem auto 0;
+  color: var(--hero-accent);
+  opacity: 0.58;
+}
+
+.hero-calibration span {
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.hero-calibration i {
+  width: 0.35rem;
+  height: 0.35rem;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
 @media (max-width: 768px) {
-  .hero-text { padding-top: 5rem; padding-bottom: 4rem; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .hero-sigil-art {
-    grid-row: 1;
-    justify-self: center;
-  }
-  .hero-copy { grid-row: 2; }
-  .hero-title--display { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+  .hero-text { padding-top: 3.5rem; }
+  .hero-emblem,
+  .hero-sigil-art { width: 136px; height: 136px; }
+  .hero-title--display { font-size: clamp(4rem, 15vw, 6rem); }
+}
+
+@media (max-width: 420px) {
+  .hero-title--display { font-size: clamp(3.6rem, 16vw, 4.5rem); }
 }
 </style>

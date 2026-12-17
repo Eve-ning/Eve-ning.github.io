@@ -58,16 +58,19 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 
 <style scoped>
 .site-header {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 20;
   border-bottom: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--bg-page) 94%, transparent);
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-container {
   max-width: 1200px;
   min-height: 4.5rem;
+  margin-inline: auto;
   padding-right: clamp(1rem, 3vw, 2rem);
   padding-left: clamp(1rem, 3vw, 2rem);
 }
@@ -109,12 +112,12 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   position: relative;
   padding: 0.65rem 0.55rem;
   color: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: var(--type-caption);
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  transition: color 0.2s ease;
+  transition: color var(--dur-snap) var(--ease-detent);
 }
 
 .navbar :deep(.nav-link:hover),
@@ -127,7 +130,7 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   right: 0.55rem;
   bottom: 0.4rem;
   left: 0.55rem;
-  height: 1px;
+  height: 2px;
   background: var(--color-primary);
   content: "";
 }
@@ -140,10 +143,10 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 
 .navbar :deep(.dropdown-menu) {
   min-width: 11rem;
-  margin-top: 0.4rem;
+  margin-top: 0;
   padding: 0.45rem;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-control);
   background: var(--bg-card);
   box-shadow: var(--shadow-card-elevated);
 }
@@ -152,6 +155,7 @@ const getNavItemKey = (link: NavItem, index: number): string => {
   padding: 0.55rem 0.7rem;
   border-radius: var(--radius-control);
   color: var(--text-primary);
+  font-size: 0.84rem;
 }
 
 .navbar :deep(.dropdown-item:hover),
@@ -162,6 +166,18 @@ const getNavItemKey = (link: NavItem, index: number): string => {
 
 .theme-toggle-wrap {
   margin-left: 0.5rem;
+}
+
+@media (min-width: 992px) and (hover: hover) {
+  .navbar :deep(.nav-item.dropdown .dropdown-menu) {
+    right: 0;
+    left: auto;
+  }
+
+  .navbar :deep(.nav-item.dropdown:hover .dropdown-menu),
+  .navbar :deep(.nav-item.dropdown:focus-within .dropdown-menu) {
+    display: block;
+  }
 }
 
 @media (max-width: 991.98px) {

@@ -25,16 +25,21 @@ defineEmits<{ toggle: [] }>();
   height: 2.5rem;
   place-items: center;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-round);
-  background: var(--bg-card);
-  color: var(--text-primary);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--bg-card) 58%, transparent);
+  color: var(--color-primary);
+  transition:
+    background-color var(--dur-snap) var(--ease-detent),
+    border-color var(--dur-snap) var(--ease-detent),
+    color var(--dur-snap) var(--ease-detent),
+    transform var(--dur-snap) var(--ease-detent);
 }
 
 .theme-toggle:hover {
   background: var(--bg-secondary);
   border-color: var(--color-primary);
   color: var(--color-primary);
+  transform: translateY(-1px);
 }
 
 .theme-toggle:focus-visible {
