@@ -56,65 +56,7 @@ Start here for the content you want to change:
 | FRModel project page | `src/views/FRModelView.vue` and `src/assets/frmodel/` |
 | Navigation links | `src/data/navItems.ts` |
 
-### Blog posts
-
-Create a dated Markdown post with a starter template:
-
-```sh
-npm run new:post -- "A title for the post"
-```
-
-This creates `public/blog/YYYY-MM-DD-a-title-for-the-post.md` with YAML frontmatter and a short outline. Edit the file in your editor; `title` is required, while `excerpt`, `tags`, `type`, and `link` are optional. Use one of `general`, `vsrg`, `game`, `programming`, `project`, or `achievement` for `type`.
-
-The blog index is generated from every Markdown file in `public/blog`; there is no separate post-ID registry to update. Every post in that folder is included in the published site, including unfinished posts. The index is prepared when the dev server starts and during production builds. After editing post metadata while the dev server is running, run `npm run content:prepare` and refresh the browser to see the updated index. To check content without building, run:
-
-```sh
-npm run content:check
-```
-
-### Gallery images
-
-1. Add a `.jpg`, `.jpeg`, `.png`, or `.webp` image to `src/assets/gallery`.
-2. Add its filename and accessible description to `src/content/gallery.json`.
-
-The content check reports missing files, unlisted images, duplicate entries, and missing descriptions. Image ordering in the JSON file is the display order.
-
-### Home feed
-
-Each Home feed entry is its own Markdown file under `src/content/home-feed/achievements`, `updates`, or `projects` (`major` and `other`). For example:
-
-```md
----
-id: reamber
-title: re:amber
-category: project
-link: https://github.com/Eve-ning/reamber
-linkText: View Project
-disciplines:
-  - Desktop App Development
-  - Developer Tools
-languages:
-  - C++
-technologyGroups:
-  - label: Frameworks & Libraries
-    items:
-      - Qt
-      - Boost
-  - label: Build
-    items:
-      - CMake
----
-
-An osu! game mapping tool that evolved from a CLI into a GUI tool.
-
-I recreated it using the more flexible Qt framework.
-```
-
-Add the file to the matching folder. Achievement filenames start with a two-digit number to control their display order; project filenames use the same format for consistency. To show a project on Home, also add its ID to the featured-story list in `src/features/home/ProjectTimelineComp.vue` or the supporting-project list in `src/views/HomeView.vue`; those lists control selection, grouping, and order. Updates are displayed newest first and need a `date` in `YYYY-MM-DD` format. A stable, unique kebab-case `id`, `title`, and category (`general`, `vsrg`, `game`, `programming`, `project`, or `achievement`) are required. Dates and links are optional for achievements and projects. Featured-story lead entries require non-empty `disciplines`, `languages`, and `technologyGroups` lists; related repository links may omit them. Use engineering disciplines rather than technology names for `disciplines`; technology inventories belong in grouped `technologyGroups`. Other project entries may include these lists when useful. Store work kept for historical reference under `projects/archive`; it is validated but not shown on the site. Home shows the featured projects in editorial order, then Highlights, then a compact list of selected supporting projects. Related repositories can be grouped together in the Home view without making each one a separate featured story.
-
-Write descriptions as ordinary Markdown after the closing frontmatter delimiter. The content check validates each file's frontmatter, IDs, categories, links, dates, folder, and filename before the site is built.
-
-Run `npm run content:check` to validate all local content. The same check runs before the build and type-check.
+See the [authoring guide](AUTHORING.md) for examples, previews, checks, and publishing.
 
 ## Zed
 
