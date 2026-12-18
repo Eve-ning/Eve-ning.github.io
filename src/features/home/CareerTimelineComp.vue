@@ -41,7 +41,7 @@
 </template>
 
 <script lang="ts" setup>
-import type {CareerExperience} from "@/data/career";
+import type {CareerExperience} from "./career";
 
 interface Props {
   experiences: CareerExperience[];

@@ -99,13 +99,13 @@
 
 <script lang="ts" setup>
 import {computed} from "vue";
-import CareerTimelineComp from "@/components/CareerTimelineComp.vue";
+import CareerTimelineComp from "@/features/home/CareerTimelineComp.vue";
 import EditorialSection from "@/components/EditorialSection.vue";
-import EventItemComp from "@/components/EventItemComp.vue";
+import EventItemComp from "@/features/home/EventItemComp.vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
-import ProjectTimelineComp from "@/components/ProjectTimelineComp.vue";
-import {CAREER} from "@/data/career";
-import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/data/homeFeed";
+import ProjectTimelineComp from "@/features/home/ProjectTimelineComp.vue";
+import {CAREER} from "@/features/home/career";
+import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/features/home/homeFeed";
 
 const profiles = [
   {

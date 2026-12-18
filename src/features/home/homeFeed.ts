@@ -8,22 +8,22 @@ type Metadata = Record<string, unknown>;
 
 const markdown = new MarkdownIt({html: false, linkify: true, typographer: true});
 
-const achievements = import.meta.glob<string>("../content/home-feed/achievements/*.md", {
+const achievements = import.meta.glob<string>("../../content/home-feed/achievements/*.md", {
     eager: true,
     import: "default",
     query: "?raw",
 });
-const updates = import.meta.glob<string>("../content/home-feed/updates/*.md", {
+const updates = import.meta.glob<string>("../../content/home-feed/updates/*.md", {
     eager: true,
     import: "default",
     query: "?raw",
 });
-const majorProjects = import.meta.glob<string>("../content/home-feed/projects/major/*.md", {
+const majorProjects = import.meta.glob<string>("../../content/home-feed/projects/major/*.md", {
     eager: true,
     import: "default",
     query: "?raw",
 });
-const otherProjects = import.meta.glob<string>("../content/home-feed/projects/other/*.md", {
+const otherProjects = import.meta.glob<string>("../../content/home-feed/projects/other/*.md", {
     eager: true,
     import: "default",
     query: "?raw",
