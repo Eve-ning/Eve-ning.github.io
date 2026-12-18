@@ -4,6 +4,21 @@ export const pageMotionEntry = ref<"first" | "return">("first");
 
 const visitedPaths = new Set<string>();
 let storageAvailable = true;
+let emblemBackgroundSeen = false;
+
+export const claimEmblemBackgroundAnimation = (): boolean => {
+    if (emblemBackgroundSeen) return false;
+    emblemBackgroundSeen = true;
+
+    try {
+        if (localStorage.getItem("emblem-background-seen") === "seen") return false;
+        localStorage.setItem("emblem-background-seen", "seen");
+    } catch (error) {
+        console.warn("Emblem animation history is unavailable:", error);
+    }
+
+    return true;
+};
 
 export const recordPageEntry = (path: string): void => {
     const key = `page-motion:${path.replace(/\/+$/, "") || "/"}`;

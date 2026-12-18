@@ -1,7 +1,7 @@
 <template>
   <svg
       :key="`${route.path}:${replay}`"
-      :class="`emblem--${pageMotionEntry}`"
+      :class="[`emblem--${pageMotionEntry}`, {'emblem--background-first': animateBackground}]"
       class="site-emblem"
       aria-hidden="true"
       focusable="false"
@@ -23,7 +23,7 @@
 <script lang="ts" setup>
 import {computed, onActivated, ref} from "vue";
 import {useRoute} from "vue-router";
-import {pageMotionEntry} from "@/composables/pageMotion";
+import {claimEmblemBackgroundAnimation, pageMotionEntry} from "@/composables/pageMotion";
 
 const route = useRoute();
 const target = computed(() => {
@@ -35,7 +35,9 @@ const target = computed(() => {
 });
 
 const replay = ref(0);
+const animateBackground = ref(claimEmblemBackgroundAnimation());
 onActivated(() => {
+  if (replay.value > 0) animateBackground.value = false;
   replay.value += 1;
 });
 </script>
@@ -106,21 +108,21 @@ onActivated(() => {
   stroke-dasharray: 1;
 }
 
-.emblem--first .emblem-ring-outer {
+.emblem--background-first .emblem-ring-outer {
   animation: emblem-draw 1.4s ease-out backwards;
 }
 
-.emblem--first .emblem-ring-inner {
+.emblem--background-first .emblem-ring-inner {
   animation: emblem-draw 1.2s ease-out .25s backwards;
 }
 
-.emblem--first .emblem-ticks {
+.emblem--background-first .emblem-ticks {
   animation: emblem-draw 1s ease-out .5s backwards;
 }
 
-.emblem--first .emblem-orbit,
-.emblem--first .emblem-spark,
-.emblem--first .emblem-center {
+.emblem--background-first .emblem-orbit,
+.emblem--background-first .emblem-spark,
+.emblem--background-first .emblem-center {
   animation: emblem-appear .8s ease-out .4s backwards;
 }
 
