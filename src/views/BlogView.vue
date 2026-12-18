@@ -77,9 +77,9 @@
 <script lang="ts" setup>
 import {computed, onMounted, ref, watch} from "vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
-import BlogPostCard from "@/components/BlogPostCard.vue";
-import {getBlogPosts} from "@/data/blog";
-import type {BlogPost} from "@/types/blog";
+import BlogPostCard from "@/features/blog/BlogPostCard.vue";
+import {getBlogPosts} from "@/features/blog/blog";
+import type {BlogPost} from "@/features/blog/blog.types";
 import {EventCategory} from "@/types/event";
 import type {TagFilterOption} from "@/types/filter";
 

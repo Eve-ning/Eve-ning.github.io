@@ -24,9 +24,9 @@
 </template>
 
 <script lang="ts" setup>
-import GalleryComp from "@/components/GalleryComp.vue";
+import GalleryComp from "@/features/gallery/GalleryComp.vue";
 import EditorialSection from "@/components/EditorialSection.vue";
-import {GALLERY_IMAGES} from "@/data/gallery";
+import {GALLERY_IMAGES} from "@/features/gallery/gallery";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
 const galleryImages = GALLERY_IMAGES;

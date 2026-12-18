@@ -6,13 +6,13 @@ interface GalleryEntry extends HeroImage {
 }
 
 const galleryAssets = import.meta.glob<string>(
-    "../assets/gallery/*.{jpg,jpeg,png,webp}",
+    "../../assets/gallery/*.{jpg,jpeg,png,webp}",
     {eager: true, import: "default", query: "?url"},
 );
 
 export const GALLERY_IMAGES: (HeroImage & { src: string })[] =
     (galleryEntries as GalleryEntry[]).map(({filename, description}) => {
-        const src = galleryAssets[`../assets/gallery/${filename}`];
+        const src = galleryAssets[`../../assets/gallery/${filename}`];
         if (!src) {
             throw new Error(`Gallery image "${filename}" is missing from src/assets/gallery.`);
         }

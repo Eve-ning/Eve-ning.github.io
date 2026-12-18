@@ -82,9 +82,9 @@
 import {computed, onMounted, ref, watch} from "vue";
 import {useRoute} from "vue-router";
 import HeroTextComp from "@/components/HeroTextComp.vue";
-import {getBlogPost} from "@/data/blog";
-import type {BlogPost} from "@/types/blog";
-import {renderMarkdownWithHeadings} from "@/utils/markdown";
+import {getBlogPost} from "@/features/blog/blog";
+import type {BlogPost} from "@/features/blog/blog.types";
+import {renderMarkdownWithHeadings} from "@/features/blog/markdown";
 import "katex/dist/katex.min.css";
 import "@/assets/markdown.css";
 

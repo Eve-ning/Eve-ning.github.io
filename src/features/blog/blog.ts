@@ -1,5 +1,5 @@
 import * as yaml from "js-yaml";
-import type {BlogPost} from "@/types/blog";
+import type {BlogPost} from "./blog.types";
 import {EventCategory} from "@/types/event";
 
 type Frontmatter = Record<string, unknown>;
