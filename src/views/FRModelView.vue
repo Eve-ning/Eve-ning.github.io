@@ -2,13 +2,7 @@
   <main class="frmodel-view">
     <header aria-labelledby="frmodel-title" class="project-hero">
       <div aria-hidden="true" class="hero-orbit">
-        <svg fill="none" viewBox="0 0 360 360">
-          <circle cx="180" cy="180" r="152" stroke="currentColor"/>
-          <circle cx="180" cy="180" r="112" stroke="currentColor" stroke-dasharray="2 7"/>
-          <circle cx="180" cy="180" r="68" stroke="currentColor"/>
-          <path d="M28 180h304M180 28v304" opacity=".45" stroke="currentColor"/>
-          <circle cx="180" cy="28" r="4" fill="currentColor"/>
-        </svg>
+        <SiteEmblem/>
       </div>
       <div class="project-hero-inner editorial-container">
         <div class="project-hero-copy">
@@ -387,6 +381,7 @@
 import {ref} from "vue";
 import EditorialSection from "@/components/EditorialSection.vue";
 import GalleryLightbox from "@/components/GalleryLightbox.vue";
+import SiteEmblem from "@/components/SiteEmblem.vue";
 import canopyImage from "@/assets/frmodel/forest-canopy.jpg";
 import canopyInputImage from "@/assets/frmodel/canopy-input.png";
 import canopyOverlayImage from "@/assets/frmodel/canopy-overlay.png";

@@ -1,6 +1,7 @@
 import {nextTick} from "vue";
 import {createRouter, createWebHistory, RouteRecordRaw} from "vue-router";
 import HomeView from "@/views/HomeView.vue";
+import {recordPageEntry} from "@/composables/pageMotion";
 
 const routes: Array<RouteRecordRaw> = [
     {
@@ -69,7 +70,8 @@ router.beforeResolve((to, from) => {
     });
 });
 
-router.afterEach(async () => {
+router.afterEach(async (to, from, failure) => {
+    if (!failure && (from.matched.length === 0 || to.path !== from.path)) recordPageEntry(to.path);
     if (!finishViewTransition) return;
     const finish = finishViewTransition;
     finishViewTransition = null;
