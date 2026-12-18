@@ -1,13 +1,5 @@
 <template>
   <main class="frmodel-view">
-    <svg aria-hidden="true" class="frmodel-grain">
-      <filter id="frmodel-mineral-grain">
-        <feTurbulence baseFrequency=".8" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/>
-        <feColorMatrix type="saturate" values="0"/>
-      </filter>
-      <rect filter="url(#frmodel-mineral-grain)" height="100%" opacity=".55" width="100%"/>
-    </svg>
-
     <header aria-labelledby="frmodel-title" class="project-hero">
       <div aria-hidden="true" class="hero-orbit">
         <svg fill="none" viewBox="0 0 360 360">
@@ -484,17 +476,6 @@ const openPreview = (image: HeroImage) => {
 .frmodel-view :deep(.wide-section) {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.3rem, 3vw, 2rem);
-}
-
-.frmodel-grain {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .055;
-  mix-blend-mode: soft-light;
-  pointer-events: none;
 }
 
 .project-hero {

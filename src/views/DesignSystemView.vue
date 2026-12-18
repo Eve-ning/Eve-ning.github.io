@@ -1,13 +1,5 @@
 <template>
   <div class="design-system-view">
-    <svg aria-hidden="true" class="grain">
-      <filter id="design-mineral-grain">
-        <feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/>
-        <feColorMatrix type="saturate" values="0"/>
-      </filter>
-      <rect filter="url(#design-mineral-grain)" height="100%" opacity=".55" width="100%"/>
-    </svg>
-
     <div class="guide-content editorial-container">
       <section aria-labelledby="page-title" class="hero">
         <div aria-hidden="true" class="hero-emblem">
@@ -276,17 +268,6 @@ html.dark .design-system-view {
 .design-system-view :deep(.editorial-section__title) { color: var(--mist); }
 .design-system-view :deep(.editorial-index) { color: var(--brass); }
 .design-system-view :deep(.editorial-section--divided) { border-color: var(--line); }
-
-.grain {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: .055;
-  mix-blend-mode: soft-light;
-}
 
 .guide-content {
   padding-bottom: 5rem;

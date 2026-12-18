@@ -2,19 +2,7 @@
   <div id="app" :data-bs-theme="isDark ? 'dark' : 'light'"
        class="d-flex flex-column min-vh-100 m-0 p-0"
   >
-    <svg aria-hidden="true" class="texture-filter">
-      <filter id="mineral-grain">
-        <feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/>
-        <feColorMatrix
-            values="0.2126 0.7152 0.0722 0 0
-                    0.2126 0.7152 0.0722 0 0
-                    0.2126 0.7152 0.0722 0 0
-                    0 0 0 0 0.06"
-        />
-      </filter>
-    </svg>
     <div aria-hidden="true" class="app-grid-backdrop"></div>
-    <div aria-hidden="true" class="app-grain"></div>
     <NavComp/>
     <main class="flex-grow-1">
       <router-view v-slot="{ Component }">
@@ -86,13 +74,6 @@ html:not(.dark) #app .song-title {
   font-weight: 600;
 }
 
-.texture-filter {
-  position: fixed;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .app-grid-backdrop {
   position: fixed;
   z-index: 0;
@@ -114,16 +95,6 @@ html:not(.dark) #app .song-title {
   background-size: 180px 180px;
   opacity: 0.12;
   content: "";
-}
-
-.app-grain {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  filter: url("#mineral-grain");
-  opacity: 0.42;
-  mix-blend-mode: soft-light;
-  pointer-events: none;
 }
 
 #app > main,

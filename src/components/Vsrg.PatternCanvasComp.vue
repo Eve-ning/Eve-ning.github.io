@@ -19,14 +19,15 @@
         tabindex="0"
         @blur="onBlur"
         @focus="onFocus"
-        @mouseenter="onMouseEnter"
-        @mouseleave="onMouseLeave"
+        @pointerdown="onPointerDown"
+        @pointerenter="onPointerEnter"
+        @pointerleave="onPointerLeave"
     ></canvas>
   </div>
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, onUnmounted, ref, watch} from "vue";
+import {computed, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch} from "vue";
 import type {PropType} from "vue";
 import {PATTERN_META} from "@/data/vsrg.pattern";
 import type {PatternContent} from "@/types/vsrg.pattern";
@@ -59,18 +60,24 @@ let lastFrameTime = 0;
 let scrollOffset = 0;
 let hovered = false;
 let focused = false;
+let touchFocus = false;
+let visible = true;
+let active = true;
+let observer: IntersectionObserver | undefined;
+let reducedMotion: MediaQueryList;
 
 const draw = () => {
   const canvas = canvasElement.value;
-  if (!canvas) return;
+  if (!active || !canvas?.isConnected) return;
 
   renderPattern(canvas, props.pattern);
 };
 
 const animate = (time: number) => {
   const canvas = canvasElement.value;
-  if (!canvas || (!hovered && !focused)) {
+  if (!canvas || !active || !visible || document.hidden || reducedMotion.matches || (!hovered && !focused)) {
     animationFrame = 0;
+    lastFrameTime = 0;
     return;
   }
 
@@ -83,47 +90,100 @@ const animate = (time: number) => {
 };
 
 const startAnimation = () => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || animationFrame) return;
+  if (!active || !visible || document.hidden || reducedMotion.matches || (!hovered && !focused) || animationFrame) return;
   lastFrameTime = 0;
   animationFrame = window.requestAnimationFrame(animate);
 };
 
-const stopAnimation = () => {
-  if (hovered || focused) return;
+const pauseAnimation = () => {
   if (animationFrame) window.cancelAnimationFrame(animationFrame);
   animationFrame = 0;
   lastFrameTime = 0;
+};
+
+const stopAnimation = () => {
+  if (hovered || focused) return;
+  pauseAnimation();
   scrollOffset = 0;
   draw();
 };
 
-const onMouseEnter = () => {
+const updateAnimation = () => {
+  if (!active || !visible || document.hidden || reducedMotion.matches) {
+    pauseAnimation();
+  } else {
+    startAnimation();
+  }
+};
+
+const onPointerDown = (event: PointerEvent) => {
+  touchFocus = event.pointerType === "touch";
+  if (touchFocus) {
+    focused = false;
+    stopAnimation();
+  }
+};
+
+const onPointerEnter = (event: PointerEvent) => {
+  if (event.pointerType === "touch") return;
   hovered = true;
   startAnimation();
 };
 
-const onMouseLeave = () => {
+const onPointerLeave = (event: PointerEvent) => {
+  if (event.pointerType === "touch") return;
   hovered = false;
   stopAnimation();
 };
 
 const onFocus = () => {
+  if (touchFocus) return;
   focused = true;
   startAnimation();
 };
 
 const onBlur = () => {
+  touchFocus = false;
   focused = false;
   stopAnimation();
 };
 
 onMounted(() => {
+  reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  reducedMotion.addEventListener("change", updateAnimation);
+  document.addEventListener("visibilitychange", updateAnimation);
+  if ("IntersectionObserver" in window && canvasElement.value) {
+    observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateAnimation();
+    });
+    observer.observe(canvasElement.value);
+  }
   draw();
+});
+
+onActivated(() => {
+  const wasInactive = !active;
+  active = true;
+  if (wasInactive) draw();
+  if (reducedMotion) updateAnimation();
+});
+
+onDeactivated(() => {
+  active = false;
+  hovered = false;
+  focused = false;
+  touchFocus = false;
+  pauseAnimation();
+  scrollOffset = 0;
 });
 
 watch([() => props.width, () => props.pattern, isDark], draw, {flush: "post"});
 onUnmounted(() => {
-  if (animationFrame) window.cancelAnimationFrame(animationFrame);
+  pauseAnimation();
+  observer?.disconnect();
+  reducedMotion.removeEventListener("change", updateAnimation);
+  document.removeEventListener("visibilitychange", updateAnimation);
 });
 </script>
 
