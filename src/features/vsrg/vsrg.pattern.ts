@@ -1,4 +1,4 @@
-import {PatternContent, PatternMeta} from "@/types/vsrg.pattern";
+import {PatternContent, PatternMeta} from "./pattern.types";
 
 
 export const PATTERN_TAG = {

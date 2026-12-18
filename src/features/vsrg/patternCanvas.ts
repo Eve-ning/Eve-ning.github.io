@@ -1,4 +1,4 @@
-import type {PatternContent} from "@/types/vsrg.pattern";
+import type {PatternContent} from "./pattern.types";
 
 const DISPLAY_HEIGHT_RATIO = 0.9;
 const REPEAT_GAP_RATIO = 0.18;

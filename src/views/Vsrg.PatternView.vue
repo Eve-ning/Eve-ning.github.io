@@ -9,5 +9,5 @@
 </template>
 <script lang="ts" setup>
 import HeroTextComp from "@/components/HeroTextComp.vue";
-import VsrgPatternComp from "@/components/Vsrg.PatternComp.vue";
+import VsrgPatternComp from "@/features/vsrg/Vsrg.PatternComp.vue";
 </script>

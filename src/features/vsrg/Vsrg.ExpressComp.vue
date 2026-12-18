@@ -41,7 +41,7 @@
 </template>
 <script lang="ts" setup>
 import EditorialSection from "@/components/EditorialSection.vue";
-import {EXPRESS_SONGS} from "@/data/vsrg.express";
+import {EXPRESS_SONGS} from "./vsrg.express";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 
 const songs = EXPRESS_SONGS;

@@ -29,9 +29,9 @@
 <script setup lang="ts">
 import {computed, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch} from "vue";
 import type {PropType} from "vue";
-import {PATTERN_META} from "@/data/vsrg.pattern";
-import type {PatternContent} from "@/types/vsrg.pattern";
-import {drawPattern as renderPattern, getPatternRepeatHeight} from "@/utils/patternCanvas";
+import {PATTERN_META} from "./vsrg.pattern";
+import type {PatternContent} from "./pattern.types";
+import {drawPattern as renderPattern, getPatternRepeatHeight} from "./patternCanvas";
 import {useTheme} from "@/composables/useTheme";
 
 // Props

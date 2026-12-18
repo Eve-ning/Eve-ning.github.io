@@ -4,5 +4,5 @@
   </div>
 </template>
 <script lang="ts" setup>
-import VsrgExpressComp from "@/components/Vsrg.ExpressComp.vue";
+import VsrgExpressComp from "@/features/vsrg/Vsrg.ExpressComp.vue";
 </script>
