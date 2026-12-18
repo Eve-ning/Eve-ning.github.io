@@ -8,7 +8,7 @@
         index="01 / Selected frames"
         section-id="gallery-archive"
         title="Selected frames"
-        class="editorial-container"
+        class="editorial-container gallery-section"
     >
       <template #ornament>
         <svg aria-hidden="true" class="gallery-ornament" fill="none" viewBox="0 0 120 120">
@@ -31,3 +31,30 @@ import HeroTextComp from "@/components/HeroTextComp.vue";
 
 const galleryImages = GALLERY_IMAGES;
 </script>
+
+<style scoped>
+.gallery-section {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.gallery-section :deep(.editorial-section__rail) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.gallery-section :deep(.editorial-section__title) {
+  grid-column: 1;
+}
+
+.gallery-section :deep(.editorial-section__ornament) {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.gallery-section :deep(.editorial-section__ornament svg) {
+  width: 72px;
+  margin: 0;
+}
+</style>
