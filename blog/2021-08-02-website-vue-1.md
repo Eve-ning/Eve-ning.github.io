@@ -58,9 +58,7 @@ an excerpt from my VSRG Pattern repository code:
 </div>
 ```
 
-![image](/assets/images/posts/2021-07-25-website-html/img.png)
-
-This is used to render many patterns into a canvas, then slot it into a
+The code renders many patterns into a canvas, then slots them into a
 [Bootstrap Carousel](https://getbootstrap.com/docs/4.0/components/carousel/),
 
 While we've abstracted much of the boilerplate into our JavaScript, it still is

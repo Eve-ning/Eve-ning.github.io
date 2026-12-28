@@ -27,8 +27,6 @@ One of the greater changes in this website is the gallery for me to just add
 images and it'll randomly show them on the hero. Otherwise, this is similar in
 content as before.
 
-![image](/assets/images/posts/2021-12-20-website-vue-2/img.png)
-
 ## Easter Egg
 
 On the website, there's a tab `express`, which is a map "album" that was made
