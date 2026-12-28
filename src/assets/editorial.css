@@ -21,6 +21,24 @@
   min-width: 0;
 }
 
+.surface-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-surface);
+  background: var(--bg-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card-elevated);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card { transition: none; }
+  .surface-card:hover { transform: none; }
+}
+
 @media (max-width: 800px) {
   .editorial-columns {
     grid-template-columns: minmax(0, 1fr);

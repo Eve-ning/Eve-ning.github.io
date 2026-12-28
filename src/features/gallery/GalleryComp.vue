@@ -5,7 +5,7 @@
           v-for="image in visibleImages"
           :key="image.src"
           :aria-label="`View ${image.description}`"
-          class="gallery-item"
+          class="surface-card gallery-item"
           type="button"
           @click="openModal(image)"
       >
@@ -76,18 +76,8 @@ const openModal = (image: HeroImage) => {
   color: inherit;
   font: inherit;
   text-align: left;
-  background: var(--bg-card);
-  border-radius: var(--radius-surface);
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  border: 1px solid var(--border-color);
   cursor: pointer;
-}
-
-.gallery-item:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card-elevated);
 }
 
 .gallery-item:focus-visible {

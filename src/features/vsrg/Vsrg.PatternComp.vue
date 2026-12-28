@@ -11,7 +11,7 @@
       />
       <section id="patterns" aria-label="VSRG patterns" class="pattern-results">
         <div v-if="filteredPatterns.length" class="pattern-grid">
-          <article v-for="entry in visiblePatterns" :key="entry.index" class="pattern-card">
+          <article v-for="entry in visiblePatterns" :key="entry.index" class="surface-card pattern-card">
             <VsrgPatternCanvasComp
                 :ix="entry.index + 1"
                 :pattern="entry.pattern"
@@ -100,17 +100,6 @@ watch(selectedTag, () => {
   display: flex;
   justify-content: center;
   padding: 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--border-color) 85%, transparent);
-  border-radius: var(--radius-surface);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 88%, var(--bg-secondary)), var(--bg-card));
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.pattern-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-card-elevated);
-  transform: translateY(-2px);
 }
 
 @media (max-width: 575px) {

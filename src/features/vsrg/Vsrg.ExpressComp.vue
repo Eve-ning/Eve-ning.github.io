@@ -21,7 +21,7 @@
           </svg>
       </template>
       <div class="song-grid">
-          <article v-for="(song, ix) of songs" :key="song.title" class="song-preview-card">
+          <article v-for="(song, ix) of songs" :key="song.title" class="surface-card song-preview-card">
             <div class="song-card-meta">
               <span class="song-number">{{ String(ix + 1).padStart(2, "0") }}</span>
               <span class="song-stage">{{ song.stage }}</span>
@@ -63,17 +63,6 @@ const songs = EXPRESS_SONGS;
   display: flex;
   flex-direction: column;
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--bg-card) 88%, var(--bg-secondary)), var(--bg-card));
-  border-radius: var(--radius-surface);
-  border: 1px solid var(--border-color);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.song-preview-card:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card-elevated);
 }
 
 .song-card-meta {

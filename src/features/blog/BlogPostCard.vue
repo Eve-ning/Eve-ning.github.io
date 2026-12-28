@@ -1,5 +1,5 @@
 <template>
-  <article class="blog-post-card">
+  <article class="surface-card blog-post-card">
     <div class="post-header">
       <div class="post-heading">
         <span v-if="category" class="post-category">
@@ -66,17 +66,7 @@ const category = computed(() => {
 
 <style scoped>
 .blog-post-card {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-surface);
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  background: var(--bg-card);
-}
-
-.blog-post-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-card-elevated);
-  transform: translateY(-2px);
 }
 
 .post-header {
