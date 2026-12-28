@@ -1,10 +1,10 @@
 <template>
   <div v-if="items.length > 0">
-    <div :class="['card-list', `card-list-${variant}`]">
+    <div class="card-list card-list-timeline">
       <div
           v-for="item in visibleItems"
           :key="item.id"
-          :class="['card-item', `card-item-${variant}`, itemClass, {'card-item-link': item.link}]"
+          class="card-item card-item-timeline"
       >
         <div :class="item.iconColor" class="card-icon">
           <i :class="item.icon" class="bi"></i>
@@ -62,12 +62,10 @@ const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:0
 
 interface Props {
   items: EventItem[];
-  itemClass?: string;
-  variant?: "cards" | "timeline" | "feature" | "compact";
   initialLimit?: number;
 }
 
-const props = withDefaults(defineProps<Props>(), {itemClass: "", variant: "cards", initialLimit: 0});
+const props = withDefaults(defineProps<Props>(), {initialLimit: 0});
 const expanded = ref(false);
 
 const enrichedItems = computed(() => {
@@ -103,13 +101,6 @@ const visibleItems = computed(() =>
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.card-list-cards .card-item-link:hover {
-  background: var(--bg-card);
-  border-color: var(--color-primary);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-card);
-}
-
 .card-link:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
@@ -142,10 +133,6 @@ const visibleItems = computed(() =>
 .event-icon--programming,
 .event-icon--project {
   color: var(--text-secondary);
-}
-
-.card-list-cards .card-item-link:hover .card-icon {
-  transform: scale(1.05);
 }
 
 .card-header {
@@ -213,15 +200,6 @@ const visibleItems = computed(() =>
   margin-left: 2.25rem;
 }
 
-.card-list-feature + .show-more-button,
-.card-list-compact + .show-more-button {
-  margin-left: 0;
-}
-
-.card-list-cards .card-item-link:hover .card-link i {
-  transform: translateX(3px);
-}
-
 .card-list-timeline {
   position: relative;
   display: grid;
@@ -268,71 +246,6 @@ const visibleItems = computed(() =>
   padding-top: 0.1rem;
 }
 
-.card-list-feature {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2.5rem;
-  row-gap: 0;
-}
-
-.card-item-feature {
-  gap: 0.8rem;
-  padding: 1rem 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 68%, transparent);
-  border-radius: 0;
-}
-
-.card-item-feature .card-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  background: transparent;
-  border: 0;
-  font-size: 1rem;
-}
-
-.card-item-feature .card-title {
-  font-size: var(--type-body);
-}
-
-.card-item-feature .card-description {
-  font-size: var(--type-body);
-}
-
-.card-list-compact {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2rem;
-  row-gap: 0;
-}
-
-.card-item-compact {
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.9rem 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 68%, transparent);
-  border-radius: 0;
-}
-
-.card-item-compact .card-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  background: transparent;
-  border: 0;
-  font-size: 1rem;
-}
-
-.card-item-compact .card-title {
-  font-size: var(--type-body);
-}
-
-.card-item-compact .card-link {
-  margin-top: 0.35rem;
-}
-
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .card-item {
@@ -351,12 +264,36 @@ const visibleItems = computed(() =>
     font-size: 1.125rem;
   }
 
-  .card-list-compact {
-    grid-template-columns: minmax(0, 1fr);
-  }
+}
 
-  .card-list-feature {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.card-list-timeline::before {
+  background: color-mix(in srgb, var(--color-accent) 58%, var(--border-color));
+}
+
+.card-item-timeline,
+.card-item-timeline:last-child { padding-bottom: 1.6rem; }
+
+.card-item-timeline .card-icon {
+  border-color: var(--color-accent);
+  background: var(--bg-page);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.card-description {
+  max-width: 58rem;
+  margin-top: .5rem;
+  line-height: 1.65;
+}
+
+.card-date {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  letter-spacing: .1em;
 }
 </style>

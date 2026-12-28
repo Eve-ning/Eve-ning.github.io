@@ -66,7 +66,7 @@
           :divided="true"
           class="timeline-section"
       >
-        <EventItemComp :initial-limit="3" :items="timelineEvents" variant="timeline"/>
+        <EventItemComp :initial-limit="3" :items="timelineEvents"/>
       </EditorialSection>
 
       <EditorialSection
@@ -209,36 +209,6 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 .profile-link:focus-visible {
   outline: 2px solid var(--hero-accent);
   outline-offset: 3px;
-}
-
-.timeline-section :deep(.card-list-timeline::before) {
-  background: color-mix(in srgb, var(--color-accent) 58%, var(--border-color));
-}
-
-.timeline-section :deep(.card-item-timeline) { padding-bottom: 1.6rem; }
-
-.timeline-section :deep(.card-item-timeline .card-icon) {
-  border-color: var(--color-accent);
-  background: var(--bg-page);
-}
-
-.timeline-section :deep(.card-title) {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.timeline-section :deep(.card-description) {
-  max-width: 58rem;
-  margin-top: .5rem;
-  line-height: 1.65;
-}
-
-.timeline-section :deep(.card-date) {
-  font-family: var(--font-mono);
-  font-size: .65rem;
-  letter-spacing: .1em;
 }
 
 .projects-section :deep(.timeline-item) {
