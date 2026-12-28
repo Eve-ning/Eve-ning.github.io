@@ -55,6 +55,7 @@ Start here for the content you want to change:
 | VSRG patterns and express tracks | `src/features/vsrg/vsrg.pattern.ts` and `src/features/vsrg/vsrg.express.ts` |
 | FRModel project page | `src/views/FRModelView.vue` and `src/assets/frmodel/` |
 | Navigation links | `src/data/navItems.ts` |
+| Profile links | `src/data/profiles.ts` |
 
 See the [authoring guide](AUTHORING.md) for examples, previews, checks, and publishing.
 

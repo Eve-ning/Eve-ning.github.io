@@ -4,7 +4,7 @@
       <div class="post-heading">
         <span v-if="category" class="post-category">
           <i :class="['bi', category.icon]" aria-hidden="true"></i>
-          {{ categoryLabel }}
+          {{ category.blogLabel }}
         </span>
         <h2 class="post-title">
           <router-link :to="`/blog/${post.id}`">{{ post.title }}</router-link>
@@ -41,7 +41,7 @@
 <script lang="ts" setup>
 import {computed} from "vue";
 import type {BlogPost} from "./blog.types";
-import {CATEGORY_CONFIGS, EventCategory} from "@/types/event";
+import {CATEGORY_CONFIGS} from "@/types/event";
 
 interface Props {
   post: BlogPost;
@@ -62,22 +62,6 @@ const category = computed(() => {
   return CATEGORY_CONFIGS[props.post.type];
 });
 
-const categoryLabel = computed(() => {
-  switch (props.post.type) {
-    case EventCategory.VSRG:
-      return "VSRG";
-    case EventCategory.GAME:
-      return "Gaming";
-    case EventCategory.PROGRAMMING:
-      return "Programming";
-    case EventCategory.PROJECT:
-      return "Project";
-    case EventCategory.ACHIEVEMENT:
-      return "Achievement";
-    default:
-      return "Writing";
-  }
-});
 </script>
 
 <style scoped>

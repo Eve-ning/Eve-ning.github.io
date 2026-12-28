@@ -63,7 +63,7 @@ import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/features/blog/BlogPostCard.vue";
 import {getBlogPosts} from "@/features/blog/blog";
 import type {BlogPost} from "@/features/blog/blog.types";
-import {EventCategory} from "@/types/event";
+import {CATEGORY_CONFIGS, EventCategory} from "@/types/event";
 import type {TagFilterOption} from "@/types/filter";
 
 const INITIAL_POST_LIMIT = 4;
@@ -74,24 +74,14 @@ const searchQuery = ref("");
 const selectedType = ref("all");
 const postsExpanded = ref(false);
 
-const categoryLabels: Record<EventCategory | "writing", string> = {
-  [EventCategory.GENERAL]: "General",
-  [EventCategory.VSRG]: "VSRG",
-  [EventCategory.GAME]: "Games",
-  [EventCategory.PROGRAMMING]: "Programming",
-  [EventCategory.PROJECT]: "Projects",
-  [EventCategory.ACHIEVEMENT]: "Achievements",
-  writing: "Writing",
-};
-
 const filterOptions = computed<TagFilterOption[]>(() => {
-  const counts = new Map<string, number>();
+  const counts = new Map<EventCategory | "writing", number>();
   posts.value.forEach(post => {
     const category = post.type ?? "writing";
     counts.set(category, (counts.get(category) ?? 0) + 1);
   });
 
-  const order = [
+  const order: (EventCategory | "writing")[] = [
     EventCategory.PROGRAMMING,
     EventCategory.GAME,
     EventCategory.PROJECT,
@@ -103,7 +93,11 @@ const filterOptions = computed<TagFilterOption[]>(() => {
 
   return [{key: "all", label: "All articles", count: posts.value.length}, ...Array.from(counts.entries())
       .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b))
-      .map(([key, count]) => ({key, label: categoryLabels[key as EventCategory | "writing"], count}))];
+      .map(([key, count]) => ({
+        key,
+        label: key === "writing" ? "Writing" : CATEGORY_CONFIGS[key].filterLabel,
+        count,
+      }))];
 });
 
 const filteredPosts = computed(() => {

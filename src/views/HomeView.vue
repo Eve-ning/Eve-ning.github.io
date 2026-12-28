@@ -102,24 +102,9 @@ import HeroTextComp from "@/components/HeroTextComp.vue";
 import ProjectTimelineComp from "@/features/home/ProjectTimelineComp.vue";
 import {CAREER} from "@/features/home/career";
 import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/features/home/homeFeed";
+import {PROFILES} from "@/data/profiles";
 
-const profiles = [
-  {
-    url: "https://github.com/Eve-ning",
-    icon: "bi-github",
-    label: "GitHub",
-  },
-  {
-    url: "https://www.pixiv.net/en/users/9885588",
-    icon: "bi-brush",
-    label: "pixiv",
-  },
-  {
-    url: "https://osu.ppy.sh/users/2193881",
-    icon: "bi-music-note-beamed",
-    label: "osu!",
-  },
-];
+const profiles = [PROFILES.github, PROFILES.pixiv, PROFILES.osu];
 
 const timelineEvents = computed(() => [...ACHIEVEMENTS, ...UPDATES]
     .map((item, index) => ({item, index}))

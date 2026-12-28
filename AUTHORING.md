@@ -117,6 +117,8 @@ tools in `technologyGroups`, as shown by existing major project files.
 - **Express tracks:** add an object to `EXPRESS_SONGS` in
   `src/features/vsrg/vsrg.express.ts`, with `title`, `artist`, `stage`,
   `version`, and `desc`. Array order is display order.
+- **Profile links:** edit shared URLs, icons, and labels in `src/data/profiles.ts`.
+  Home and footer each choose which profiles to display.
 - **Project pages:** edit the relevant file in `src/views/`; FRModel's page is
   `src/views/FRModelView.vue`, with images in `src/assets/frmodel/`. For a new
   page, add its route in `src/router/index.ts`; add a navigation link in

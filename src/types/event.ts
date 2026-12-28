@@ -30,31 +30,45 @@ export interface EventItem {
 export interface CategoryConfig {
     icon: string;
     iconColor: string;
+    blogLabel: string;
+    filterLabel: string;
 }
 
 export const CATEGORY_CONFIGS: Record<EventCategory, CategoryConfig> = {
     [EventCategory.GENERAL]: {
         icon: 'bi-calendar-event',
-        iconColor: 'event-icon--general'
+        iconColor: 'event-icon--general',
+        blogLabel: 'Writing',
+        filterLabel: 'General'
     },
     [EventCategory.VSRG]: {
         icon: 'bi-music-note-list',
-        iconColor: 'event-icon--vsrg'
+        iconColor: 'event-icon--vsrg',
+        blogLabel: 'VSRG',
+        filterLabel: 'VSRG'
     },
     [EventCategory.GAME]: {
         icon: 'bi-controller',
-        iconColor: 'event-icon--game'
+        iconColor: 'event-icon--game',
+        blogLabel: 'Gaming',
+        filterLabel: 'Games'
     },
     [EventCategory.PROGRAMMING]: {
         icon: 'bi-code-slash',
-        iconColor: 'event-icon--programming'
+        iconColor: 'event-icon--programming',
+        blogLabel: 'Programming',
+        filterLabel: 'Programming'
     },
     [EventCategory.PROJECT]: {
         icon: 'bi-code-square',
-        iconColor: 'event-icon--project'
+        iconColor: 'event-icon--project',
+        blogLabel: 'Project',
+        filterLabel: 'Projects'
     },
     [EventCategory.ACHIEVEMENT]: {
         icon: 'bi-trophy',
-        iconColor: 'event-icon--achievement'
+        iconColor: 'event-icon--achievement',
+        blogLabel: 'Achievement',
+        filterLabel: 'Achievements'
     }
 };

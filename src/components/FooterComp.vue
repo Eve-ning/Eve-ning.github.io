@@ -6,14 +6,14 @@
       <div class="footer-links">
       <a
           v-for="link in links"
-          :key="link.href"
-          :href="link.href"
-          :aria-label="link.name"
+          :key="link.url"
+          :href="link.url"
+          :aria-label="link.label"
           class="footer-link"
           rel="noopener noreferrer"
           target="_blank"
       >
-        <i :class="link.logo" aria-hidden="true" class="bi"></i>
+        <i :class="link.icon" aria-hidden="true" class="bi"></i>
       </a>
       </div>
     </div>
@@ -22,21 +22,11 @@
 
 <script lang="ts" setup>
 import {useTheme} from "@/composables/useTheme";
-
-type FooterLink = {
-  href: string;
-  logo: string;
-  name: string;
-};
+import {PROFILES} from "@/data/profiles";
 
 const {isDark} = useTheme();
 
-const links: FooterLink[] = [
-  {href: "https://www.linkedin.com/in/jcrq/", logo: "bi-linkedin", name: "LinkedIn"},
-  {href: "https://twitter.com/dev_evening", logo: "bi-twitter", name: "Twitter"},
-  {href: "https://github.com/Eve-ning/", logo: "bi-github", name: "GitHub"},
-  {href: "https://www.pixiv.net/en/users/9885588", logo: "bi-brush", name: "pixiv"},
-];
+const links = [PROFILES.linkedin, PROFILES.twitter, PROFILES.github, PROFILES.pixiv];
 </script>
 
 <style scoped>
