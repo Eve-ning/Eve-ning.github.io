@@ -36,16 +36,12 @@
                 :key="post.id"
                 :post="post"
             />
-            <button
-                v-if="filteredPosts.length > 4"
-                :aria-expanded="postsExpanded"
-                class="collection-toggle"
-                type="button"
-                @click="postsExpanded = !postsExpanded"
-            >
-              {{ postsExpanded ? "Show fewer articles" : `Show all ${filteredPosts.length} articles` }}
-              <i :class="postsExpanded ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true" class="bi"></i>
-            </button>
+            <CollectionToggle
+                v-if="filteredPosts.length > INITIAL_POST_LIMIT"
+                v-model="postsExpanded"
+                expanded-label="Show fewer articles"
+                :collapsed-label="`Show all ${filteredPosts.length} articles`"
+            />
           </div>
           <div v-else class="no-results">
             <p>No articles match those filters.</p>
@@ -61,6 +57,7 @@
 
 <script lang="ts" setup>
 import {computed, onMounted, ref, watch} from "vue";
+import CollectionToggle from "@/components/CollectionToggle.vue";
 import FilterSidebar from "@/components/FilterSidebar.vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/features/blog/BlogPostCard.vue";
@@ -69,6 +66,7 @@ import type {BlogPost} from "@/features/blog/blog.types";
 import {EventCategory} from "@/types/event";
 import type {TagFilterOption} from "@/types/filter";
 
+const INITIAL_POST_LIMIT = 4;
 const posts = ref<BlogPost[]>([]);
 const loading = ref(true);
 const loadError = ref("");
@@ -121,7 +119,7 @@ const filteredPosts = computed(() => {
 });
 
 const visiblePosts = computed(() =>
-    postsExpanded.value ? filteredPosts.value : filteredPosts.value.slice(0, 4));
+    postsExpanded.value ? filteredPosts.value : filteredPosts.value.slice(0, INITIAL_POST_LIMIT));
 
 const resultCountLabel = computed(() => {
   if (filteredPosts.value.length > visiblePosts.value.length) {

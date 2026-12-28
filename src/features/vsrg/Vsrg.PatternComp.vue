@@ -20,16 +20,12 @@
           </article>
         </div>
         <p v-else class="pattern-empty">No patterns match those tags.</p>
-        <button
-            v-if="filteredPatterns.length > 9"
-            :aria-expanded="expanded"
-            class="collection-toggle"
-            type="button"
-            @click="expanded = !expanded"
-        >
-          {{ expanded ? "Show fewer patterns" : `Show all ${filteredPatterns.length} patterns` }}
-          <i :class="expanded ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true" class="bi"></i>
-        </button>
+        <CollectionToggle
+            v-if="filteredPatterns.length > INITIAL_PATTERN_LIMIT"
+            v-model="expanded"
+            expanded-label="Show fewer patterns"
+            :collapsed-label="`Show all ${filteredPatterns.length} patterns`"
+        />
       </section>
     </div>
   </div>
@@ -37,12 +33,14 @@
 
 <script lang="ts" setup>
 import {computed, ref, watch} from "vue";
+import CollectionToggle from "@/components/CollectionToggle.vue";
 import FilterSidebar from "@/components/FilterSidebar.vue";
 import type {TagFilterOption} from "@/types/filter";
 import VsrgPatternCanvasComp from "./Vsrg.PatternCanvasComp.vue";
 import {PATTERN_CONTENT, PATTERN_META} from "./vsrg.pattern";
 
 const patterns = PATTERN_CONTENT;
+const INITIAL_PATTERN_LIMIT = 9;
 const selectedTag = ref("all");
 const expanded = ref(false);
 
@@ -64,7 +62,7 @@ const filteredPatterns = computed(() => {
 });
 
 const visiblePatterns = computed(() =>
-    expanded.value ? filteredPatterns.value : filteredPatterns.value.slice(0, 9));
+    expanded.value ? filteredPatterns.value : filteredPatterns.value.slice(0, INITIAL_PATTERN_LIMIT));
 
 watch(selectedTag, () => {
   expanded.value = false;

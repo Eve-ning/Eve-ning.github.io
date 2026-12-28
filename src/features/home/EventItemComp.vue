@@ -34,21 +34,19 @@
         </div>
       </div>
     </div>
-    <button
+    <CollectionToggle
         v-if="initialLimit && items.length > initialLimit"
-        :aria-expanded="expanded"
-        class="collection-toggle show-more-button"
-        type="button"
-        @click="expanded = !expanded"
-    >
-      {{ expanded ? "Show less" : `Show all ${items.length}` }}
-      <i :class="expanded ? 'bi-chevron-up' : 'bi-chevron-down'" class="bi" aria-hidden="true"></i>
-    </button>
+        v-model="expanded"
+        class="show-more-button"
+        expanded-label="Show less"
+        :collapsed-label="`Show all ${items.length}`"
+    />
   </div>
 </template>
 
 <script lang="ts" setup>
 import {computed, ref} from "vue";
+import CollectionToggle from "@/components/CollectionToggle.vue";
 import {CATEGORY_CONFIGS, type EventItem} from "@/types/event";
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {

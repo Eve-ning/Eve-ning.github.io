@@ -28,16 +28,12 @@
         </div>
       </button>
     </div>
-    <button
-        v-if="images.length > 9"
-        :aria-expanded="expanded"
-        class="collection-toggle"
-        type="button"
-        @click="expanded = !expanded"
-    >
-      {{ expanded ? "Show fewer images" : `Show all ${images.length} images` }}
-      <i :class="expanded ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true" class="bi"></i>
-    </button>
+    <CollectionToggle
+        v-if="images.length > INITIAL_IMAGE_LIMIT"
+        v-model="expanded"
+        expanded-label="Show fewer images"
+        :collapsed-label="`Show all ${images.length} images`"
+    />
 
     <GalleryLightbox
         v-if="selectedImage"
@@ -49,6 +45,7 @@
 
 <script lang="ts" setup>
 import {computed, ref} from "vue";
+import CollectionToggle from "@/components/CollectionToggle.vue";
 import GalleryLightbox from "@/components/GalleryLightbox.vue";
 import type {HeroImage} from "@/types/heroImage";
 
