@@ -1,12 +1,10 @@
 import MarkdownIt from "markdown-it";
-import * as yaml from "js-yaml";
 import type {EventItem} from "@/types/event";
 import {EventCategory} from "@/types/event";
+import {parseFrontmatter} from "@/content/frontmatter.mjs";
 import {validateProjectMetadata} from "@/content/projectMetadata.mjs";
 
 type RawFile = Record<string, string>;
-type Metadata = Record<string, unknown>;
-
 const markdown = new MarkdownIt({html: false, linkify: true, typographer: true});
 
 const achievements = import.meta.glob<string>("../../content/home-feed/achievements/*.md", {
@@ -30,18 +28,15 @@ const otherProjects = import.meta.glob<string>("../../content/home-feed/projects
     query: "?raw",
 });
 
-const isMetadata = (value: unknown): value is Metadata =>
-    typeof value === "object" && value !== null && !Array.isArray(value);
-
 const isEventCategory = (value: unknown): value is EventCategory =>
     Object.values(EventCategory).some(category => category === value);
 
 const parseEvent = (filename: string, source: string): EventItem => {
-    const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-    if (!match) throw new Error(`${filename}: missing YAML frontmatter.`);
-
-    const metadata: unknown = yaml.load(match[1]);
-    if (!isMetadata(metadata)) throw new Error(`${filename}: frontmatter must be a YAML object.`);
+    const parsed = parseFrontmatter(source);
+    if (parsed.status === "missing") throw new Error(`${filename}: missing YAML frontmatter.`);
+    if (parsed.status === "invalid") throw new Error(`${filename}: invalid YAML frontmatter: ${String(parsed.error)}`);
+    if (parsed.status === "not-object") throw new Error(`${filename}: frontmatter must be a YAML object.`);
+    const {metadata} = parsed;
 
     if (typeof metadata.id !== "string" || typeof metadata.title !== "string") {
         throw new Error(`${filename}: frontmatter must include a string id and title.`);
@@ -72,7 +67,7 @@ const parseEvent = (filename: string, source: string): EventItem => {
 
     const link = optionalString("link");
     const linkText = optionalString("linkText");
-    const body = source.slice(match[0].length).trim();
+    const body = parsed.content.trim();
     return {
         id: metadata.id,
         title: metadata.title,

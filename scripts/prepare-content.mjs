@@ -1,8 +1,9 @@
 import {readdir, readFile, stat, unlink, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import * as yaml from "js-yaml";
 import {getBlogDate} from "../src/content/blogDate.mjs";
+import {getBlogMetadata} from "../src/content/blogMetadata.mjs";
+import {parseFrontmatter} from "../src/content/frontmatter.mjs";
 import {validateProjectMetadata} from "../src/content/projectMetadata.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -42,25 +43,20 @@ const readBlogPosts = async () => {
     for (const filename of filenames) {
         const id = filename.slice(0, -3);
         const markdown = await readFile(path.join(blogDirectory, filename), "utf8");
-        const match = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-
-        if (!match) {
+        const parsed = parseFrontmatter(markdown);
+        if (parsed.status === "missing") {
             errors.push(`${filename}: missing YAML frontmatter.`);
             continue;
         }
-
-        let metadata;
-        try {
-            metadata = yaml.load(match[1]);
-        } catch (error) {
-            errors.push(`${filename}: invalid YAML frontmatter (${error.message}).`);
+        if (parsed.status === "invalid") {
+            errors.push(`${filename}: invalid YAML frontmatter (${parsed.error.message}).`);
             continue;
         }
-
-        if (!isRecord(metadata)) {
+        if (parsed.status === "not-object") {
             errors.push(`${filename}: frontmatter must be a YAML object.`);
             continue;
         }
+        const {metadata} = parsed;
 
         const title = typeof metadata.title === "string" ? metadata.title.trim() : "";
         if (!title) errors.push(`${filename}: add a non-empty "title".`);
@@ -87,14 +83,15 @@ const readBlogPosts = async () => {
             errors.push(`${filename}: "link" must be a string.`);
         }
 
+        const post = getBlogMetadata(id, metadata);
         posts.push({
-            id,
-            title,
-            date: date ?? "1970-01-01",
-            excerpt: metadata.excerpt ?? "",
-            tags,
-            ...(metadata.type ? {type: metadata.type} : {}),
-            ...(metadata.link ? {link: metadata.link} : {}),
+            id: post.id,
+            title: post.title,
+            date: post.date,
+            excerpt: post.excerpt,
+            tags: post.tags,
+            ...(post.type ? {type: post.type} : {}),
+            ...(post.link ? {link: post.link} : {}),
         });
     }
 
@@ -200,24 +197,20 @@ const validateHomeFeed = async () => {
         }
 
         const markdown = await readFile(filename, "utf8");
-        const match = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-        if (!match) {
+        const parsed = parseFrontmatter(markdown);
+        if (parsed.status === "missing") {
             errors.push(`${relativeLabel}: missing YAML frontmatter.`);
             continue;
         }
-
-        let metadata;
-        try {
-            metadata = yaml.load(match[1]);
-        } catch (error) {
-            errors.push(`${relativeLabel}: invalid YAML frontmatter (${error.message}).`);
+        if (parsed.status === "invalid") {
+            errors.push(`${relativeLabel}: invalid YAML frontmatter (${parsed.error.message}).`);
             continue;
         }
-
-        if (!isRecord(metadata)) {
+        if (parsed.status === "not-object") {
             errors.push(`${relativeLabel}: frontmatter must be a YAML object.`);
             continue;
         }
+        const {metadata} = parsed;
 
         const id = typeof metadata.id === "string" ? metadata.id.trim() : "";
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {

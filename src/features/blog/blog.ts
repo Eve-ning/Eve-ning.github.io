@@ -1,7 +1,7 @@
-import * as yaml from "js-yaml";
 import type {BlogPost} from "./blog.types";
 import {EventCategory} from "@/types/event";
-import {getBlogDate} from "@/content/blogDate.mjs";
+import {parseFrontmatter} from "@/content/frontmatter.mjs";
+import {getBlogMetadata} from "@/content/blogMetadata.mjs";
 
 type Frontmatter = Record<string, unknown>;
 
@@ -16,50 +16,27 @@ let pendingPostList: Promise<BlogPost[]> | null = null;
 
 const getPostUrl = (id: string): string => `${import.meta.env.BASE_URL}blog/${id}.md`;
 
-const isRecord = (value: unknown): value is Frontmatter =>
-    typeof value === "object" && value !== null && !Array.isArray(value);
-
 const parseMarkdown = (markdown: string): ParsedMarkdown => {
-    const match = markdown.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
-    if (!match) return {metadata: {}, content: markdown};
-
-    try {
-        const parsed = yaml.load(match[1]);
-        return {
-            metadata: isRecord(parsed) ? parsed : {},
-            content: match[2],
-        };
-    } catch (error) {
-        console.error("[Blog] Failed to parse YAML frontmatter:", error);
-        return {metadata: {}, content: match[2]};
-    }
+    const parsed = parseFrontmatter(markdown);
+    if (parsed.status === "invalid") console.error("[Blog] Failed to parse YAML frontmatter:", parsed.error);
+    return {metadata: parsed.status === "ok" ? parsed.metadata : {}, content: parsed.content};
 };
-
-const getString = (value: unknown): string | undefined =>
-    typeof value === "string" ? value : undefined;
 
 const getCategory = (value: unknown): EventCategory | undefined =>
     Object.values(EventCategory).find(category => category === value);
 
 const createBlogPost = (id: string, markdown: string, includeContent: boolean): BlogPost | null => {
     const {metadata, content} = parseMarkdown(markdown);
-    const title = getString(metadata.title);
+    const post = getBlogMetadata(id, metadata);
 
-    if (!title) {
+    if (!post.title) {
         console.warn(`[Blog] Skipping "${id}" - missing title`);
         return null;
     }
 
     return {
-        id,
-        title,
-        date: getBlogDate(id, metadata) ?? "1970-01-01",
-        excerpt: getString(metadata.excerpt) ?? "",
-        tags: Array.isArray(metadata.tags)
-            ? metadata.tags.filter((tag): tag is string => typeof tag === "string")
-            : [],
-        type: getCategory(metadata.type),
-        link: getString(metadata.link),
+        ...post,
+        type: getCategory(post.type),
         content: includeContent ? content : "",
     };
 };
