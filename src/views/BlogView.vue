@@ -18,22 +18,7 @@
         <p>No blog posts yet. Check back soon!</p>
       </div>
       <div v-else class="blog-browser editorial-columns">
-        <aside aria-label="Blog categories" class="category-sidebar">
-          <p class="category-title">Categories</p>
-          <nav class="category-links">
-            <button
-                v-for="option in filterOptions"
-                :key="option.key"
-                :aria-pressed="selectedType === option.key"
-                class="category-link"
-                type="button"
-                @click="selectedType = option.key"
-            >
-              <span>{{ option.label }}</span>
-              <span class="category-count">{{ option.count }}</span>
-            </button>
-          </nav>
-        </aside>
+        <FilterSidebar v-model="selectedType" label="Blog categories" title="Categories" :options="filterOptions"/>
         <section aria-label="Blog articles" class="blog-results">
           <div class="blog-controls">
             <label class="blog-search">
@@ -76,6 +61,7 @@
 
 <script lang="ts" setup>
 import {computed, onMounted, ref, watch} from "vue";
+import FilterSidebar from "@/components/FilterSidebar.vue";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import BlogPostCard from "@/features/blog/BlogPostCard.vue";
 import {getBlogPosts} from "@/features/blog/blog";
@@ -185,67 +171,6 @@ onMounted(async () => {
 
 .blog-browser {
   min-width: 0;
-}
-
-.category-sidebar {
-  grid-column: 1;
-  grid-row: 1;
-  position: sticky;
-  top: 1.5rem;
-  padding: .2rem 0;
-}
-
-.category-title {
-  margin-bottom: .75rem;
-  color: var(--color-primary);
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.category-links {
-  display: grid;
-  gap: .35rem;
-}
-
-.category-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: .55rem .65rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-surface);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  font-size: .8rem;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
-}
-
-.category-link:hover,
-.category-link[aria-pressed="true"] {
-  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--border-color));
-  background: var(--bg-secondary);
-  color: var(--color-primary);
-}
-
-.category-link:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.category-count {
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  opacity: 0.72;
-}
-
-:global(html:not(.dark)) .category-count {
-  opacity: 1;
 }
 
 .blog-results {
@@ -359,23 +284,6 @@ onMounted(async () => {
 
 @media (max-width: 800px) {
   .blog-browser { display: block; }
-
-  .category-sidebar {
-    position: static;
-    margin-bottom: 1.5rem;
-    padding: 0 0 1rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .category-links {
-    display: flex;
-    overflow-x: auto;
-    gap: 0.35rem;
-  }
-
-  .category-link {
-    flex: 0 0 auto;
-  }
 
   .blog-controls {
     align-items: center;

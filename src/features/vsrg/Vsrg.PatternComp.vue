@@ -1,31 +1,14 @@
 <template>
   <div class="pattern-container editorial-container editorial-container--page">
     <div class="pattern-browser editorial-columns">
-      <aside id="pattern-tags" aria-label="Pattern categories" class="pattern-sidebar">
-        <p class="pattern-sidebar-title">Tags</p>
-        <nav class="pattern-category-links" aria-label="Filter patterns by tag">
-          <button
-              :aria-pressed="selectedTag === 'all'"
-              class="pattern-category-link"
-              type="button"
-              @click="selectedTag = 'all'"
-          >
-            <span>All patterns</span>
-            <span class="pattern-category-count">{{ patterns.length }}</span>
-          </button>
-          <button
-              v-for="option in filterOptions"
-              :key="option.key"
-              :aria-pressed="selectedTag === option.key"
-              class="pattern-category-link"
-              type="button"
-              @click="selectedTag = option.key"
-          >
-            <span>{{ option.label }}</span>
-            <span class="pattern-category-count">{{ option.count }}</span>
-          </button>
-        </nav>
-      </aside>
+      <FilterSidebar
+          id="pattern-tags"
+          v-model="selectedTag"
+          label="Pattern categories"
+          nav-label="Filter patterns by tag"
+          title="Tags"
+          :options="filterOptions"
+      />
       <section id="patterns" aria-label="VSRG patterns" class="pattern-results">
         <div v-if="filteredPatterns.length" class="pattern-grid">
           <article v-for="entry in visiblePatterns" :key="entry.index" class="pattern-card">
@@ -54,6 +37,7 @@
 
 <script lang="ts" setup>
 import {computed, ref, watch} from "vue";
+import FilterSidebar from "@/components/FilterSidebar.vue";
 import type {TagFilterOption} from "@/types/filter";
 import VsrgPatternCanvasComp from "./Vsrg.PatternCanvasComp.vue";
 import {PATTERN_CONTENT, PATTERN_META} from "./vsrg.pattern";
@@ -67,9 +51,10 @@ const filterOptions = computed<TagFilterOption[]>(() => {
   patterns.forEach(pattern => {
     new Set(pattern.tags).forEach(tag => counts.set(tag, (counts.get(tag) ?? 0) + 1));
   });
-  return Array.from(counts.entries())
+  const options = Array.from(counts.entries())
       .map(([key, count]) => ({key, label: PATTERN_META[key]?.title ?? key, count}))
       .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  return [{key: "all", label: "All patterns", count: patterns.length}, ...options];
 });
 
 const filteredPatterns = computed(() => {
@@ -93,67 +78,6 @@ watch(selectedTag, () => {
 
 .pattern-browser {
   min-width: 0;
-}
-
-.pattern-sidebar {
-  grid-column: 1;
-  grid-row: 1;
-  position: sticky;
-  top: 1.5rem;
-  padding: .2rem 0;
-}
-
-.pattern-sidebar-title {
-  margin-bottom: .75rem;
-  color: var(--color-primary);
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.pattern-category-links {
-  display: grid;
-  gap: .35rem;
-}
-
-.pattern-category-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: .55rem .65rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-surface);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  font-size: .8rem;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
-}
-
-.pattern-category-link:hover,
-.pattern-category-link[aria-pressed="true"] {
-  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--border-color));
-  background: var(--bg-secondary);
-  color: var(--color-primary);
-}
-
-.pattern-category-link:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.pattern-category-count {
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  opacity: 0.72;
-}
-
-:global(html:not(.dark)) .pattern-category-count {
-  opacity: 1;
 }
 
 .pattern-results {
@@ -198,21 +122,5 @@ watch(selectedTag, () => {
 @media (max-width: 800px) {
   .pattern-browser { display: block; }
 
-  .pattern-sidebar {
-    position: static;
-    margin-bottom: 1.5rem;
-    padding: 0 0 1rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .pattern-category-links {
-    display: flex;
-    overflow-x: auto;
-    gap: 0.35rem;
-  }
-
-  .pattern-category-link {
-    flex: 0 0 auto;
-  }
 }
 </style>
