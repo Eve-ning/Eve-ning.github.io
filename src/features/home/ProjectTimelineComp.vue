@@ -207,6 +207,16 @@ const timelineStories = computed(() => FEATURED_STORIES.map(story => {
   margin-top: 0.5rem;
 }
 
+.story-summary :deep(a) {
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+}
+
+.story-summary :deep(a:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 .story-languages {
   display: flex;
   flex-wrap: wrap;

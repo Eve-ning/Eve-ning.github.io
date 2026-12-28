@@ -39,4 +39,4 @@ technologyGroups:
       - Jira
 ---
 
-Led engineering for a multidisciplinary forest-research team, building an end-to-end machine-learning and computer-vision solution for multispectral imagery on Google Cloud. Developed binned, Cython-optimized GLCM feature extraction to reduce computational and memory overhead, with a reported substantial speedup over a scikit-image baseline, and built the FRDC-UI research application for ecologists to inspect and classify forest data. Also deployed CVAT on the university network and configured VPN-subnet access for asynchronous annotation.
+Led engineering for a forest-research team, building a cloud-based machine-learning workflow and tools for ecological analysis. [Explore the FRModel project](/projects/frmodel).

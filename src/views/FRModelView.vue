@@ -105,7 +105,9 @@
           <span>
             <a href="https://labelstud.io/" rel="noopener noreferrer" target="_blank">Label Studio</a>
             replaced <a href="https://www.cvat.ai/" rel="noopener noreferrer" target="_blank">CVAT</a>
-            after high-resolution images slowed annotation. Training ran on
+            after high-resolution images slowed annotation. CVAT had been deployed on the university network with
+            VPN-subnet access for asynchronous annotation. The FRDC-UI research application let ecologists inspect
+            and classify forest data. Training ran on
             <a href="https://cloud.google.com/compute" rel="noopener noreferrer" target="_blank">Google Compute
               Engine</a>
             for flexibility.
@@ -150,6 +152,8 @@
         :divided="true" class="wide-section">
         <p class="section-intro">
           FRModel aligns multispectral rasters and LiDAR, then derives texture and height features for spatial analysis.
+          Its binned, Cython-optimized GLCM feature extraction reduced computational and memory overhead, with a
+          reported substantial speedup over a scikit-image baseline.
         </p>
         <p class="section-intro">
           The separate <a href="https://github.com/Eve-ning/glcm-cupy" rel="noopener noreferrer" target="_blank">GLCM
