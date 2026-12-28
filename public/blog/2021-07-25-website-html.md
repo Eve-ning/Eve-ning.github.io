@@ -44,10 +44,8 @@ If you took a look at the pre-rendered HTML, you see `<div>` blocks like this
 ```
 
 The JavaScript included at the bottom then draws a new `<canvas>` element for
-each `<div class="pattern-data">` found. The end result is pretty good:
-
-![image](/assets/images/posts/2021-07-25-website-html/img.png)
+each `<div class="pattern-data">` found.
 
 If there were multiple patterns, it will slot them into a
 [Bootstrap Carousel](https://getbootstrap.com/docs/4.0/components/carousel/),
-so it automatically scrolls through the image every few seconds!
+so it automatically scrolls through the rendered patterns every few seconds!

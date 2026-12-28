@@ -16,8 +16,6 @@ excerpt: "Svelte? I had to choose the most niche language for the fun of it."
 
 # The 5th Website
 
-![image](/assets/images/posts/2023-12-03-website-svelte/img2.png)
-
 ## Svelte
 
 I was scouring through Reddit's [r/webdev](https://www.reddit.com/r/webdev/),
@@ -116,9 +114,3 @@ in a state of disrepair.
 
 After time, again, it became more of a chore to fix. I eventually stopped trying
 and here we are, with this simple website, built with Jekyll.
-
-## Gallery
-
-But hey at least I got to show off my cat
-
-![image](/assets/images/posts/2023-12-03-website-svelte/img.png)
