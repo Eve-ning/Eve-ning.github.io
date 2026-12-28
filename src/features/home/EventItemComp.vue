@@ -21,11 +21,19 @@
 
           <div v-if="item.descriptionHtml" class="card-description" v-html="item.descriptionHtml"></div>
 
+          <router-link
+              v-if="item.link && !item.link.startsWith('http')"
+              :to="item.link"
+              class="card-link"
+          >
+            {{ item.linkText || "Learn more" }}
+            <i class="bi bi-arrow-right"></i>
+          </router-link>
           <a
-              v-if="item.link"
+              v-else-if="item.link"
               :href="item.link"
-              :rel="item.link.startsWith('http') ? 'noopener noreferrer' : undefined"
-              :target="item.link.startsWith('http') ? '_blank' : undefined"
+              rel="noopener noreferrer"
+              target="_blank"
               class="card-link"
           >
             {{ item.linkText || "Learn more" }}

@@ -40,14 +40,18 @@
           </div>
           <div v-if="story.projects.length > 1" class="story-links">
             <template v-for="project in story.projects.slice(1)" :key="project.id">
+              <router-link
+                  v-if="project.link && !project.link.startsWith('http')"
+                  :to="project.link"
+              >{{ project.title }}</router-link>
               <a
-                  v-if="project.link"
+                  v-else-if="project.link"
                   :href="project.link"
-                  :rel="project.link.startsWith('http') ? 'noopener noreferrer' : undefined"
-                  :target="project.link.startsWith('http') ? '_blank' : undefined"
+                  rel="noopener noreferrer"
+                  target="_blank"
               >
                 {{ project.title }}
-                <i v-if="project.link.startsWith('http')" class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
               </a>
               <span v-else>{{ project.title }}</span>
             </template>
