@@ -39,4 +39,4 @@ technologyGroups:
       - Jira
 ---
 
-Led engineering for a forest-research team, building a cloud-based machine-learning workflow and tools for ecological analysis. [Explore the FRModel project](/projects/frmodel).
+Led engineering for a forest-research team, building a cloud-based machine-learning workflow and tools for ecological analysis.

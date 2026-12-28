@@ -5,18 +5,21 @@
         <article class="timeline-story">
           <div class="story-copy">
             <h3>
-              <a
-                  v-if="story.projects[0].link"
-                  :href="story.projects[0].link"
-                  :rel="story.projects[0].link.startsWith('http') ? 'noopener noreferrer' : undefined"
-                  :target="story.projects[0].link.startsWith('http') ? '_blank' : undefined"
+              <router-link
+                  v-if="story.projects[0].link && !story.projects[0].link.startsWith('http')"
+                  :to="story.projects[0].link"
               >
                 {{ story.title }}
-                <i
-                    v-if="story.projects[0].link.startsWith('http')"
-                    class="bi bi-arrow-up-right"
-                    aria-hidden="true"
-                ></i>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </router-link>
+              <a
+                  v-else-if="story.projects[0].link"
+                  :href="story.projects[0].link"
+                  rel="noopener noreferrer"
+                  target="_blank"
+              >
+                {{ story.title }}
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
               </a>
               <span v-else>{{ story.title }}</span>
             </h3>
@@ -92,7 +95,6 @@ const timelineStories = computed(() => FEATURED_STORIES.map(story => {
   if (disciplines.length === 0) throw new Error(`Missing engineering disciplines for featured story "${story.title}".`);
   if (languages.length === 0) throw new Error(`Missing language metadata for featured story "${story.title}".`);
   if (technologyGroups.length === 0) throw new Error(`Missing technology metadata for featured story "${story.title}".`);
-
   return {...story, projects, disciplines, languages, technologyGroups};
 }));
 </script>
@@ -205,16 +207,6 @@ const timelineStories = computed(() => FEATURED_STORIES.map(story => {
 
 .story-summary :deep(p + p) {
   margin-top: 0.5rem;
-}
-
-.story-summary :deep(a) {
-  color: var(--color-primary);
-  text-underline-offset: 0.2em;
-}
-
-.story-summary :deep(a:focus-visible) {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
 }
 
 .story-languages {
