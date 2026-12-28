@@ -43,17 +43,7 @@
         <div class="post-main">
           <details v-if="headings.length" class="toc-mobile">
             <summary>On this page <span>({{ headings.length }} sections)</span></summary>
-            <nav aria-label="Table of contents" class="toc-links">
-              <a
-                  v-for="heading in headings"
-                  :key="heading.id"
-                  :href="`#${heading.id}`"
-                  :style="{ '--heading-level': heading.level }"
-                  class="toc-link"
-              >
-                {{ heading.text }}
-              </a>
-            </nav>
+            <TableOfContents :headings="headings"/>
           </details>
           <article class="post-container">
             <div class="markdown-content" v-html="renderedDocument.html"></div>
@@ -61,17 +51,7 @@
         </div>
         <aside v-if="headings.length" class="toc-sidebar">
           <p class="toc-title">On this page</p>
-          <nav aria-label="Table of contents" class="toc-links">
-            <a
-                v-for="heading in headings"
-                :key="heading.id"
-                :href="`#${heading.id}`"
-                :style="{ '--heading-level': heading.level }"
-                class="toc-link"
-            >
-              {{ heading.text }}
-            </a>
-          </nav>
+          <TableOfContents :headings="headings"/>
         </aside>
       </div>
     </div>
@@ -83,6 +63,7 @@ import {computed, onMounted, ref, watch} from "vue";
 import {useRoute} from "vue-router";
 import HeroTextComp from "@/components/HeroTextComp.vue";
 import {getBlogPost} from "@/features/blog/blog";
+import TableOfContents from "@/features/blog/TableOfContents.vue";
 import type {BlogPost} from "@/features/blog/blog.types";
 import {renderMarkdownWithHeadings} from "@/features/blog/markdown";
 import "katex/dist/katex.min.css";
@@ -192,35 +173,6 @@ watch(
   font-weight: 500;
   letter-spacing: .14em;
   text-transform: uppercase;
-}
-
-.toc-links {
-  display: grid;
-  gap: .2rem;
-}
-
-.toc-link {
-  display: block;
-  overflow: hidden;
-  padding: .3rem .5rem .3rem calc((var(--heading-level) - 1) * .5rem);
-  border-radius: var(--radius-control);
-  color: var(--text-secondary);
-  font-size: var(--type-caption);
-  line-height: 1.4;
-  text-decoration: none;
-  text-overflow: ellipsis;
-  transition: background-color .2s ease, color .2s ease;
-}
-
-.toc-link:hover,
-.toc-link:focus-visible {
-  background: var(--bg-secondary);
-  color: var(--color-primary);
-}
-
-.toc-link:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
 }
 
 .toc-mobile {
