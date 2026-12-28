@@ -1,6 +1,6 @@
 ---
 title: "numpy_as_strided_guide: A LaTeX tutorial on how NumPy as_strided operates."
-tags: [ Python, NumPy, Array Programming, Tutorial ]
+tags: [ Python, NumPy, Tutorial ]
 link: https://github.com/Eve-ning/numpy_as_strided_guide
 type: programming
 excerpt: "A LaTeX tutorial on how NumPy as_strided operates."

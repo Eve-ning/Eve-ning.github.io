@@ -5,10 +5,7 @@
     "date": "2025-12-21",
     "excerpt": "Extending Balormage's & Ghazzy's PSRS build guide for T17/Uber end-game content",
     "tags": [
-      "Path of Exile",
-      "Build Guide",
-      "Summon Raging Spirit",
-      "Minion Build"
+      "Path of Exile 1"
     ],
     "type": "game"
   },
@@ -19,8 +16,7 @@
     "excerpt": "SDKs should be no more than the sum of the Domain Knowledge and of the chosen Programming Language",
     "tags": [
       "Python",
-      "SDK Design",
-      "API Design"
+      "SDK"
     ],
     "type": "project"
   },
@@ -31,9 +27,7 @@
     "excerpt": "Hit Sounds, Keyboard Sounds are useful sources of feedback in Rhythm Games, though how do you sync them to songs to maximize accuracy with less effort? Furthermore, is just Music Offset sufficient for a Rhythm Game? We introduce the concept of an independent KB Latency Offset.",
     "tags": [
       "Rhythm Games",
-      "osu!mania",
-      "Audio Synchronization",
-      "Input Latency"
+      "osu!mania"
     ],
     "type": "game"
   },
@@ -44,9 +38,8 @@
     "excerpt": "How we created opal v2, improved explainability through Positive Weight constraints and measured reliability through PageRank",
     "tags": [
       "osu!mania",
-      "Player Rating",
       "Machine Learning",
-      "Explainable AI",
+      "Difficulty Estimation",
       "PyTorch"
     ],
     "type": "project",
@@ -72,7 +65,6 @@
     "excerpt": "Auto exporting osu!mania datasets to GitHub Actions using osu-data",
     "tags": [
       "osu!mania",
-      "Dataset",
       "Data Engineering",
       "Docker",
       "GitHub Actions"
@@ -86,9 +78,7 @@
     "excerpt": "We'll illustrate how we sculpted this piece",
     "tags": [
       "osu!mania",
-      "VSRG",
-      "Beatmap Design",
-      "Difficulty Design"
+      "VSRG"
     ],
     "type": "game",
     "link": "https://osu.ppy.sh/beatmapsets/2210134"
@@ -100,9 +90,7 @@
     "excerpt": "My quick 2-cents on difficulty curation for tournament map pooling",
     "tags": [
       "VSRG",
-      "Tournament Mapping",
-      "Difficulty Estimation",
-      "Map Pooling"
+      "Difficulty Estimation"
     ],
     "type": "game"
   },
@@ -139,7 +127,6 @@
     "excerpt": "Load osu! database data into Docker through pip",
     "tags": [
       "osu!mania",
-      "Dataset",
       "Data Engineering",
       "Python"
     ],
@@ -167,7 +154,6 @@
     "excerpt": "GLCM features implemented on CUDA using CuPy for Python.",
     "tags": [
       "Computer Vision",
-      "Image Processing",
       "CUDA",
       "Python"
     ],
@@ -181,7 +167,7 @@
     "excerpt": "Opal is an osu!mania player accuracy-prediction model.",
     "tags": [
       "osu!mania",
-      "Accuracy Prediction",
+      "Difficulty Estimation",
       "Machine Learning",
       "PyTorch"
     ],
@@ -196,8 +182,7 @@
     "tags": [
       "osu!mania",
       "VSRG",
-      "Difficulty Estimation",
-      "Game Design"
+      "Difficulty Estimation"
     ],
     "type": "game"
   },
@@ -222,7 +207,6 @@
     "excerpt": "JIO is an app for both for social and productivity purposes. JIO allow users to meet up virtually with their friends, in a game-like setting.",
     "tags": [
       "Game Development",
-      "Social Applications",
       "Unity",
       "C#"
     ],
@@ -236,7 +220,6 @@
     "excerpt": "A small Unity Game made in 24 Hours, test how fast can you press arrow keys correctly!",
     "tags": [
       "Game Development",
-      "Game Jam",
       "Unity",
       "C#"
     ],
@@ -306,7 +289,6 @@
     "tags": [
       "Python",
       "NumPy",
-      "Array Programming",
       "Tutorial"
     ],
     "type": "programming",
@@ -320,7 +302,6 @@
     "tags": [
       "osu!mania",
       "VSRG",
-      "Beatmap Generation",
       "Python"
     ],
     "type": "game",
@@ -334,7 +315,6 @@
     "tags": [
       "osu!mania",
       "Mapping Tools",
-      "Slider Velocity",
       "C++"
     ],
     "type": "game",
@@ -375,9 +355,7 @@
     "excerpt": "A beginner-friendly visual-oriented LaTeX tutorial on how SVs in osu! work.",
     "tags": [
       "osu!mania",
-      "Slider Velocity",
-      "Tutorial",
-      "LaTeX"
+      "Tutorial"
     ],
     "type": "game",
     "link": "https://github.com/Eve-ning/SV-Crash-Course-LaTeX"

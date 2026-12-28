@@ -1,6 +1,6 @@
 ---
 title: Estimate Difficulty of VSRG Difficulty Estimate
-tags: [ osu!mania, VSRG, Difficulty Estimation, Game Design ]
+tags: [ osu!mania, VSRG, Difficulty Estimation ]
 type: game
 excerpt: "After years studying difficulty estimation for VSRG, I lay out common problems with it, and why it really isn't that trivial"
 ---
