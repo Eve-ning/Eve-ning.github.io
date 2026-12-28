@@ -25,7 +25,7 @@ import {onBeforeUnmount, onMounted, ref} from "vue";
 import type {HeroImage} from "@/types/heroImage";
 
 defineProps<{
-  image: HeroImage & { src: string };
+  image: HeroImage;
 }>();
 
 const emit = defineEmits<{

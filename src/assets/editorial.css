@@ -21,14 +21,6 @@
   min-width: 0;
 }
 
-.editorial-ornament {
-  display: block;
-  width: min(120px, 70%);
-  margin-top: 2rem;
-  color: var(--color-accent);
-  opacity: 0.75;
-}
-
 @media (max-width: 800px) {
   .editorial-columns {
     grid-template-columns: minmax(0, 1fr);

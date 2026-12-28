@@ -2,8 +2,8 @@
   <div>
     <div class="gallery-grid">
       <button
-          v-for="(image, index) in visibleImages"
-          :key="keyPrefix + index"
+          v-for="image in visibleImages"
+          :key="image.src"
           :aria-label="`View ${image.description}`"
           class="gallery-item"
           type="button"
@@ -52,22 +52,15 @@ import {computed, ref} from "vue";
 import GalleryLightbox from "@/components/GalleryLightbox.vue";
 import type {HeroImage} from "@/types/heroImage";
 
-interface Props {
-  images: (HeroImage & { src: string })[];
-  keyPrefix?: string;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  keyPrefix: "gallery-",
-});
+const props = defineProps<{images: HeroImage[]}>();
 
 const INITIAL_IMAGE_LIMIT = 9;
 const expanded = ref(false);
 const visibleImages = computed(() =>
     expanded.value ? props.images : props.images.slice(0, INITIAL_IMAGE_LIMIT));
-const selectedImage = ref<(HeroImage & { src: string }) | null>(null);
+const selectedImage = ref<HeroImage | null>(null);
 
-const openModal = (image: HeroImage & { src: string }) => {
+const openModal = (image: HeroImage) => {
   selectedImage.value = image;
 };
 </script>

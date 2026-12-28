@@ -1992,5 +1992,3 @@ export const PATTERN_META: { [name: string]: PatternMeta } = {
         complexity: 1,
     },
 };
-
-export const PATTERN_TAG_TITLES = Object.keys(PATTERN_META).map(key => PATTERN_META[key].title);

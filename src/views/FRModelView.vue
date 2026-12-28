@@ -316,7 +316,7 @@ const segmentationPreview: HeroImage = {
 const segmentationStages: Array<{
   title: string;
   caption: string;
-  preview: HeroImage & { src: string };
+  preview: HeroImage;
 }> = [
     {
       title: "RGB reconstruction",
@@ -358,9 +358,6 @@ const openPreview = (image: HeroImage) => {
   --mist: var(--text-primary);
   --brass: var(--color-accent);
   --line: color-mix(in srgb, var(--border-color) 68%, transparent);
-  --chart-class-a: var(--color-signature-deep);
-  --chart-class-b: var(--color-secondary-accent);
-  --chart-unlabelled: var(--text-secondary);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -735,10 +732,6 @@ const openPreview = (image: HeroImage) => {
   gap: 1.25rem;
 }
 
-.learning-copy .section-intro {
-  margin-bottom: 1rem;
-}
-
 .fixmatch-flow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -774,94 +767,6 @@ const openPreview = (image: HeroImage) => {
   color: var(--mid);
   font-size: .86rem;
   line-height: 1.5;
-}
-
-.boundary-diagram {
-  max-width: 860px;
-  margin: 1rem 0 0;
-  padding: .65rem;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg-secondary) 66%, transparent);
-}
-
-.boundary-diagram svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.boundary-diagram figcaption {
-  margin-top: .55rem;
-  color: var(--mid);
-  font-size: .76rem;
-  line-height: 1.5;
-}
-
-.boundary-panel {
-  fill: color-mix(in srgb, var(--bg-secondary) 86%, transparent);
-  stroke: color-mix(in srgb, var(--mist) 20%, transparent);
-  stroke-width: 1;
-}
-
-.boundary-label,
-.boundary-caption {
-  fill: var(--mist);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.boundary-label {
-  fill: var(--brass);
-  font-size: 12px;
-}
-
-.boundary-caption {
-  fill: var(--mid);
-  font-size: 10px;
-  letter-spacing: .2px;
-}
-
-.boundary-line {
-  stroke: color-mix(in srgb, var(--mist) 20%, transparent);
-  stroke-width: 1;
-}
-
-.boundary-split {
-  fill: none;
-  stroke: var(--color-primary);
-  stroke-width: 2;
-}
-
-.boundary-split--dashed {
-  stroke-dasharray: 6 5;
-}
-
-.boundary-class-a {
-  fill: var(--chart-class-a);
-}
-
-.boundary-class-b {
-  fill: var(--chart-class-b);
-}
-
-.boundary-unlabelled {
-  fill: var(--chart-unlabelled);
-  opacity: .5;
-}
-
-.learning-caveat {
-  margin-top: 1rem;
-  padding: .9rem 1rem;
-  border-left: 1px solid var(--brass);
-  background: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
-}
-
-.learning-caveat p {
-  margin: .45rem 0 0;
-  color: var(--mid);
-  font-size: .86rem;
-  line-height: 1.6;
 }
 
 .result-card {
