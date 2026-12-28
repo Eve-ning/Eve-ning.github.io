@@ -83,11 +83,11 @@
           <p class="section-intro">Pair <strong>editorial grace</strong> with plainspoken clarity. Give each typeface a distinct job; keep technical labels small, deliberate, and easy to scan.</p>
           <div class="type-specimens">
             <div class="type-row">
-              <div class="type-meta"><strong>Display</strong>Cormorant Garamond · 500–600<br>Large titles · 0.02–0.05em tracking</div>
+              <div class="type-meta"><strong>Display</strong>Instrument Serif<br>Large titles</div>
               <div class="type-sample-display">Quiet, considered.</div>
             </div>
             <div class="type-row">
-              <div class="type-meta"><strong>Body &amp; interface</strong>Plus Jakarta Sans · 300–600<br>Reading · controls · supporting copy</div>
+              <div class="type-meta"><strong>Body &amp; interface</strong>Segoe UI<br>Reading · controls · supporting copy</div>
               <div class="type-sample-body">Precise language, comfortable to read, with no ornament competing for attention.</div>
             </div>
             <div class="type-row">
@@ -95,7 +95,7 @@
               <div class="type-sample-mono">AXIS 01 &nbsp; / &nbsp; 0.75PX HAIRLINE</div>
             </div>
           </div>
-          <p class="type-guidance">Use Cormorant Garamond for editorial display; Plus Jakarta Sans for readable body copy and controls; JetBrains Mono for measurements, coordinates, and short labels—not paragraphs. Let the light theme use stronger display weight where needed.</p>
+          <p class="type-guidance">Use Instrument Serif for editorial display; Segoe UI for readable body copy and controls; JetBrains Mono for measurements, coordinates, and short labels—not paragraphs. Let the light theme use stronger display weight where needed.</p>
       </EditorialSection>
 
       <EditorialSection section-id="geometry" title="A grammar of thresholds." :divided="true">
@@ -204,7 +204,7 @@
       <EditorialSection section-id="migration" title="From DNA to pages.">
         <p class="section-intro">Apply the DNA through the existing Vue design system rather than transplanting the standalone prototype. Keep page content and navigation behavior intact while the shared visual language changes.</p>
         <ol class="checklist migration-steps">
-          <li><strong>Map theme and font tokens</strong>Set the two palettes and the Cormorant / Plus Jakarta Sans / JetBrains Mono stack in the shared tokens and font loading.</li>
+          <li><strong>Map theme and font tokens</strong>Set the two palettes and the Instrument Serif / Segoe UI / JetBrains Mono stack in the shared tokens and font loading.</li>
           <li><strong>Update shared shell</strong>Apply the attenuated atmosphere and theme-aware surfaces to the app shell, navigation, and footer.</li>
           <li><strong>Recompose the home page</strong>Use the instrument-style hero and editorial project rows while retaining current profile, career, highlight, and project data.</li>
           <li><strong>Carry patterns across routes</strong>Reuse typography, hairlines, focus states, and surface treatments without forcing the home layout onto specialist pages.</li>
@@ -222,11 +222,11 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
 
 <style scoped>
 .design-system-view {
-  --ground: #F2EFE9;
-  --surface: #FAF8F4;
-  --mist: #0C222B;
+  --ground: var(--bg-page);
+  --surface: var(--bg-card);
+  --mist: var(--text-primary);
   --muted: rgb(12 34 43 / 68%);
-  --brass: #8A6D3B;
+  --brass: var(--color-primary);
   --line: rgb(12 34 43 / 13%);
   --glow: rgb(138 109 59 / 3%);
   --glow-edge: rgb(250 248 244 / 5.5%);
@@ -246,11 +246,7 @@ import SiteEmblem from "@/components/SiteEmblem.vue";
 }
 
 html.dark .design-system-view {
-  --ground: #0C222B;
-  --surface: #15333E;
-  --mist: #EDF1F2;
   --muted: rgb(237 241 242 / 64%);
-  --brass: #C9A96E;
   --line: rgb(237 241 242 / 12%);
   --glow: rgb(61 104 112 / 7%);
   --glow-edge: rgb(21 51 62 / 2.6%);

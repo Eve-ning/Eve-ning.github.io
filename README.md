@@ -38,7 +38,7 @@ Pull requests and pushes to `main` run lint, type-check, and production-build ch
 
 ## Design system
 
-The Design DNA guide at `/design-system/` defines Observatory as the dark mode and Field Monograph as the light mode. The shared site uses the quieter, glow-attenuated second-route feel, preserves the personal signature logo, and uses the Observatory emblem as supporting artwork. Typography uses Cormorant Garamond / Plus Jakarta Sans / JetBrains Mono. Theme tokens live in `src/assets/theme.css`; reusable editorial structure lives in `src/assets/editorial.css`, `src/components/EditorialSection.vue`, and `src/components/HeroTextComp.vue`. Audio is out of scope.
+The Design DNA guide at `/design-system/` defines Observatory as the dark mode and Field Monograph as the light mode. The shared site uses the quieter, glow-attenuated second-route feel, preserves the personal signature logo, and uses the Observatory emblem as supporting artwork. Typography uses Instrument Serif / Segoe UI / JetBrains Mono. Theme tokens live in `src/assets/theme.css`; reusable editorial structure lives in `src/assets/editorial.css`, `src/components/EditorialSection.vue`, and `src/components/HeroTextComp.vue`. Audio is out of scope.
 
 ## Authoring content
 
