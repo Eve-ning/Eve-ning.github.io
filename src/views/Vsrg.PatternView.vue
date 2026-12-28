@@ -1,7 +1,7 @@
 <template>
   <div>
     <HeroTextComp
-        :taglines="['Simple pattern designs for VSRGs']"
+        :taglines="['Off the top of my head.']"
         title="VSRG Pattern Gallery"
     />
     <VsrgPatternComp/>

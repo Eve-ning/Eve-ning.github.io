@@ -2,7 +2,7 @@
   <div class="pattern-container editorial-container editorial-container--page">
     <div class="pattern-browser editorial-columns">
       <aside id="pattern-tags" aria-label="Pattern categories" class="pattern-sidebar">
-        <p class="pattern-sidebar-title">Browse by tag</p>
+        <p class="pattern-sidebar-title">Tags</p>
         <nav class="pattern-category-links" aria-label="Filter patterns by tag">
           <button
               :aria-pressed="selectedTag === 'all'"

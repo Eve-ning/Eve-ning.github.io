@@ -1,13 +1,12 @@
 <template>
   <div>
     <HeroTextComp
-        :taglines="['A collection of my photography, digital art, and 3D renders.']"
+        :taglines="['Pictures from my phone']"
         title="Gallery"
     />
     <EditorialSection
-        index="01 / Selected frames"
         section-id="gallery-archive"
-        title="Selected frames"
+        title="Pictures"
         class="editorial-container gallery-section"
     >
       <template #ornament>

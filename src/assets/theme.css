@@ -39,9 +39,9 @@
   --shadow-card: 0 8px 24px rgb(12 34 43 / 7%);
   --shadow-card-elevated: 0 14px 32px rgb(12 34 43 / 12%);
 
-  --font-display: "Cormorant Garamond", "Iowan Old Style", Baskerville, "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "Courier New", monospace;
+  --font-display: "Instrument Serif", serif;
+  --font-body: "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
   --brand-surface: #15333e;
   --brand-mid: #3d6870;

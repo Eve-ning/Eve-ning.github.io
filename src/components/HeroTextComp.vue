@@ -111,14 +111,9 @@ withDefaults(defineProps<Props>(), {
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 8.5vw, 6.5rem);
   font-weight: 400;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   line-height: 0.94;
   text-wrap: balance;
-}
-
-.hero-title :deep(em) {
-  color: var(--hero-accent);
-  font-weight: 400;
 }
 
 /* Outlined letters are traced left to right, then filled in */

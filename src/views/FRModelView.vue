@@ -2,37 +2,27 @@
   <main class="frmodel-view">
     <header aria-labelledby="frmodel-title" class="project-hero">
       <div aria-hidden="true" class="hero-orbit">
-        <SiteEmblem/>
+        <SiteEmblem />
       </div>
       <div class="project-hero-inner editorial-container">
         <div class="project-hero-copy">
-          <p class="project-eyebrow">FIELD STUDY / FOREST RECOVERY / NTU SINGAPORE</p>
           <h1 id="frmodel-title">Mapping tree species<br><em>from drone imagery</em></h1>
           <p class="project-deck">
-            A research project combining UAV imagery and machine learning to classify tree species
-            in Singapore's secondary forests.
+            Drone imagery & Machine learning to classify tree species in Singapore's secondary forests.
           </p>
           <div class="project-hero-actions">
-            <a class="action-link action-link--primary" href="https://github.com/Eve-ning/FRModel" rel="noopener noreferrer" target="_blank">
-              Explore FRModel <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+            <a class="action-link action-link--primary" href="https://github.com/Eve-ning/FRModel"
+              rel="noopener noreferrer" target="_blank">
+              GitHub<i aria-hidden="true" class="bi bi-arrow-up-right"></i>
             </a>
-            <a class="action-link" href="#field-problem">Research approach <i aria-hidden="true" class="bi bi-arrow-down"></i></a>
           </div>
-          <p class="project-byline">Research Assistant → Lead Machine Learning Engineer · 2021–2024</p>
+          <p class="project-byline">Lead Machine Learning Engineer · 2021–2024</p>
         </div>
         <figure class="hero-figure">
-          <button
-              aria-label="Preview aerial view of dense Casuarina forest canopy"
-              class="image-preview-button"
-              type="button"
-              @click="openPreview(canopyPreview)"
-          >
-            <img
-                :src="canopyImage"
-                alt="Aerial view of dense Casuarina forest canopy from a drone survey"
-                height="200"
-                width="600"
-            />
+          <button aria-label="Preview aerial view of dense Casuarina forest canopy" class="image-preview-button"
+            type="button" @click="openPreview(canopyPreview)">
+            <img :src="canopyImage" alt="Aerial view of dense Casuarina forest canopy from a drone survey" height="200"
+              width="600" />
             <span aria-hidden="true" class="preview-overlay"><i class="bi bi-zoom-in"></i> Preview</span>
           </button>
           <figcaption><span>CASUARINA / AERIAL SURVEY</span><span>18 APR 2022</span></figcaption>
@@ -41,22 +31,19 @@
     </header>
 
     <div class="frmodel-content editorial-container">
-      <EditorialSection
-          index="01 / Research question"
-          section-id="field-problem"
-          title="Research question and study context"
-          :divided="true"
-      >
+      <EditorialSection section-id="field-problem"
+        title="Research question and study context" :divided="true">
         <p class="section-lede">
-          Aerial imagery makes the canopy visible at scale. Turning that view into reliable species
-          information is much harder: crowns overlap, forests are diverse, and labelled examples are scarce.
+          Aerial imagery captures forest canopies.
+          Transforming it into species information is difficult:
+          canopy crowns overlap, forests are diverse, and labelled examples are scarce.
         </p>
         <div class="field-copy">
           <p>
-            The research question: can UAV imagery and machine learning complement field surveys by
-            classifying tree species in Singapore's dense, regenerating secondary forests? The workflow
-            is designed to complement field surveys, helping ecologists assess native-species recovery
-            and prioritize enrichment planting where regeneration stalls.
+            Can we use drone imagery with machine learning to automatically classify tree species in Singapore's
+            regenerating forests?
+            Can we then use it to support field surveys to track native-species recovery and prioritize enrichment
+            planting?
           </p>
           <div aria-label="Forest and dataset context" class="sample-stats">
             <div>
@@ -72,19 +59,11 @@
               <span>unlabelled examples available for learning</span>
             </div>
           </div>
-          <p class="small-note">
-            Project-context figures from the thesis; species density is an ecological context estimate.
-          </p>
         </div>
       </EditorialSection>
 
-      <EditorialSection
-          index="02 / Data workflow"
-          section-id="workflow"
-          title="Data collection and ML workflow"
-          :divided="true"
-          class="wide-section"
-      >
+      <EditorialSection section-id="workflow" title="Data collection and ML workflow"
+        :divided="true" class="wide-section">
         <ol aria-label="FRDC machine-learning workflow" class="workflow-diagram">
           <li>
             <span class="workflow-number">01</span>
@@ -95,7 +74,8 @@
             <span class="workflow-number">02</span>
             <strong>Store &amp; label</strong>
             <span>
-              <a href="https://cloud.google.com/storage" rel="noopener noreferrer" target="_blank">Google Cloud Storage</a>
+              <a href="https://cloud.google.com/storage" rel="noopener noreferrer" target="_blank">Google Cloud
+                Storage</a>
               · <a href="https://labelstud.io/" rel="noopener noreferrer" target="_blank">Label Studio</a>
               · PostgreSQL / Supabase
             </span>
@@ -105,7 +85,8 @@
             <strong>Train</strong>
             <span>
               <a href="https://cloud.google.com/compute" rel="noopener noreferrer" target="_blank">GCE</a>
-              · <a href="https://lightning.ai/docs/pytorch/stable/" rel="noopener noreferrer" target="_blank">PyTorch Lightning</a>
+              · <a href="https://lightning.ai/docs/pytorch/stable/" rel="noopener noreferrer" target="_blank">PyTorch
+                Lightning</a>
               · <a href="https://arxiv.org/abs/1905.11946" rel="noopener noreferrer" target="_blank">EfficientNetB1</a>
               + <a href="https://arxiv.org/abs/2001.07685" rel="noopener noreferrer" target="_blank">FixMatch</a>
             </span>
@@ -120,116 +101,66 @@
           </li>
         </ol>
         <div class="architecture-note">
-          <strong>Why this stack?</strong>
+          <strong>Side Note</strong>
           <span>
             <a href="https://labelstud.io/" rel="noopener noreferrer" target="_blank">Label Studio</a>
             replaced <a href="https://www.cvat.ai/" rel="noopener noreferrer" target="_blank">CVAT</a>
             after high-resolution images slowed annotation. Training ran on
-            <a href="https://cloud.google.com/compute" rel="noopener noreferrer" target="_blank">Google Compute Engine</a>
+            <a href="https://cloud.google.com/compute" rel="noopener noreferrer" target="_blank">Google Compute
+              Engine</a>
             for flexibility.
           </span>
         </div>
       </EditorialSection>
 
-      <EditorialSection
-          index="03 / Classification method"
-          section-id="semi-supervised"
-          title="Semi-supervised classification"
-          :divided="true"
-          class="wide-section"
-      >
+      <EditorialSection section-id="semi-supervised"
+        title="Semi-supervised classification" :divided="true" class="wide-section">
         <div class="learning-layout">
           <div class="learning-copy">
             <ol aria-label="FixMatch learning loop" class="fixmatch-flow">
-              <li><span>01</span><strong>Start with an unlabelled image</strong><small>No expert-provided species label is needed yet.</small></li>
-              <li><span>02</span><strong>Make a weakly augmented view</strong><small>The model predicts a class and confidence.</small></li>
-              <li><span>03</span><strong>Keep confident pseudo-labels</strong><small>Low-confidence guesses do not become training targets.</small></li>
-              <li><span>04</span><strong>Train on a strong view</strong><small>Encourage the transformed image to keep the same class.</small></li>
+              <li><span>01</span><strong>Start with an unlabelled image</strong><small>No expert-provided species label
+                  is needed yet.</small></li>
+              <li><span>02</span><strong>Make a weakly augmented view</strong><small>The model predicts a class and
+                  confidence.</small></li>
+              <li><span>03</span><strong>Keep confident pseudo-labels</strong><small>Low-confidence guesses do not
+                  become training targets.</small></li>
+              <li><span>04</span><strong>Train on a strong view</strong><small>Encourage the transformed image to keep
+                  the same class.</small></li>
             </ol>
-            <figure class="boundary-diagram">
-              <svg aria-labelledby="boundary-svg-title boundary-svg-description" role="img" viewBox="0 0 620 230">
-                <title id="boundary-svg-title">Why unlabelled examples can help classification</title>
-                <desc id="boundary-svg-description">
-                  Two labelled classes form separate clusters. Unlabelled points reveal the gap between
-                  clusters, suggesting a decision boundary through the low-density region.
-                </desc>
-                <path class="boundary-line" d="M310 24v182"/>
-                <text class="boundary-label" x="155" y="27" text-anchor="middle">LABELS ONLY</text>
-                <text class="boundary-label" x="465" y="27" text-anchor="middle">WITH UNLABELLED DATA</text>
-                <rect class="boundary-panel" height="150" rx="3" width="270" x="20" y="44"/>
-                <rect class="boundary-panel" height="150" rx="3" width="270" x="330" y="44"/>
-                <path class="boundary-split" d="M38 81 271 168"/>
-                <path class="boundary-split boundary-split--dashed" d="M466 52c-23 42-22 87 2 134"/>
-                <g class="boundary-class-a">
-                  <circle cx="73" cy="112" r="5"/><circle cx="95" cy="137" r="5"/><circle cx="116" cy="105" r="5"/>
-                  <circle cx="136" cy="151" r="5"/><circle cx="162" cy="125" r="5"/><circle cx="184" cy="158" r="5"/>
-                </g>
-                <g class="boundary-class-b">
-                  <circle cx="222" cy="81" r="5"/><circle cx="236" cy="108" r="5"/><circle cx="210" cy="129" r="5"/>
-                  <circle cx="252" cy="139" r="5"/><circle cx="194" cy="87" r="5"/><circle cx="248" cy="166" r="5"/>
-                </g>
-                <g class="boundary-unlabelled">
-                  <circle cx="382" cy="109" r="4"/><circle cx="401" cy="133" r="4"/><circle cx="418" cy="91" r="4"/>
-                  <circle cx="432" cy="153" r="4"/><circle cx="506" cy="87" r="4"/><circle cx="527" cy="120" r="4"/>
-                  <circle cx="540" cy="153" r="4"/><circle cx="559" cy="99" r="4"/>
-                </g>
-                <g class="boundary-class-a">
-                  <circle cx="372" cy="116" r="5"/><circle cx="393" cy="148" r="5"/><circle cx="414" cy="124" r="5"/>
-                </g>
-                <g class="boundary-class-b">
-                  <circle cx="524" cy="78" r="5"/><circle cx="548" cy="134" r="5"/><circle cx="566" cy="164" r="5"/>
-                </g>
-                <text class="boundary-caption" x="155" y="217" text-anchor="middle">Labels alone leave several boundaries plausible.</text>
-                <text class="boundary-caption" x="465" y="217" text-anchor="middle">Clusters suggest a low-density split.</text>
-              </svg>
-              <figcaption>
-                Conceptual illustration of the semi-supervised assumption, informed by
-                <a href="https://doi.org/10.1007/s10994-019-05855-6" rel="noopener noreferrer" target="_blank">
-                  van Engelen &amp; Hoos (2020)
-                </a>; point locations are illustrative.
-              </figcaption>
-            </figure>
+
             <p class="small-note">
               Reported classifier: FixMatch +
               <a href="https://arxiv.org/abs/1905.11946" rel="noopener noreferrer" target="_blank">EfficientNetB1</a>.
-              The thesis also surveys
+              We also tried
               <a href="https://arxiv.org/abs/1905.02249" rel="noopener noreferrer" target="_blank">MixMatch</a>
               as a related semi-supervised method.
             </p>
-            <div class="learning-caveat">
-              <span class="field-note-mark">NEXT EXPERIMENT</span>
-              <p>
-                Explore active learning to prioritize annotation. Since pseudo-labels can reinforce confident
-                errors, test augmentations that preserve species identity.
-              </p>
-            </div>
           </div>
           <aside aria-label="Reported experiment result" class="result-card">
             <span class="result-kicker">REPORTED CLASSIFICATION ACCURACY</span>
             <strong>40% <i aria-hidden="true" class="bi bi-arrow-right"></i> 65%</strong>
             <span>with FixMatch + EfficientNetB1</span>
-            <p>Thesis-reported result; split design and class-level metrics are the next step for rigorous comparison.</p>
+            <p>Reported result; However, due to small size of survey, this number is likely an overestimate.
+            </p>
           </aside>
         </div>
       </EditorialSection>
 
-      <EditorialSection
-          index="04 / Feature engineering"
-          section-id="toolkit"
-          title="Geospatial feature engineering"
-          :divided="true"
-          class="wide-section"
-      >
+      <EditorialSection section-id="toolkit" title="Geospatial feature engineering"
+        :divided="true" class="wide-section">
         <p class="section-intro">
           FRModel aligns multispectral rasters and LiDAR, then derives texture and height features for spatial analysis.
         </p>
         <p class="section-intro">
-          The separate <a href="https://github.com/Eve-ning/glcm-cupy" rel="noopener noreferrer" target="_blank">GLCM CuPy project</a>
+          The separate <a href="https://github.com/Eve-ning/glcm-cupy" rel="noopener noreferrer" target="_blank">GLCM
+            CuPy project</a>
           moves binned GLCM computation to CUDA. Its documentation shows how binning can shrink a 256&times;256
           co-occurrence matrix to 16&times;16 for 8-bit input; the library accepts NumPy or CuPy arrays and also
-          supports cross-channel GLCM. See the
-          <a href="https://eve-ning.github.io/glcm-cupy/setup/glcm_usage.html" rel="noopener noreferrer" target="_blank">standard usage guide</a>
-          and <a href="https://eve-ning.github.io/glcm-cupy/setup/glcm_cross_usage.html" rel="noopener noreferrer" target="_blank">cross-channel guide</a>.
+          supports cross-channel GLCM.
+          See the <a href="https://eve-ning.github.io/glcm-cupy/setup/glcm_usage.html" rel="noopener noreferrer"
+            target="_blank">standard usage guide</a>
+          and <a href="https://eve-ning.github.io/glcm-cupy/setup/glcm_cross_usage.html" rel="noopener noreferrer"
+            target="_blank">cross-channel guide</a>.
         </p>
         <div class="toolkit-diagram">
           <div class="toolkit-input">
@@ -255,19 +186,17 @@
         </div>
       </EditorialSection>
 
-      <EditorialSection
-          index="05 / Segmentation"
-          section-id="segmentation"
-          title="Tree-crown segmentation experiments"
-          :divided="true"
-          class="wide-section"
-      >
+      <EditorialSection section-id="segmentation" title="Tree-crown segmentation experiments"
+        :divided="true" class="wide-section">
         <p class="section-intro">
           The project explored a classical segmentation chain: reconstruct a narrow-band view,
           threshold near-infrared, then use a
-          <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.distance_transform_edt.html" rel="noopener noreferrer" target="_blank">distance transform</a>,
-          <a href="https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_watershed.html" rel="noopener noreferrer" target="_blank">watershed</a>,
-          and <a href="https://scikit-image.org/docs/stable/api/skimage.feature.html#skimage.feature.canny" rel="noopener noreferrer" target="_blank">Canny edges</a>
+          <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.distance_transform_edt.html"
+            rel="noopener noreferrer" target="_blank">distance transform</a>,
+          <a href="https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_watershed.html"
+            rel="noopener noreferrer" target="_blank">watershed</a>,
+          and <a href="https://scikit-image.org/docs/stable/api/skimage.feature.html#skimage.feature.canny"
+            rel="noopener noreferrer" target="_blank">Canny edges</a>
           to propose crown boundaries.
         </p>
         <div class="field-note">
@@ -279,14 +208,11 @@
         </div>
         <div aria-label="Three stages from the canopy segmentation experiment" class="segmentation-stages">
           <figure v-for="stage in segmentationStages" :key="stage.title" class="segmentation-stage">
-            <button
-                :aria-label="`Preview ${stage.title} from the canopy segmentation experiment`"
-                class="image-preview-button"
-                type="button"
-                @click="openPreview(stage.preview)"
-            >
+            <button :aria-label="`Preview ${stage.title} from the canopy segmentation experiment`"
+              class="image-preview-button" type="button" @click="openPreview(stage.preview)">
               <span class="segmentation-stage-image">
-                <img :alt="stage.preview.description" :src="stage.preview.src" height="180" loading="lazy" width="180"/>
+                <img :alt="stage.preview.description" :src="stage.preview.src" height="180" loading="lazy"
+                  width="180" />
               </span>
               <span aria-hidden="true" class="preview-overlay"><i class="bi bi-zoom-in"></i> Preview</span>
             </button>
@@ -304,35 +230,28 @@
         </button>
       </EditorialSection>
 
-      <EditorialSection
-          index="06 / Future applications"
-          section-id="future-work"
-          title="Potential ecological measures"
-          :divided="true"
-      >
+      <EditorialSection section-id="future-work" title="Potential ecological measures"
+        :divided="true">
         <p class="section-intro">
           Potential analyses following species classification:
         </p>
         <div class="future-grid">
           <article class="future-card">
-            <span>01 / WITHIN A PLOT</span>
             <h3>Alpha diversity</h3>
             <p>Track within-plot richness with a validated species-diversity measure.</p>
           </article>
           <article class="future-card">
-            <span>02 / BETWEEN PLOTS</span>
             <h3>Beta diversity</h3>
             <p>Define a consistent metric for comparing species composition between plots.</p>
           </article>
           <article class="future-card">
-            <span>03 / CANOPY &amp; HEIGHT</span>
             <h3>Structure and carbon</h3>
             <p>Explore canopy coverage and LiDAR-derived height as inputs to broader estimates.</p>
           </article>
           <article class="future-card">
-            <span>04 / CHANGE OVER TIME</span>
             <h3>Health and recovery</h3>
-            <p>Investigate invasive species, tree health, growth, and forecasting as classification and field validation mature.</p>
+            <p>Investigate invasive species, tree health, growth, and forecasting as classification and field validation
+              mature.</p>
           </article>
         </div>
         <div class="open-questions">
@@ -345,12 +264,8 @@
         </div>
       </EditorialSection>
 
-      <EditorialSection
-          index="07 / Repositories"
-          section-id="further-reading"
-          title="Project repositories."
-          class="wide-section"
-      >
+      <EditorialSection section-id="further-reading" title="Project repositories."
+        class="wide-section">
         <div class="reading-grid">
           <a class="reading-card" href="https://github.com/Eve-ning/FRModel" rel="noopener noreferrer" target="_blank">
             <span class="reading-type">OPEN SOURCE / PYTHON</span>
@@ -358,7 +273,8 @@
             <span>Explore the geospatial processing and feature-engineering library.</span>
             <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
           </a>
-          <a class="reading-card" href="https://github.com/Eve-ning/glcm-cupy" rel="noopener noreferrer" target="_blank">
+          <a class="reading-card" href="https://github.com/Eve-ning/glcm-cupy" rel="noopener noreferrer"
+            target="_blank">
             <span class="reading-type">OPEN SOURCE / CUDA + CUPY</span>
             <strong>GLCM CuPy</strong>
             <span>A reusable binned GLCM library for NumPy and CuPy arrays, including cross-channel transforms.</span>
@@ -373,12 +289,12 @@
         </div>
       </EditorialSection>
     </div>
-    <GalleryLightbox v-if="selectedImage" :image="selectedImage" @close="selectedImage = null"/>
+    <GalleryLightbox v-if="selectedImage" :image="selectedImage" @close="selectedImage = null" />
   </main>
 </template>
 
 <script lang="ts" setup>
-import {ref} from "vue";
+import { ref } from "vue";
 import EditorialSection from "@/components/EditorialSection.vue";
 import GalleryLightbox from "@/components/GalleryLightbox.vue";
 import SiteEmblem from "@/components/SiteEmblem.vue";
@@ -387,7 +303,7 @@ import canopyInputImage from "@/assets/frmodel/canopy-input.png";
 import canopyOverlayImage from "@/assets/frmodel/canopy-overlay.png";
 import canopyWatershedImage from "@/assets/frmodel/canopy-watershed.png";
 import segmentationImage from "@/assets/frmodel/segmentation-workflow.jpg";
-import type {HeroImage} from "@/types/heroImage";
+import type { HeroImage } from "@/types/heroImage";
 
 const canopyPreview: HeroImage = {
   description: "Aerial view of dense Casuarina forest canopy from a drone survey",
@@ -400,33 +316,33 @@ const segmentationPreview: HeroImage = {
 const segmentationStages: Array<{
   title: string;
   caption: string;
-  preview: HeroImage & {src: string};
+  preview: HeroImage & { src: string };
 }> = [
-  {
-    title: "RGB reconstruction",
-    caption: "Canopy view reconstructed from the multispectral bands.",
-    preview: {
-      description: "Forest canopy input crop from the segmentation poster.",
-      src: canopyInputImage,
+    {
+      title: "RGB reconstruction",
+      caption: "Canopy view reconstructed from the multispectral bands.",
+      preview: {
+        description: "Forest canopy input crop from the segmentation poster.",
+        src: canopyInputImage,
+      },
     },
-  },
-  {
-    title: "Watershed proposal",
-    caption: "Regions proposed as individual canopy crowns.",
-    preview: {
-      description: "Color-coded watershed regions from the exploratory segmentation poster.",
-      src: canopyWatershedImage,
+    {
+      title: "Watershed proposal",
+      caption: "Regions proposed as individual canopy crowns.",
+      preview: {
+        description: "Color-coded watershed regions from the exploratory segmentation poster.",
+        src: canopyWatershedImage,
+      },
     },
-  },
-  {
-    title: "Exploratory overlay",
-    caption: "Watershed regions and edges over the canopy view.",
-    preview: {
-      description: "Exploratory segmentation overlay from the thesis poster.",
-      src: canopyOverlayImage,
+    {
+      title: "Exploratory overlay",
+      caption: "Watershed regions and edges over the canopy view.",
+      preview: {
+        description: "Exploratory segmentation overlay from the thesis poster.",
+        src: canopyOverlayImage,
+      },
     },
-  },
-];
+  ];
 const selectedImage = ref<HeroImage | null>(null);
 
 const openPreview = (image: HeroImage) => {
@@ -461,12 +377,21 @@ const openPreview = (image: HeroImage) => {
   box-sizing: border-box;
 }
 
-.frmodel-view a { color: inherit; }
+.frmodel-view a {
+  color: inherit;
+}
 
-.frmodel-view :deep(.editorial-section__title) { color: var(--mist); }
-.frmodel-view :deep(.editorial-index) { color: var(--brass); }
-.frmodel-view :deep(.editorial-section__description) { color: color-mix(in srgb, var(--mist) 70%, var(--mid)); }
-.frmodel-view :deep(.editorial-section--divided) { border-color: var(--line); }
+.frmodel-view :deep(.editorial-section__title) {
+  color: var(--mist);
+}
+
+.frmodel-view :deep(.editorial-section__description) {
+  color: color-mix(in srgb, var(--mist) 70%, var(--mid));
+}
+
+.frmodel-view :deep(.editorial-section--divided) {
+  border-color: var(--line);
+}
 
 .frmodel-view :deep(.wide-section) {
   grid-template-columns: minmax(0, 1fr);
@@ -493,9 +418,11 @@ const openPreview = (image: HeroImage) => {
   padding-block: clamp(4rem, 9vw, 7.5rem);
 }
 
-.project-hero-copy { position: relative; z-index: 1; }
+.project-hero-copy {
+  position: relative;
+  z-index: 1;
+}
 
-.project-eyebrow,
 .reading-type,
 .diagram-label,
 .field-note-mark {
@@ -503,20 +430,6 @@ const openPreview = (image: HeroImage) => {
   font: 500 .66rem/1.5 var(--font-mono);
   letter-spacing: .14em;
   text-transform: uppercase;
-}
-
-.project-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin: 0 0 1.4rem;
-}
-
-.project-eyebrow::before {
-  width: 1.5rem;
-  height: 1px;
-  background: currentColor;
-  content: "";
 }
 
 .project-hero h1 {
@@ -648,7 +561,9 @@ const openPreview = (image: HeroImage) => {
 }
 
 .image-preview-button:hover .preview-overlay,
-.image-preview-button:focus-visible .preview-overlay { color: var(--brass); }
+.image-preview-button:focus-visible .preview-overlay {
+  color: var(--brass);
+}
 
 .hero-figure figcaption {
   display: flex;
@@ -661,7 +576,9 @@ const openPreview = (image: HeroImage) => {
   text-transform: uppercase;
 }
 
-.hero-figure figcaption { padding: .65rem .25rem .1rem; }
+.hero-figure figcaption {
+  padding: .65rem .25rem .1rem;
+}
 
 .hero-orbit {
   position: absolute;
@@ -673,7 +590,10 @@ const openPreview = (image: HeroImage) => {
   transform: translateY(-50%);
 }
 
-.hero-orbit svg { display: block; width: 100%; }
+.hero-orbit svg {
+  display: block;
+  width: 100%;
+}
 
 .frmodel-content {
   position: relative;
@@ -696,7 +616,7 @@ const openPreview = (image: HeroImage) => {
   line-height: 1.75;
 }
 
-.field-copy > p:first-child {
+.field-copy>p:first-child {
   margin-top: 0;
   color: var(--mid);
   font-size: .88rem;
@@ -712,7 +632,10 @@ const openPreview = (image: HeroImage) => {
   border-top: 1px solid var(--line);
 }
 
-.sample-stats div { display: grid; gap: .2rem; }
+.sample-stats div {
+  display: grid;
+  gap: .2rem;
+}
 
 .sample-stats strong {
   color: var(--brass);
@@ -726,7 +649,10 @@ const openPreview = (image: HeroImage) => {
   line-height: 1.55;
 }
 
-.small-note { margin: .8rem 0 0; }
+.small-note {
+  margin: .8rem 0 0;
+}
+
 .small-note a,
 .section-intro a,
 .architecture-note a,
@@ -779,7 +705,7 @@ const openPreview = (image: HeroImage) => {
   font: 500 1.45rem/1.2 var(--font-display);
 }
 
-.workflow-diagram li > span:last-child {
+.workflow-diagram li>span:last-child {
   color: var(--mid);
   font-size: .9rem;
   line-height: 1.6;
@@ -809,7 +735,9 @@ const openPreview = (image: HeroImage) => {
   gap: 1.25rem;
 }
 
-.learning-copy .section-intro { margin-bottom: 1rem; }
+.learning-copy .section-intro {
+  margin-bottom: 1rem;
+}
 
 .fixmatch-flow {
   display: grid;
@@ -831,13 +759,22 @@ const openPreview = (image: HeroImage) => {
   background: color-mix(in srgb, var(--bg-card) 86%, transparent);
 }
 
-.fixmatch-flow li > span {
+.fixmatch-flow li>span {
   color: var(--brass);
   font: .75rem var(--font-mono);
 }
 
-.fixmatch-flow strong { color: var(--mist); font-size: .98rem; font-weight: 500; }
-.fixmatch-flow small { color: var(--mid); font-size: .86rem; line-height: 1.5; }
+.fixmatch-flow strong {
+  color: var(--mist);
+  font-size: .98rem;
+  font-weight: 500;
+}
+
+.fixmatch-flow small {
+  color: var(--mid);
+  font-size: .86rem;
+  line-height: 1.5;
+}
 
 .boundary-diagram {
   max-width: 860px;
@@ -874,14 +811,44 @@ const openPreview = (image: HeroImage) => {
   letter-spacing: 1px;
 }
 
-.boundary-label { fill: var(--brass); font-size: 12px; }
-.boundary-caption { fill: var(--mid); font-size: 10px; letter-spacing: .2px; }
-.boundary-line { stroke: color-mix(in srgb, var(--mist) 20%, transparent); stroke-width: 1; }
-.boundary-split { fill: none; stroke: var(--color-primary); stroke-width: 2; }
-.boundary-split--dashed { stroke-dasharray: 6 5; }
-.boundary-class-a { fill: var(--chart-class-a); }
-.boundary-class-b { fill: var(--chart-class-b); }
-.boundary-unlabelled { fill: var(--chart-unlabelled); opacity: .5; }
+.boundary-label {
+  fill: var(--brass);
+  font-size: 12px;
+}
+
+.boundary-caption {
+  fill: var(--mid);
+  font-size: 10px;
+  letter-spacing: .2px;
+}
+
+.boundary-line {
+  stroke: color-mix(in srgb, var(--mist) 20%, transparent);
+  stroke-width: 1;
+}
+
+.boundary-split {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.boundary-split--dashed {
+  stroke-dasharray: 6 5;
+}
+
+.boundary-class-a {
+  fill: var(--chart-class-a);
+}
+
+.boundary-class-b {
+  fill: var(--chart-class-b);
+}
+
+.boundary-unlabelled {
+  fill: var(--chart-unlabelled);
+  opacity: .5;
+}
 
 .learning-caveat {
   margin-top: 1rem;
@@ -917,7 +884,7 @@ const openPreview = (image: HeroImage) => {
   letter-spacing: .1em;
 }
 
-.result-card > strong {
+.result-card>strong {
   display: flex;
   align-items: center;
   gap: .6rem;
@@ -926,9 +893,21 @@ const openPreview = (image: HeroImage) => {
   white-space: nowrap;
 }
 
-.result-card > strong i { color: var(--brass); font-size: 1.1rem; }
-.result-card > span:not(.result-kicker) { color: var(--mid); font-size: .86rem; }
-.result-card p { margin: 0; color: var(--mid); font-size: .8rem; }
+.result-card>strong i {
+  color: var(--brass);
+  font-size: 1.1rem;
+}
+
+.result-card>span:not(.result-kicker) {
+  color: var(--mid);
+  font-size: .86rem;
+}
+
+.result-card p {
+  margin: 0;
+  color: var(--mid);
+  font-size: .8rem;
+}
 
 .toolkit-diagram {
   display: grid;
@@ -950,11 +929,9 @@ const openPreview = (image: HeroImage) => {
 
 .toolkit-engine {
   border-color: color-mix(in srgb, var(--brass) 42%, var(--line));
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--color-accent) 8%, var(--bg-card)),
-    color-mix(in srgb, var(--bg-secondary) 72%, transparent)
-  );
+  background: linear-gradient(145deg,
+      color-mix(in srgb, var(--color-accent) 8%, var(--bg-card)),
+      color-mix(in srgb, var(--bg-secondary) 72%, transparent));
 }
 
 .diagram-label {
@@ -962,9 +939,21 @@ const openPreview = (image: HeroImage) => {
   font-size: .7rem;
 }
 
-.toolkit-diagram strong { color: var(--mist); font: 500 1.3rem var(--font-display); }
-.toolkit-diagram span:not(.diagram-label) { color: var(--mid); font-size: .86rem; line-height: 1.55; }
-.toolkit-engine .engine-note { margin-top: .45rem; color: var(--brass) !important; }
+.toolkit-diagram strong {
+  color: var(--mist);
+  font: 500 1.3rem var(--font-display);
+}
+
+.toolkit-diagram span:not(.diagram-label) {
+  color: var(--mid);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.toolkit-engine .engine-note {
+  margin-top: .45rem;
+  color: var(--brass) !important;
+}
 
 .diagram-connector {
   display: grid;
@@ -981,8 +970,16 @@ const openPreview = (image: HeroImage) => {
   background: color-mix(in srgb, var(--bg-secondary) 76%, transparent);
 }
 
-.field-note p { margin: .5rem 0 0; color: var(--mid); font-size: .86rem; line-height: 1.65; }
-.field-note-mark { font-size: .59rem; }
+.field-note p {
+  margin: .5rem 0 0;
+  color: var(--mid);
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+.field-note-mark {
+  font-size: .59rem;
+}
 
 .future-grid {
   display: grid;
@@ -997,14 +994,8 @@ const openPreview = (image: HeroImage) => {
   background: color-mix(in srgb, var(--bg-card) 84%, transparent);
 }
 
-.future-card > span {
-  color: var(--brass);
-  font: .58rem var(--font-mono);
-  letter-spacing: .09em;
-}
-
 .future-card h3 {
-  margin: .55rem 0 .35rem;
+  margin: 0 0 .35rem;
   color: var(--mist);
   font: 500 1.3rem var(--font-display);
 }
@@ -1089,7 +1080,9 @@ const openPreview = (image: HeroImage) => {
   line-height: 1.5;
 }
 
-.segmentation-source-note { margin-top: .75rem; }
+.segmentation-source-note {
+  margin-top: .75rem;
+}
 
 .poster-preview-button {
   display: inline-flex;
@@ -1106,7 +1099,9 @@ const openPreview = (image: HeroImage) => {
   cursor: pointer;
 }
 
-.poster-preview-button:hover { background: var(--bg-secondary); }
+.poster-preview-button:hover {
+  background: var(--bg-secondary);
+}
 
 .reading-grid {
   display: grid;
@@ -1133,43 +1128,127 @@ const openPreview = (image: HeroImage) => {
   background: var(--bg-secondary);
 }
 
-.reading-card strong { color: var(--mist); font: 500 1.25rem/1.2 var(--font-display); }
-.reading-card > span:last-of-type { color: var(--mid); font-size: .86rem; line-height: 1.55; }
-.reading-card > i { position: absolute; top: 1.15rem; right: 1.15rem; color: var(--brass); }
+.reading-card strong {
+  color: var(--mist);
+  font: 500 1.25rem/1.2 var(--font-display);
+}
+
+.reading-card>span:last-of-type {
+  color: var(--mid);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.reading-card>i {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  color: var(--brass);
+}
 
 @media (max-width: 900px) {
-  .project-hero-inner { grid-template-columns: minmax(0, 1fr); min-height: auto; }
-  .hero-figure { width: min(100%, 620px); margin-left: auto; }
-  .hero-orbit { top: 60%; right: -9rem; }
+  .project-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .hero-figure {
+    width: min(100%, 620px);
+    margin-left: auto;
+  }
+
+  .hero-orbit {
+    top: 60%;
+    right: -9rem;
+  }
 }
 
 @media (max-width: 700px) {
-  .project-hero-inner { gap: 2.5rem; padding-block: 4.5rem; }
-  .project-hero h1 { font-size: clamp(3rem, 13vw, 5rem); }
-  .segmentation-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .segmentation-stage .image-preview-button { height: auto; aspect-ratio: 1 / 1; }
-  .sample-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .result-card { grid-template-columns: minmax(0, 1fr); }
-  .result-kicker { grid-column: auto; }
-  .workflow-diagram li { grid-template-columns: 2.5rem minmax(0, 1fr); }
-  .workflow-diagram li > span:last-child { grid-column: 2; }
-  .fixmatch-flow li { grid-template-columns: 2rem minmax(0, 1fr); }
-  .fixmatch-flow small { grid-column: 2; }
+  .project-hero-inner {
+    gap: 2.5rem;
+    padding-block: 4.5rem;
+  }
+
+  .project-hero h1 {
+    font-size: clamp(3rem, 13vw, 5rem);
+  }
+
+  .segmentation-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .segmentation-stage .image-preview-button {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .sample-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .result-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result-kicker {
+    grid-column: auto;
+  }
+
+  .workflow-diagram li {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .workflow-diagram li>span:last-child {
+    grid-column: 2;
+  }
+
+  .fixmatch-flow li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .fixmatch-flow small {
+    grid-column: 2;
+  }
 }
 
 @media (max-width: 520px) {
-  .project-eyebrow { font-size: .58rem; letter-spacing: .1em; }
-  .project-hero-actions { display: grid; justify-items: start; }
-  .segmentation-stages { grid-template-columns: minmax(0, 1fr); }
-  .segmentation-stage .image-preview-button { height: 190px; padding: .5rem; }
-  .segmentation-stage-image { width: min(100%, 170px); }
-  .future-grid { grid-template-columns: minmax(0, 1fr); }
-  .sample-stats { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-  .sample-stats span { font-size: .74rem; }
+  .project-hero-actions {
+    display: grid;
+    justify-items: start;
+  }
+
+  .segmentation-stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .segmentation-stage .image-preview-button {
+    height: 190px;
+    padding: .5rem;
+  }
+
+  .segmentation-stage-image {
+    width: min(100%, 170px);
+  }
+
+  .future-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sample-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .6rem;
+  }
+
+  .sample-stats span {
+    font-size: .74rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .reading-card,
-  .image-preview-button img { transition: none; }
+  .image-preview-button img {
+    transition: none;
+  }
 }
 </style>

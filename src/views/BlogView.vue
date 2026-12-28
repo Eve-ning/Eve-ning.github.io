@@ -1,7 +1,7 @@
 <template>
   <div class="blog-page">
     <HeroTextComp
-        :taglines="['Technical writings, tutorials, and thoughts']"
+        :taglines="['Words & Paragraphs']"
         title="Blog"
     />
     <div class="blog-container editorial-container editorial-container--page">
@@ -19,7 +19,7 @@
       </div>
       <div v-else class="blog-browser editorial-columns">
         <aside aria-label="Blog categories" class="category-sidebar">
-          <p class="category-title">Browse by type</p>
+          <p class="category-title">Categories</p>
           <nav class="category-links">
             <button
                 v-for="option in filterOptions"
@@ -139,10 +139,10 @@ const visiblePosts = computed(() =>
 
 const resultCountLabel = computed(() => {
   if (filteredPosts.value.length > visiblePosts.value.length) {
-    return `Showing ${visiblePosts.value.length} of ${filteredPosts.value.length} articles`;
+    return `Showing ${visiblePosts.value.length}/${filteredPosts.value.length} articles`;
   }
   if (searchQuery.value.trim() || selectedType.value !== "all") {
-    return `Showing ${filteredPosts.value.length} of ${posts.value.length} articles`;
+    return `Showing ${filteredPosts.value.length}/${posts.value.length} articles`;
   }
   return `${posts.value.length} articles`;
 });

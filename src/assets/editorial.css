@@ -21,13 +21,6 @@
   min-width: 0;
 }
 
-.editorial-index {
-  color: var(--color-primary);
-  font: 500 0.68rem var(--font-mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .editorial-ornament {
   display: block;
   width: min(120px, 70%);

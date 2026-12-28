@@ -8,7 +8,6 @@
         title="express"
     />
     <EditorialSection
-        index="01 / Track index"
         section-id="track-index"
         title="Track index"
         class="editorial-container"

@@ -2,7 +2,6 @@
   <div class="project-timeline">
     <ul class="timeline-list">
       <li v-for="story in timelineStories" :key="story.id" class="timeline-item">
-        <span aria-hidden="true" class="timeline-marker"></span>
         <article class="timeline-story">
           <div class="story-copy">
             <h3>
@@ -161,37 +160,13 @@ const timelineStories = computed(() => stories.map(story => {
   list-style: none;
 }
 
-.timeline-list::before {
-  position: absolute;
-  top: 0.45rem;
-  bottom: 0.45rem;
-  left: 0.32rem;
-  width: 1px;
-  background: color-mix(in srgb, var(--color-accent) 48%, var(--border-color));
-  content: "";
-}
-
 .timeline-item {
   position: relative;
-  display: grid;
-  grid-template-columns: 0.65rem minmax(0, 1fr);
-  gap: 1rem;
   padding-bottom: 1.5rem;
 }
 
 .timeline-item:last-child {
   padding-bottom: 0;
-}
-
-.timeline-marker {
-  z-index: 1;
-  display: grid;
-  width: 0.65rem;
-  height: 0.65rem;
-  margin-top: 0.4rem;
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-round);
-  background: var(--bg-page);
 }
 
 .timeline-story {

@@ -6,7 +6,6 @@
       class="editorial-section editorial-columns"
   >
     <div class="editorial-section__rail editorial-rail">
-      <span class="editorial-index">{{ displayIndex }}</span>
       <h2 :id="`${sectionId}-title`" class="editorial-section__title">
         <slot name="title">{{ title }}</slot>
       </h2>
@@ -22,24 +21,16 @@
 </template>
 
 <script lang="ts" setup>
-import {computed} from "vue";
-
 interface Props {
   sectionId: string;
-  index: string;
   title: string;
   description?: string;
   divided?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   description: "",
   divided: false,
-});
-
-const displayIndex = computed(() => {
-  const separator = props.index.indexOf("/");
-  return separator === -1 ? props.index : `${props.index.slice(0, separator).trimEnd()} /`;
 });
 </script>
 
@@ -54,7 +45,7 @@ const displayIndex = computed(() => {
 }
 
 .editorial-section__title {
-  margin: 0.75rem 0 0;
+  margin: 0;
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.2rem);

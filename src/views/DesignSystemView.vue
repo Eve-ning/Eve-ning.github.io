@@ -15,7 +15,7 @@
         </div>
       </section>
 
-      <EditorialSection index="01 / Color" section-id="palette" title="Abyssal with a spark." :divided="true">
+      <EditorialSection section-id="palette" title="Abyssal with a spark." :divided="true">
         <template #title>Two modes,<br>one instrument.</template>
           <p class="section-intro">Keep the same <strong>precision and editorial calm</strong> in both themes. Observatory uses abyssal blue-green and champagne brass at night; Field Monograph turns that same instrument into warm archival paper with deep ink and oxidized bronze.</p>
           <h3 class="palette-heading">Observatory · dark mode</h3>
@@ -78,7 +78,7 @@
           </div>
       </EditorialSection>
 
-      <EditorialSection index="02 / Type" section-id="type" title="Thoughtful contrast." :divided="true">
+      <EditorialSection section-id="type" title="Thoughtful contrast." :divided="true">
         <template #title>Thoughtful<br>contrast.</template>
           <p class="section-intro">Pair <strong>editorial grace</strong> with plainspoken clarity. Give each typeface a distinct job; keep technical labels small, deliberate, and easy to scan.</p>
           <div class="type-specimens">
@@ -98,7 +98,7 @@
           <p class="type-guidance">Use Cormorant Garamond for editorial display; Plus Jakarta Sans for readable body copy and controls; JetBrains Mono for measurements, coordinates, and short labels—not paragraphs. Let the light theme use stronger display weight where needed.</p>
       </EditorialSection>
 
-      <EditorialSection index="03 / Form" section-id="geometry" title="A grammar of thresholds." :divided="true">
+      <EditorialSection section-id="geometry" title="A grammar of thresholds." :divided="true">
         <template #title>A grammar<br>of thresholds.</template>
           <p class="section-intro">Keep the personal signature mark intact. The Observatory route emblem is a supporting instrument seal: calibrated rings, cardinal ticks, a crescent, and a centered spark.</p>
           <div class="geometry-grid">
@@ -146,7 +146,7 @@
           </ul>
       </EditorialSection>
 
-      <EditorialSection index="04 / Material" section-id="surface" title="Tactile hush." :divided="true">
+      <EditorialSection section-id="surface" title="Tactile hush." :divided="true">
           <p class="section-intro">Surfaces should feel <strong>matte, weighted, and gently imperfect</strong>—like honed stone, archival paper, or aged brass. Never glossy, plastic, or neon.</p>
           <div aria-label="Example of a layered blue-green surface, subtle brass orbit, and generous negative space" class="surface-demo" role="img">
             <div class="surface-copy"><strong>Room to think.</strong><span>MATTE GROUND · BRUSHED LIGHT</span></div>
@@ -160,7 +160,7 @@
           </ul>
       </EditorialSection>
 
-      <EditorialSection index="05 / Interaction" section-id="interaction" title="Tactile, never noisy." :divided="true">
+      <EditorialSection section-id="interaction" title="Tactile, never noisy." :divided="true">
         <template #title>Tactile, never<br>noisy.</template>
         <p class="section-intro">Make controls feel <strong>precise and immediate</strong> without competing with the content. The second-route treatment is the baseline: keep the glow attenuated and the page calm.</p>
         <ul class="spec-list">
@@ -173,7 +173,7 @@
         </ul>
       </EditorialSection>
 
-      <EditorialSection index="06 / Rhythm" section-id="layout" title="Space is part of it." :divided="true">
+      <EditorialSection section-id="layout" title="Space is part of it." :divided="true">
         <template #title>Space is<br>part of it.</template>
           <p class="section-intro">Build on a <strong>12-column or modular Swiss grid</strong>, then soften the structure with a single organic curve. Negative space is an active material, not unused room.</p>
           <div class="token-grid">
@@ -188,7 +188,7 @@
           </div>
       </EditorialSection>
 
-      <EditorialSection index="07 / North star" section-id="principles" title="The six tests." :divided="true">
+      <EditorialSection section-id="principles" title="The six tests." :divided="true">
         <template #title>The six<br>tests.</template>
           <p class="section-intro">Before calling a design finished, check that it feels like <strong>calm precision with room for wonder</strong>.</p>
           <ol class="checklist">
@@ -201,7 +201,7 @@
           </ol>
       </EditorialSection>
 
-      <EditorialSection index="08 / Migration" section-id="migration" title="From DNA to pages.">
+      <EditorialSection section-id="migration" title="From DNA to pages.">
         <p class="section-intro">Apply the DNA through the existing Vue design system rather than transplanting the standalone prototype. Keep page content and navigation behavior intact while the shared visual language changes.</p>
         <ol class="checklist migration-steps">
           <li><strong>Map theme and font tokens</strong>Set the two palettes and the Cormorant / Plus Jakarta Sans / JetBrains Mono stack in the shared tokens and font loading.</li>
@@ -266,7 +266,6 @@ html.dark .design-system-view {
 }
 
 .design-system-view :deep(.editorial-section__title) { color: var(--mist); }
-.design-system-view :deep(.editorial-index) { color: var(--brass); }
 .design-system-view :deep(.editorial-section--divided) { border-color: var(--line); }
 
 .guide-content {
@@ -565,27 +564,15 @@ html.dark .design-system-view {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: rules;
 }
 
 .checklist li {
-  position: relative;
   min-height: 100px;
-  padding: 1rem 1rem 1rem 3.1rem;
+  padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 9px;
   color: var(--muted);
   font-size: .82rem;
-  counter-increment: rules;
-}
-
-.checklist li::before {
-  position: absolute;
-  top: .95rem;
-  left: 1rem;
-  color: var(--brass);
-  font: .7rem var(--mono);
-  content: "0" counter(rules);
 }
 
 .checklist strong { display: block; margin-bottom: .25rem; color: var(--mist); font-weight: 500; }

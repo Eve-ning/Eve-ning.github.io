@@ -8,7 +8,7 @@
         :display="true"
         :taglines="['Creating for people.']"
     >
-      <template #title>Good <em>Evening.</em></template>
+      <template #title>Good Evening.</template>
       <template #aside>
         <aside aria-label="Profile index" class="profile-index">
           <ul class="profile-list">
@@ -32,10 +32,9 @@
 
     <div class="home-content editorial-container">
       <EditorialSection
-          description="Tools, systems, research, and experiments."
-          index="01 / Flagship specs"
+          description="Big effort."
           section-id="projects"
-          title="Selected work"
+          title="Projects"
           :divided="true"
           class="projects-section"
       >
@@ -52,7 +51,6 @@
 
       <EditorialSection
           description="Stints."
-          index="02 / Career"
           section-id="career"
           title="Career"
           :divided="true"
@@ -62,10 +60,9 @@
       </EditorialSection>
 
       <EditorialSection
-          description="Milestones and updates."
-          index="03 / Selected moments"
-          section-id="highlights"
-          title="Highlights"
+          description="Updates."
+          section-id="events"
+          title="Events"
           :divided="true"
           class="timeline-section"
       >
@@ -73,8 +70,7 @@
       </EditorialSection>
 
       <EditorialSection
-          description="More tools, guides, and smaller works."
-          index="04 / Supporting index"
+          description="Small effort."
           section-id="other-projects"
           title="Other projects"
       >
@@ -246,29 +242,8 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
 }
 
 .projects-section :deep(.timeline-item) {
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  gap: 1rem;
   padding: 1.25rem 0.75rem;
   border-top: 1px solid var(--border-color);
-  counter-increment: project-row;
-}
-
-.projects-section :deep(.timeline-marker) {
-  display: block;
-  width: auto;
-  height: auto;
-  margin: 0.1rem 0 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.projects-section :deep(.timeline-marker::before) {
-  color: var(--color-accent);
-  content: "0" counter(project-row);
-  font: 400 0.65rem var(--font-mono);
-  letter-spacing: 0.08em;
 }
 
 .projects-section :deep(.timeline-story) {
@@ -389,24 +364,12 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
   max-width: 10ch;
 }
 
-.home-content :deep(.editorial-index) {
-  letter-spacing: 0.18em;
-}
-
 .home-content :deep(.editorial-section__title) {
   font-size: clamp(2.2rem, 4vw, 3.5rem);
 }
 
 .home-content :deep(.editorial-section__description) {
   max-width: 20rem;
-}
-
-.projects-section :deep(.timeline-list) {
-  counter-reset: project-row;
-}
-
-.projects-section :deep(.timeline-list::before) {
-  display: none;
 }
 
 .projects-section :deep(.timeline-item:first-child) {
@@ -417,8 +380,6 @@ const supportingProjects = computed(() => supportingProjectIds.flatMap(group => 
   .home-content { padding-bottom: 3rem; }
 
   .projects-section :deep(.timeline-item) {
-    grid-template-columns: 1.6rem minmax(0, 1fr);
-    gap: 0.65rem;
     padding-inline: 0;
   }
 
