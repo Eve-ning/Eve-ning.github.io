@@ -1,6 +1,7 @@
 import * as yaml from "js-yaml";
 import type {BlogPost} from "./blog.types";
 import {EventCategory} from "@/types/event";
+import {getBlogDate} from "@/content/blogDate.mjs";
 
 type Frontmatter = Record<string, unknown>;
 
@@ -37,11 +38,6 @@ const parseMarkdown = (markdown: string): ParsedMarkdown => {
 const getString = (value: unknown): string | undefined =>
     typeof value === "string" ? value : undefined;
 
-const extractDate = (id: string, metadata: Frontmatter): string => {
-    const filenameDate = id.match(/^(\d{4}-\d{2}-\d{2})-/)?.[1];
-    return filenameDate ?? getString(metadata.date) ?? "1970-01-01";
-};
-
 const getCategory = (value: unknown): EventCategory | undefined =>
     Object.values(EventCategory).find(category => category === value);
 
@@ -57,7 +53,7 @@ const createBlogPost = (id: string, markdown: string, includeContent: boolean): 
     return {
         id,
         title,
-        date: extractDate(id, metadata),
+        date: getBlogDate(id, metadata) ?? "1970-01-01",
         excerpt: getString(metadata.excerpt) ?? "",
         tags: Array.isArray(metadata.tags)
             ? metadata.tags.filter((tag): tag is string => typeof tag === "string")

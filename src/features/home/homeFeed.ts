@@ -1,7 +1,8 @@
 import MarkdownIt from "markdown-it";
 import * as yaml from "js-yaml";
-import type {EventItem, TechnologyGroup} from "@/types/event";
+import type {EventItem} from "@/types/event";
 import {EventCategory} from "@/types/event";
+import {validateProjectMetadata} from "@/content/projectMetadata.mjs";
 
 type RawFile = Record<string, string>;
 type Metadata = Record<string, unknown>;
@@ -35,16 +36,6 @@ const isMetadata = (value: unknown): value is Metadata =>
 const isEventCategory = (value: unknown): value is EventCategory =>
     Object.values(EventCategory).some(category => category === value);
 
-const isStringList = (value: unknown): value is string[] =>
-    Array.isArray(value) && value.length > 0
-    && value.every(item => typeof item === "string" && item.trim().length > 0);
-
-const isTechnologyGroup = (value: unknown): value is TechnologyGroup =>
-    isMetadata(value)
-    && typeof value.label === "string"
-    && value.label.trim().length > 0
-    && isStringList(value.items);
-
 const parseEvent = (filename: string, source: string): EventItem => {
     const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
     if (!match) throw new Error(`${filename}: missing YAML frontmatter.`);
@@ -59,42 +50,10 @@ const parseEvent = (filename: string, source: string): EventItem => {
         throw new Error(`${filename}: unknown event category "${String(metadata.category)}".`);
     }
 
-    const optionalStringList = (key: "disciplines" | "languages"): string[] | undefined => {
-        const value = metadata[key];
-        if (value === undefined) return undefined;
-        if (!isStringList(value)) {
-            throw new Error(`${filename}: "${key}" must be a non-empty list of strings.`);
-        }
-        if (new Set(value).size !== value.length) {
-            throw new Error(`${filename}: "${key}" must not contain duplicates.`);
-        }
-        return value;
-    };
-
-    const disciplines = optionalStringList("disciplines");
-    const languages = optionalStringList("languages");
-    const rawTechnologyGroups = metadata.technologyGroups;
-    let technologyGroups: TechnologyGroup[] | undefined;
-    if (rawTechnologyGroups !== undefined) {
-        if (!Array.isArray(rawTechnologyGroups) || rawTechnologyGroups.length === 0
-            || !rawTechnologyGroups.every(isTechnologyGroup)) {
-            throw new Error(`${filename}: "technologyGroups" must contain labeled, non-empty string lists.`);
-        }
-        const groupLabels = rawTechnologyGroups.map(group => group.label);
-        if (new Set(groupLabels).size !== groupLabels.length) {
-            throw new Error(`${filename}: "technologyGroups" must not repeat group labels.`);
-        }
-        for (const group of rawTechnologyGroups) {
-            if (new Set(group.items).size !== group.items.length) {
-                throw new Error(`${filename}: technology group "${group.label}" must not contain duplicates.`);
-            }
-        }
-        technologyGroups = rawTechnologyGroups;
-    }
-
-    if (metadata.category !== EventCategory.PROJECT && (disciplines || languages || technologyGroups)) {
-        throw new Error(`${filename}: project metadata is only valid for project entries.`);
-    }
+    const {errors, disciplines, languages, technologyGroups} = validateProjectMetadata(metadata, {
+        allowProjectMetadata: metadata.category === EventCategory.PROJECT,
+    });
+    if (errors.length) throw new Error(`${filename}: ${errors.join(" ")}`);
 
     const optionalString = (key: string): string | undefined => {
         const value = metadata[key];

@@ -2,6 +2,8 @@ import {readdir, readFile, stat, unlink, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import * as yaml from "js-yaml";
+import {getBlogDate} from "../src/content/blogDate.mjs";
+import {validateProjectMetadata} from "../src/content/projectMetadata.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const blogDirectory = path.join(root, "public", "blog");
@@ -29,16 +31,6 @@ const isHttpUrl = value => {
     } catch {
         return false;
     }
-};
-
-const parseDate = (id, metadata) => {
-    const filenameDate = id.match(/^(\d{4}-\d{2}-\d{2})-/)?.[1];
-    const date = filenameDate ?? metadata.date;
-    if (date instanceof Date && !Number.isNaN(date.getTime())) {
-        return date.toISOString().slice(0, 10);
-    }
-
-    return typeof date === "string" ? date : null;
 };
 
 const readBlogPosts = async () => {
@@ -73,7 +65,7 @@ const readBlogPosts = async () => {
         const title = typeof metadata.title === "string" ? metadata.title.trim() : "";
         if (!title) errors.push(`${filename}: add a non-empty "title".`);
 
-        const date = parseDate(id, metadata);
+        const date = getBlogDate(id, metadata);
         if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
             errors.push(`${filename}: use a YYYY-MM-DD date in the filename or frontmatter.`);
         }
@@ -248,57 +240,11 @@ const validateHomeFeed = async () => {
             }
         }
 
-        if (group.startsWith("major") || group === "otherProjects" || group === "archiveProjects") {
-            const hasProjectMetadata = ["disciplines", "languages", "technologyGroups"]
-                .some(key => metadata[key] !== undefined);
-            const requiresProjectMetadata = group.startsWith("major") && hasProjectMetadata;
-            for (const key of ["disciplines", "languages"]) {
-                const values = metadata[key];
-                if (values === undefined) {
-                    if (requiresProjectMetadata) {
-                        errors.push(`${relativeLabel}: featured projects need a "${key}" list.`);
-                    }
-                    continue;
-                }
-                if (!Array.isArray(values) || values.length === 0 || !values.every(value =>
-                    typeof value === "string" && value.trim().length > 0)) {
-                    errors.push(`${relativeLabel}: "${key}" must be a non-empty list of strings.`);
-                } else if (new Set(values).size !== values.length) {
-                    errors.push(`${relativeLabel}: "${key}" must not contain duplicates.`);
-                }
-            }
-            const technologyGroups = metadata.technologyGroups;
-            if (technologyGroups === undefined) {
-                if (requiresProjectMetadata) {
-                    errors.push(`${relativeLabel}: featured projects need "technologyGroups".`);
-                }
-            } else if (!Array.isArray(technologyGroups) || technologyGroups.length === 0) {
-                errors.push(`${relativeLabel}: "technologyGroups" must be a non-empty list.`);
-            } else {
-                const labels = [];
-                for (const technologyGroup of technologyGroups) {
-                    if (!isRecord(technologyGroup)
-                        || typeof technologyGroup.label !== "string"
-                        || !technologyGroup.label.trim()
-                        || !Array.isArray(technologyGroup.items)
-                        || technologyGroup.items.length === 0
-                        || !technologyGroup.items.every(item => typeof item === "string" && item.trim())) {
-                        errors.push(`${relativeLabel}: each technology group needs a label and non-empty string items.`);
-                        continue;
-                    }
-                    labels.push(technologyGroup.label);
-                    if (new Set(technologyGroup.items).size !== technologyGroup.items.length) {
-                        errors.push(`${relativeLabel}: technology group "${technologyGroup.label}" has duplicate items.`);
-                    }
-                }
-                if (new Set(labels).size !== labels.length) {
-                    errors.push(`${relativeLabel}: "technologyGroups" must not repeat group labels.`);
-                }
-            }
-        } else if (metadata.disciplines !== undefined || metadata.languages !== undefined
-            || metadata.technologyGroups !== undefined) {
-            errors.push(`${relativeLabel}: project metadata is only valid for project entries.`);
-        }
+        const projectMetadata = validateProjectMetadata(metadata, {
+            allowProjectMetadata: group === "majorProjects" || group === "otherProjects" || group === "archiveProjects",
+            requireComplete: group === "majorProjects",
+        });
+        errors.push(...projectMetadata.errors.map(error => `${relativeLabel}: ${error}`));
 
         let date = metadata.date;
         if (date instanceof Date && !Number.isNaN(date.getTime())) {
