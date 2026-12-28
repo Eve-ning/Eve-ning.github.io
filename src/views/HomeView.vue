@@ -102,6 +102,7 @@ import HeroTextComp from "@/components/HeroTextComp.vue";
 import ProjectTimelineComp from "@/features/home/ProjectTimelineComp.vue";
 import {CAREER} from "@/features/home/career";
 import {ACHIEVEMENTS, MAJOR_PROJECTS, MINOR_PROJECTS, UPDATES} from "@/features/home/homeFeed";
+import {SUPPORTING_PROJECT_IDS} from "@/features/home/projectSelection";
 import {PROFILES} from "@/data/profiles";
 
 const profiles = [PROFILES.github, PROFILES.pixiv, PROFILES.osu];
@@ -116,20 +117,11 @@ const timelineEvents = computed(() => [...ACHIEVEMENTS, ...UPDATES]
     })
     .map(({item}) => item));
 
-const supportingProjectIds = [
-  ["glcm-cupy"],
-  ["vsrg-tools", "vsrg-tools-ui"],
-  ["vsrg"],
-  ["numpy-as-strided-guide"],
-  ["osu-parse", "osu-algorithms"],
-  ["mlweek-d1"],
-];
-
-const supportingProjects = computed(() => supportingProjectIds.flatMap(group => group.map(id => {
+const supportingProjects = computed(() => SUPPORTING_PROJECT_IDS.map(id => {
   const project = MINOR_PROJECTS.find(item => item.id === id);
   if (!project) throw new Error(`Missing supporting project "${id}".`);
   return project;
-})));
+}));
 </script>
 
 <style scoped>

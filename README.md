@@ -48,8 +48,7 @@ Start here for the content you want to change:
 | --- | --- |
 | Blog posts | `public/blog/*.md`; use `npm run new:post -- "Title"` to create one |
 | Home achievements, updates, and projects | `src/content/home-feed/` |
-| Featured project grouping and order | `src/features/home/ProjectTimelineComp.vue` |
-| Supporting project selection and order | `src/views/HomeView.vue` |
+| Featured and supporting project selection and order | `src/features/home/projectSelection.ts` |
 | Career timeline | `src/features/home/career.ts` |
 | Gallery descriptions and order | `src/content/gallery.json` and `src/assets/gallery/` |
 | VSRG patterns and express tracks | `src/features/vsrg/vsrg.pattern.ts` and `src/features/vsrg/vsrg.express.ts` |

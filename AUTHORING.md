@@ -93,13 +93,13 @@ in filename order.
 
 Adding a project file alone does not display it on Home:
 
-- For a featured story, add its ID to `stories` in
-  `src/features/home/ProjectTimelineComp.vue`. The first project supplies the
+- For a featured story, add its ID to `FEATURED_STORIES` in
+  `src/features/home/projectSelection.ts`. The first project supplies the
   story's main title link and description; additional IDs add related links.
   Supply non-empty `disciplines`, `languages`, and `technologyGroups` across
   the story's projects. See an existing featured project for the format.
-- For a supporting project, add its ID to `supportingProjectIds` in
-  `src/views/HomeView.vue`.
+- For a supporting project, add its ID to `SUPPORTING_PROJECT_IDS` in
+  `src/features/home/projectSelection.ts`.
 
 The lists control selection and order. To add project metadata, use engineering
 disciplines in `disciplines`, languages in `languages`, and labeled lists of

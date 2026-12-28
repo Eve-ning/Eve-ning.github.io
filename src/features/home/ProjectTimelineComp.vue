@@ -58,61 +58,13 @@
 <script lang="ts" setup>
 import {computed} from "vue";
 import type {EventItem, TechnologyGroup} from "@/types/event";
+import {FEATURED_STORIES} from "./projectSelection";
 
 interface Props {
   majorProjects: EventItem[];
 }
 
-interface StoryDefinition {
-  id: string;
-  title: string;
-  projectIds: string[];
-}
-
 const props = defineProps<Props>();
-
-const stories: StoryDefinition[] = [
-  {
-    id: "frmodel",
-    title: "FRModel",
-    projectIds: ["frmodel"],
-  },
-  {
-    id: "opal",
-    title: "Opal",
-    projectIds: ["opal", "opal-v2", "opal-v2-article"],
-  },
-  {
-    id: "osu-view",
-    title: "osu! View",
-    projectIds: ["osu-view", "osu-tools-docker", "osu-view-sr-calc", "osu-data"],
-  },
-  {
-    id: "snn-voice",
-    title: "SNN Voice Classification",
-    projectIds: ["snn-voice"],
-  },
-  {
-    id: "jio",
-    title: "Jio",
-    projectIds: ["jio"],
-  },
-  {
-    id: "reamber",
-    title: "re:amber",
-    projectIds: ["reamber", "reamber-base", "reamber-base-test"],
-  },
-  {
-    id: "reamberpy-ecosystem",
-    title: "re:amberPy ecosystem",
-    projectIds: ["reamberpy", "django-reamberpy", "streamlit-reamberpy"],
-  },
-  {
-    id: "this-website",
-    title: "This Website",
-    projectIds: ["this-website"],
-  },
-];
 
 const findProject = (id: string): EventItem => {
   const project = props.majorProjects.find(item => item.id === id);
@@ -120,7 +72,7 @@ const findProject = (id: string): EventItem => {
   return project;
 };
 
-const timelineStories = computed(() => stories.map(story => {
+const timelineStories = computed(() => FEATURED_STORIES.map(story => {
   const projects = story.projectIds.map(findProject);
   const disciplines = [...new Set(projects.flatMap(project => project.disciplines ?? []))];
   const languages = [...new Set(projects.flatMap(project => project.languages ?? []))];
